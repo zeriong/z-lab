@@ -1,0 +1,55 @@
+{
+  "_comment": "가상 회사 모아마켓의 세계 모델. 정답 키와 그래프 추출 평가의 단일 원천이다. 코퍼스는 이 파일을 보고 사람이 직접 쓴 산문이며, 실험 에이전트와 그래프 추출기에는 이 파일을 주지 않는다.",
+  "teams": {
+    "결제플랫폼팀": {"lead": "한유정", "members": ["한유정", "박시온", "이나래"]},
+    "주문경험팀": {"lead": "정우진", "members": ["정우진", "최유나", "강민재"]},
+    "검색추천팀": {"lead": "윤가람", "members": ["윤가람", "임태현", "오지우"]},
+    "인프라운영팀": {"lead": "김도윤", "members": ["김도윤", "송재헌", "배다솜"]},
+    "데이터플랫폼팀": {"lead": "장하린", "members": ["장하린", "문성빈", "류채원"]},
+    "회원인증팀": {"lead": "신예준", "members": ["신예준", "조은서", "홍건우"]}
+  },
+  "services": {
+    "api-edge":      {"ko": "API 엣지",        "owner": "인프라운영팀",   "dependsOn": ["member-auth"],                              "stores": []},
+    "member-auth":   {"ko": "회원 인증",       "owner": "회원인증팀",     "dependsOn": [],                                           "stores": ["member-db", "session-cache"]},
+    "notify":        {"ko": "알림 발송",       "owner": "회원인증팀",     "dependsOn": ["event-bus", "member-auth"],                 "stores": []},
+    "order-api":     {"ko": "주문 API",        "owner": "주문경험팀",     "dependsOn": ["pay-gateway", "inventory", "member-auth"],  "stores": ["order-db"]},
+    "cart":          {"ko": "장바구니",        "owner": "주문경험팀",     "dependsOn": ["inventory", "member-auth"],                 "stores": ["session-cache"]},
+    "inventory":     {"ko": "재고",            "owner": "주문경험팀",     "dependsOn": ["event-bus"],                                "stores": ["order-db"]},
+    "pay-gateway":   {"ko": "결제 게이트웨이", "owner": "결제플랫폼팀",   "dependsOn": ["fraud-check", "ledger"],                    "stores": ["pay-db"]},
+    "ledger":        {"ko": "정산 원장",       "owner": "결제플랫폼팀",   "dependsOn": ["event-bus"],                                "stores": ["ledger-db"]},
+    "fraud-check":   {"ko": "이상거래 탐지",   "owner": "데이터플랫폼팀", "dependsOn": ["feature-store"],                            "stores": []},
+    "feature-store": {"ko": "피처 스토어",     "owner": "데이터플랫폼팀", "dependsOn": [],                                           "stores": ["warehouse"]},
+    "search-api":    {"ko": "검색 API",        "owner": "검색추천팀",     "dependsOn": ["member-auth"],                              "stores": ["search-cluster"]},
+    "search-index":  {"ko": "색인 파이프라인", "owner": "검색추천팀",     "dependsOn": ["event-bus"],                                "stores": ["search-cluster"]},
+    "recommend":     {"ko": "추천",            "owner": "검색추천팀",     "dependsOn": ["feature-store", "search-api"],              "stores": []},
+    "event-bus":     {"ko": "이벤트 버스",     "owner": "인프라운영팀",   "dependsOn": [],                                           "stores": ["kafka-main"]}
+  },
+  "datastores": {
+    "pay-db":         {"engine": "PostgreSQL", "operator": "인프라운영팀"},
+    "ledger-db":      {"engine": "PostgreSQL", "operator": "인프라운영팀"},
+    "order-db":       {"engine": "MySQL",      "operator": "인프라운영팀"},
+    "member-db":      {"engine": "PostgreSQL", "operator": "회원인증팀"},
+    "session-cache":  {"engine": "Redis",      "operator": "인프라운영팀"},
+    "search-cluster": {"engine": "OpenSearch", "operator": "검색추천팀"},
+    "warehouse":      {"engine": "BigQuery",   "operator": "데이터플랫폼팀"},
+    "kafka-main":     {"engine": "Kafka",      "operator": "인프라운영팀"}
+  },
+  "incidents": {
+    "INC-2026-0312": {"title": "결제 승인 지연",     "date": "2026-03-12", "severity": "SEV2", "affected": ["pay-gateway", "order-api"],                        "rootCause": "pay-db",        "resolvedBy": "송재헌"},
+    "INC-2026-0405": {"title": "로그인 실패 급증",   "date": "2026-04-05", "severity": "SEV1", "affected": ["member-auth", "cart", "order-api"],              "rootCause": "session-cache", "resolvedBy": "배다솜"},
+    "INC-2026-0520": {"title": "검색 결과 누락",     "date": "2026-05-20", "severity": "SEV3", "affected": ["search-api"],                                     "rootCause": "search-index",  "resolvedBy": "임태현"},
+    "INC-2026-0611": {"title": "재고 불일치",        "date": "2026-06-11", "severity": "SEV2", "affected": ["inventory", "order-api"],                         "rootCause": "order-db",      "resolvedBy": "김도윤"},
+    "INC-2026-0702": {"title": "추천 품질 저하",     "date": "2026-07-02", "severity": "SEV3", "affected": ["recommend"],                                      "rootCause": "feature-store", "resolvedBy": "류채원"},
+    "INC-2026-0815": {"title": "정산 누락",          "date": "2026-08-15", "severity": "SEV2", "affected": ["ledger"],                                         "rootCause": "kafka-main",    "resolvedBy": "송재헌"},
+    "INC-2026-0903": {"title": "알림 발송 지연",     "date": "2026-09-03", "severity": "SEV3", "affected": ["notify"],                                         "rootCause": "member-db",     "resolvedBy": "홍건우"},
+    "INC-2026-1010": {"title": "API 전면 응답 지연", "date": "2026-10-10", "severity": "SEV1", "affected": ["api-edge", "order-api", "search-api", "cart"],    "rootCause": "member-auth",   "resolvedBy": "신예준"}
+  },
+  "decisions": {
+    "ADR-001": {"title": "주문-결제 동기 호출 유지",            "date": "2025-11-20", "decidedBy": "정우진", "appliesTo": ["order-api"],     "supersedes": null,      "motivatedBy": null},
+    "ADR-002": {"title": "세션 캐시 Redis 클러스터 모드 전환",  "date": "2026-04-18", "decidedBy": "김도윤", "appliesTo": ["session-cache"], "supersedes": null,      "motivatedBy": "INC-2026-0405"},
+    "ADR-003": {"title": "검색 색인 1시간 배치 방식 채택",      "date": "2026-02-03", "decidedBy": "임태현", "appliesTo": ["search-index"],  "supersedes": null,      "motivatedBy": null},
+    "ADR-004": {"title": "검색 색인 이벤트 스트리밍 전환",      "date": "2026-06-02", "decidedBy": "윤가람", "appliesTo": ["search-index"],  "supersedes": "ADR-003", "motivatedBy": "INC-2026-0520"},
+    "ADR-005": {"title": "결제 DB 커넥션 풀러 도입",            "date": "2026-03-25", "decidedBy": "김도윤", "appliesTo": ["pay-db"],        "supersedes": null,      "motivatedBy": "INC-2026-0312"},
+    "ADR-006": {"title": "이상거래 탐지 타임아웃 단축",         "date": "2026-08-28", "decidedBy": "한유정", "appliesTo": ["pay-gateway"],   "supersedes": null,      "motivatedBy": null, "detail": {"fraudCheckTimeoutMs": {"before": 800, "after": 300}}}
+  }
+}
