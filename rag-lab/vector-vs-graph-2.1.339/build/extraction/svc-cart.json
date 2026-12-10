@@ -1,0 +1,104 @@
+{
+ "doc": "svc-cart",
+ "wall_s": 3.01,
+ "parsed": {
+  "entities": [
+   {
+    "name": "cart",
+    "type": "Service",
+    "aliases": [
+     "장바구니"
+    ]
+   },
+   {
+    "name": "주문경험팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "inventory",
+    "type": "Service",
+    "aliases": [
+     "재고"
+    ]
+   },
+   {
+    "name": "member-auth",
+    "type": "Service",
+    "aliases": [
+     "회원 인증"
+    ]
+   },
+   {
+    "name": "session-cache",
+    "type": "Datastore",
+    "aliases": [
+     "세션 캐시"
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "subject": "cart",
+    "relation": "ownedBy",
+    "object": "주문경험팀"
+   },
+   {
+    "subject": "cart",
+    "relation": "dependsOn",
+    "object": "inventory"
+   },
+   {
+    "subject": "cart",
+    "relation": "dependsOn",
+    "object": "member-auth"
+   },
+   {
+    "subject": "cart",
+    "relation": "usesStore",
+    "object": "session-cache"
+   }
+  ],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"cart\", \"type\": \"Service\", \"aliases\": [\"장바구니\"]}, {\"name\": \"주문경험팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"inventory\", \"type\": \"Service\", \"aliases\": [\"재고\"]}, {\"name\": \"member-auth\", \"type\": \"Service\", \"aliases\": [\"회원 인증\"]}, {\"name\": \"session-cache\", \"type\": \"Datastore\", \"aliases\": [\"세션 캐시\"]}], \"relations\": [{\"subject\": \"cart\", \"relation\": \"ownedBy\", \"object\": \"주문경험팀\"}, {\"subject\": \"cart\", \"relation\": \"dependsOn\", \"object\": \"inventory\"}, {\"subject\": \"cart\", \"relation\": \"dependsOn\", \"object\": \"member-auth\"}, {\"subject\": \"cart\", \"relation\": \"usesStore\", \"object\": \"session-cache\"}], \"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2070,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 299,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2070,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 299,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2070,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2070
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 2155,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

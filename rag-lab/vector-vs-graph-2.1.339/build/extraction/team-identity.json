@@ -1,0 +1,144 @@
+{
+ "doc": "team-identity",
+ "wall_s": 4.26,
+ "parsed": {
+  "entities": [
+   {
+    "name": "회원인증팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "인프라운영팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "신예준",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "조은서",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "홍건우",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "member-auth",
+    "type": "Service",
+    "aliases": [
+     "회원 인증"
+    ]
+   },
+   {
+    "name": "notify",
+    "type": "Service",
+    "aliases": [
+     "알림 발송"
+    ]
+   },
+   {
+    "name": "member-db",
+    "type": "Datastore",
+    "aliases": [
+     "회원 정보"
+    ]
+   },
+   {
+    "name": "session-cache",
+    "type": "Datastore",
+    "aliases": [
+     "세션 저장소"
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "subject": "신예준",
+    "relation": "leads",
+    "object": "회원인증팀"
+   },
+   {
+    "subject": "조은서",
+    "relation": "memberOf",
+    "object": "회원인증팀"
+   },
+   {
+    "subject": "홍건우",
+    "relation": "memberOf",
+    "object": "회원인증팀"
+   },
+   {
+    "subject": "member-auth",
+    "relation": "ownedBy",
+    "object": "회원인증팀"
+   },
+   {
+    "subject": "notify",
+    "relation": "ownedBy",
+    "object": "회원인증팀"
+   },
+   {
+    "subject": "member-db",
+    "relation": "operatedBy",
+    "object": "회원인증팀"
+   },
+   {
+    "subject": "member-auth",
+    "relation": "usesStore",
+    "object": "session-cache"
+   },
+   {
+    "subject": "session-cache",
+    "relation": "operatedBy",
+    "object": "인프라운영팀"
+   }
+  ],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"회원인증팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"인프라운영팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"신예준\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"조은서\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"홍건우\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"member-auth\", \"type\": \"Service\", \"aliases\": [\"회원 인증\"]}, {\"name\": \"notify\", \"type\": \"Service\", \"aliases\": [\"알림 발송\"]}, {\"name\": \"member-db\", \"type\": \"Datastore\", \"aliases\": [\"회원 정보\"]}, {\"name\": \"session-cache\", \"type\": \"Datastore\", \"aliases\": [\"세션 저장소\"]}],\n\"relations\": [{\"subject\": \"신예준\", \"relation\": \"leads\", \"object\": \"회원인증팀\"}, {\"subject\": \"조은서\", \"relation\": \"memberOf\", \"object\": \"회원인증팀\"}, {\"subject\": \"홍건우\", \"relation\": \"memberOf\", \"object\": \"회원인증팀\"}, {\"subject\": \"member-auth\", \"relation\": \"ownedBy\", \"object\": \"회원인증팀\"}, {\"subject\": \"notify\", \"relation\": \"ownedBy\", \"object\": \"회원인증팀\"}, {\"subject\": \"member-db\", \"relation\": \"operatedBy\", \"object\": \"회원인증팀\"}, {\"subject\": \"member-auth\", \"relation\": \"usesStore\", \"object\": \"session-cache\"}, {\"subject\": \"session-cache\", \"relation\": \"operatedBy\", \"object\": \"인프라운영팀\"}],\n\"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2087,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 552,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2087,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 552,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2087,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2087
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 3401,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

@@ -1,0 +1,68 @@
+{
+ "doc": "ds-ledger-db",
+ "wall_s": 2.51,
+ "parsed": {
+  "entities": [
+   {
+    "name": "ledger-db",
+    "type": "Datastore",
+    "aliases": [
+     "정산 원장 DB"
+    ]
+   },
+   {
+    "name": "인프라운영팀",
+    "type": "Team",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "ledger-db",
+    "relation": "operatedBy",
+    "object": "인프라운영팀"
+   }
+  ],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"ledger-db\", \"type\": \"Datastore\", \"aliases\": [\"정산 원장 DB\"]}, {\"name\": \"인프라운영팀\", \"type\": \"Team\", \"aliases\": []}], \"relations\": [{\"subject\": \"ledger-db\", \"relation\": \"operatedBy\", \"object\": \"인프라운영팀\"}], \"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3828,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 124,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3828,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 124,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 3828,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3828
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 1455,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

@@ -1,0 +1,1801 @@
+{
+ "nodes": [
+  {
+   "name": "adr-001",
+   "type": "Decision",
+   "aliases": [
+    "주문-결제 동기 호출 유지"
+   ],
+   "docs": [
+    "adr-001",
+    "svc-order-api"
+   ],
+   "attributes": {
+    "status": "채택",
+    "date": "2025-11-20"
+   }
+  },
+  {
+   "name": "adr-002",
+   "type": "Decision",
+   "aliases": [
+    "Redis 클러스터 모드 전환",
+    "세션 캐시 Redis 클러스터 모드 전환"
+   ],
+   "docs": [
+    "adr-002",
+    "ds-session-cache",
+    "inc-2026-0405"
+   ],
+   "attributes": {
+    "status": "채택",
+    "date": "2026-04-18"
+   }
+  },
+  {
+   "name": "adr-003",
+   "type": "Decision",
+   "aliases": [
+    "검색 색인 1시간 배치 방식 채택"
+   ],
+   "docs": [
+    "adr-003",
+    "adr-004",
+    "svc-search-index"
+   ],
+   "attributes": {
+    "status": "채택",
+    "date": "2026-02-03"
+   }
+  },
+  {
+   "name": "adr-004",
+   "type": "Decision",
+   "aliases": [],
+   "docs": [
+    "adr-004"
+   ],
+   "attributes": {
+    "status": "채택",
+    "date": "2026-06-02"
+   }
+  },
+  {
+   "name": "adr-005",
+   "type": "Decision",
+   "aliases": [
+    "결제 DB 커넥션 풀러 도입",
+    "커넥션 풀러 도입"
+   ],
+   "docs": [
+    "adr-005",
+    "ds-pay-db",
+    "inc-2026-0312"
+   ],
+   "attributes": {
+    "status": "채택",
+    "date": "2026-03-25"
+   }
+  },
+  {
+   "name": "adr-006",
+   "type": "Decision",
+   "aliases": [
+    "이상거래 탐지 타임아웃 단축"
+   ],
+   "docs": [
+    "adr-006"
+   ],
+   "attributes": {
+    "status": "채택",
+    "date": "2026-08-28"
+   }
+  },
+  {
+   "name": "api-edge",
+   "type": "Service",
+   "aliases": [
+    "API 엣지"
+   ],
+   "docs": [
+    "inc-2026-1010",
+    "svc-api-edge",
+    "team-infra"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "cart",
+   "type": "Service",
+   "aliases": [
+    "장바구니"
+   ],
+   "docs": [
+    "inc-2026-0405",
+    "inc-2026-1010",
+    "svc-cart",
+    "team-order"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "event-bus",
+   "type": "Service",
+   "aliases": [
+    "이벤트 버스"
+   ],
+   "docs": [
+    "svc-event-bus",
+    "svc-inventory",
+    "svc-ledger",
+    "svc-notify",
+    "svc-search-index",
+    "team-infra"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "feature-store",
+   "type": "Datastore",
+   "aliases": [
+    "피처 스토어"
+   ],
+   "docs": [
+    "inc-2026-0702",
+    "svc-feature-store",
+    "svc-fraud-check",
+    "svc-recommend",
+    "team-data"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "fraud-check",
+   "type": "Service",
+   "aliases": [
+    "이상거래 탐지"
+   ],
+   "docs": [
+    "adr-006",
+    "svc-fraud-check",
+    "svc-pay-gateway",
+    "team-data"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "inc-2026-0312",
+   "type": "Incident",
+   "aliases": [
+    "결제 승인 지연"
+   ],
+   "docs": [
+    "adr-005",
+    "inc-2026-0312"
+   ],
+   "attributes": {
+    "severity": "SEV2",
+    "date": "2026-03-12"
+   }
+  },
+  {
+   "name": "inc-2026-0405",
+   "type": "Incident",
+   "aliases": [
+    "로그인 실패 급증"
+   ],
+   "docs": [
+    "adr-002",
+    "inc-2026-0405"
+   ],
+   "attributes": {
+    "severity": "SEV1",
+    "date": "2026-04-05"
+   }
+  },
+  {
+   "name": "inc-2026-0520",
+   "type": "Incident",
+   "aliases": [
+    "검색 결과 누락"
+   ],
+   "docs": [
+    "adr-004",
+    "inc-2026-0520"
+   ],
+   "attributes": {
+    "severity": "SEV3",
+    "date": "2026-05-20"
+   }
+  },
+  {
+   "name": "inc-2026-0611",
+   "type": "Incident",
+   "aliases": [
+    "재고 불일치"
+   ],
+   "docs": [
+    "inc-2026-0611"
+   ],
+   "attributes": {
+    "severity": "SEV2",
+    "date": "2026-06-11"
+   }
+  },
+  {
+   "name": "inc-2026-0702",
+   "type": "Incident",
+   "aliases": [
+    "추천 품질 저하"
+   ],
+   "docs": [
+    "inc-2026-0702",
+    "svc-feature-store"
+   ],
+   "attributes": {
+    "severity": "SEV3",
+    "date": "2026-07-02"
+   }
+  },
+  {
+   "name": "inc-2026-0815",
+   "type": "Incident",
+   "aliases": [
+    "정산 누락"
+   ],
+   "docs": [
+    "inc-2026-0815"
+   ],
+   "attributes": {
+    "severity": "SEV2",
+    "date": "2026-08-15"
+   }
+  },
+  {
+   "name": "inc-2026-0903",
+   "type": "Incident",
+   "aliases": [
+    "알림 발송 지연"
+   ],
+   "docs": [
+    "inc-2026-0903"
+   ],
+   "attributes": {
+    "severity": "SEV3",
+    "date": "2026-09-03"
+   }
+  },
+  {
+   "name": "inc-2026-1010",
+   "type": "Incident",
+   "aliases": [],
+   "docs": [
+    "inc-2026-1010",
+    "svc-member-auth"
+   ],
+   "attributes": {
+    "severity": "SEV1",
+    "date": "2026-10"
+   }
+  },
+  {
+   "name": "inventory",
+   "type": "Service",
+   "aliases": [
+    "재고",
+    "재고 서비스"
+   ],
+   "docs": [
+    "inc-2026-0611",
+    "svc-cart",
+    "svc-inventory",
+    "svc-order-api",
+    "team-order"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "kafka-main",
+   "type": "Datastore",
+   "aliases": [
+    "이벤트 버스 Kafka 클러스터"
+   ],
+   "docs": [
+    "ds-kafka-main",
+    "inc-2026-0815",
+    "svc-event-bus"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "ledger",
+   "type": "Service",
+   "aliases": [
+    "정산 원장"
+   ],
+   "docs": [
+    "inc-2026-0815",
+    "svc-ledger",
+    "svc-pay-gateway",
+    "team-payments"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "ledger-db",
+   "type": "Datastore",
+   "aliases": [
+    "정산 원장 DB"
+   ],
+   "docs": [
+    "ds-ledger-db",
+    "svc-ledger"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "member-auth",
+   "type": "Service",
+   "aliases": [
+    "회원 인증"
+   ],
+   "docs": [
+    "inc-2026-0405",
+    "inc-2026-1010",
+    "svc-api-edge",
+    "svc-cart",
+    "svc-member-auth",
+    "svc-notify",
+    "svc-order-api",
+    "svc-search-api",
+    "team-identity"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "member-db",
+   "type": "Datastore",
+   "aliases": [
+    "회원 DB",
+    "회원 정보"
+   ],
+   "docs": [
+    "ds-member-db",
+    "inc-2026-0903",
+    "svc-member-auth",
+    "team-identity"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "notify",
+   "type": "Service",
+   "aliases": [
+    "알림 발송"
+   ],
+   "docs": [
+    "inc-2026-0903",
+    "svc-notify",
+    "team-identity"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "order-api",
+   "type": "Service",
+   "aliases": [
+    "주문 API"
+   ],
+   "docs": [
+    "adr-001",
+    "inc-2026-0312",
+    "inc-2026-0405",
+    "inc-2026-0611",
+    "inc-2026-1010",
+    "svc-order-api",
+    "team-order"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "order-db",
+   "type": "Datastore",
+   "aliases": [
+    "주문 DB"
+   ],
+   "docs": [
+    "ds-order-db",
+    "inc-2026-0611",
+    "svc-inventory",
+    "svc-order-api"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "pay-db",
+   "type": "Datastore",
+   "aliases": [
+    "결제 DB"
+   ],
+   "docs": [
+    "adr-005",
+    "ds-pay-db",
+    "inc-2026-0312",
+    "svc-pay-gateway"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "pay-gateway",
+   "type": "Service",
+   "aliases": [
+    "결제 게이트웨이"
+   ],
+   "docs": [
+    "adr-006",
+    "inc-2026-0312",
+    "svc-order-api",
+    "svc-pay-gateway",
+    "team-payments"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "recommend",
+   "type": "Service",
+   "aliases": [
+    "추천"
+   ],
+   "docs": [
+    "inc-2026-0702",
+    "svc-recommend",
+    "team-search"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "search-api",
+   "type": "Service",
+   "aliases": [
+    "검색 API"
+   ],
+   "docs": [
+    "inc-2026-0520",
+    "inc-2026-1010",
+    "svc-recommend",
+    "svc-search-api",
+    "team-search"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "search-cluster",
+   "type": "Datastore",
+   "aliases": [
+    "검색 클러스터"
+   ],
+   "docs": [
+    "adr-003",
+    "ds-search-cluster",
+    "svc-search-api",
+    "svc-search-index",
+    "team-search"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "search-index",
+   "type": "Service",
+   "aliases": [
+    "색인 파이프라인"
+   ],
+   "docs": [
+    "adr-003",
+    "adr-004",
+    "inc-2026-0520",
+    "svc-search-index",
+    "team-search"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "session-cache",
+   "type": "Datastore",
+   "aliases": [
+    "세션 저장소",
+    "세션 캐시"
+   ],
+   "docs": [
+    "adr-002",
+    "ds-session-cache",
+    "inc-2026-0405",
+    "svc-cart",
+    "svc-member-auth",
+    "team-identity"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "warehouse",
+   "type": "Datastore",
+   "aliases": [
+    "BigQuery 데이터 웨어하우스",
+    "분석용 데이터 웨어하우스"
+   ],
+   "docs": [
+    "ds-warehouse",
+    "svc-feature-store",
+    "team-data"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "강민재",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "inc-2026-0611",
+    "team-order"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "검색추천팀",
+   "type": "Team",
+   "aliases": [],
+   "docs": [
+    "ds-search-cluster",
+    "guide-onboarding",
+    "inc-2026-0520",
+    "meeting-2026-08-arch",
+    "svc-recommend",
+    "svc-search-api",
+    "svc-search-index",
+    "team-search"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "결제플랫폼팀",
+   "type": "Team",
+   "aliases": [],
+   "docs": [
+    "guide-onboarding",
+    "inc-2026-0312",
+    "inc-2026-0815",
+    "meeting-2026-08-arch",
+    "svc-ledger",
+    "svc-pay-gateway",
+    "team-data",
+    "team-order",
+    "team-payments"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "김도윤",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "adr-002",
+    "adr-005",
+    "inc-2026-0611",
+    "inc-2026-1010",
+    "meeting-2026-08-arch",
+    "team-infra"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "데이터플랫폼팀",
+   "type": "Team",
+   "aliases": [],
+   "docs": [
+    "ds-warehouse",
+    "guide-onboarding",
+    "inc-2026-0702",
+    "meeting-2026-08-arch",
+    "svc-feature-store",
+    "svc-fraud-check",
+    "team-data",
+    "team-payments",
+    "team-search"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "류채원",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "inc-2026-0702",
+    "team-data"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "문성빈",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "team-data"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "박시온",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "inc-2026-0312",
+    "team-payments"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "배다솜",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "inc-2026-0405",
+    "team-infra"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "송재헌",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "inc-2026-0312",
+    "inc-2026-0815",
+    "team-infra"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "신예준",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "inc-2026-1010",
+    "team-identity"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "오지우",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "team-search"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "윤가람",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "adr-004",
+    "team-search"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "이나래",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "inc-2026-0815",
+    "team-payments"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "인프라운영팀",
+   "type": "Team",
+   "aliases": [],
+   "docs": [
+    "ds-kafka-main",
+    "ds-ledger-db",
+    "ds-order-db",
+    "ds-pay-db",
+    "ds-session-cache",
+    "guide-onboarding",
+    "inc-2026-0312",
+    "inc-2026-0405",
+    "inc-2026-0611",
+    "inc-2026-0815",
+    "inc-2026-1010",
+    "svc-api-edge",
+    "svc-event-bus",
+    "team-identity",
+    "team-infra"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "임태현",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "adr-003",
+    "inc-2026-0520",
+    "team-search"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "장하린",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "meeting-2026-08-arch",
+    "team-data"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "정우진",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "adr-001",
+    "meeting-2026-08-arch",
+    "team-order"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "조은서",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "inc-2026-0405",
+    "team-identity"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "주문경험팀",
+   "type": "Team",
+   "aliases": [],
+   "docs": [
+    "guide-onboarding",
+    "inc-2026-0611",
+    "svc-cart",
+    "svc-inventory",
+    "svc-order-api",
+    "team-order"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "최유나",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "team-order"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "한유정",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "adr-006",
+    "meeting-2026-08-arch",
+    "team-payments"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "홍건우",
+   "type": "Person",
+   "aliases": [],
+   "docs": [
+    "inc-2026-0903",
+    "team-identity"
+   ],
+   "attributes": {}
+  },
+  {
+   "name": "회원인증팀",
+   "type": "Team",
+   "aliases": [],
+   "docs": [
+    "ds-member-db",
+    "guide-onboarding",
+    "inc-2026-0405",
+    "inc-2026-0903",
+    "inc-2026-1010",
+    "svc-member-auth",
+    "svc-notify",
+    "team-identity"
+   ],
+   "attributes": {}
+  }
+ ],
+ "edges": [
+  {
+   "s": "adr-001",
+   "r": "appliesTo",
+   "o": "order-api",
+   "docs": [
+    "adr-001",
+    "svc-order-api"
+   ]
+  },
+  {
+   "s": "adr-001",
+   "r": "decidedBy",
+   "o": "정우진",
+   "docs": [
+    "adr-001"
+   ]
+  },
+  {
+   "s": "adr-002",
+   "r": "appliesTo",
+   "o": "session-cache",
+   "docs": [
+    "adr-002",
+    "ds-session-cache"
+   ]
+  },
+  {
+   "s": "adr-002",
+   "r": "decidedBy",
+   "o": "김도윤",
+   "docs": [
+    "adr-002"
+   ]
+  },
+  {
+   "s": "adr-002",
+   "r": "motivatedBy",
+   "o": "inc-2026-0405",
+   "docs": [
+    "adr-002",
+    "inc-2026-0405"
+   ]
+  },
+  {
+   "s": "adr-003",
+   "r": "appliesTo",
+   "o": "search-index",
+   "docs": [
+    "adr-003",
+    "svc-search-index"
+   ]
+  },
+  {
+   "s": "adr-003",
+   "r": "decidedBy",
+   "o": "임태현",
+   "docs": [
+    "adr-003"
+   ]
+  },
+  {
+   "s": "adr-004",
+   "r": "appliesTo",
+   "o": "search-index",
+   "docs": [
+    "adr-004"
+   ]
+  },
+  {
+   "s": "adr-004",
+   "r": "decidedBy",
+   "o": "윤가람",
+   "docs": [
+    "adr-004"
+   ]
+  },
+  {
+   "s": "adr-004",
+   "r": "motivatedBy",
+   "o": "inc-2026-0520",
+   "docs": [
+    "adr-004"
+   ]
+  },
+  {
+   "s": "adr-004",
+   "r": "supersedes",
+   "o": "adr-003",
+   "docs": [
+    "adr-004"
+   ]
+  },
+  {
+   "s": "adr-005",
+   "r": "appliesTo",
+   "o": "pay-db",
+   "docs": [
+    "adr-005",
+    "ds-pay-db"
+   ]
+  },
+  {
+   "s": "adr-005",
+   "r": "decidedBy",
+   "o": "김도윤",
+   "docs": [
+    "adr-005"
+   ]
+  },
+  {
+   "s": "adr-005",
+   "r": "motivatedBy",
+   "o": "inc-2026-0312",
+   "docs": [
+    "adr-005",
+    "inc-2026-0312"
+   ]
+  },
+  {
+   "s": "adr-006",
+   "r": "appliesTo",
+   "o": "pay-gateway",
+   "docs": [
+    "adr-006"
+   ]
+  },
+  {
+   "s": "adr-006",
+   "r": "decidedBy",
+   "o": "한유정",
+   "docs": [
+    "adr-006"
+   ]
+  },
+  {
+   "s": "api-edge",
+   "r": "dependsOn",
+   "o": "member-auth",
+   "docs": [
+    "svc-api-edge"
+   ]
+  },
+  {
+   "s": "api-edge",
+   "r": "ownedBy",
+   "o": "인프라운영팀",
+   "docs": [
+    "svc-api-edge",
+    "team-infra"
+   ]
+  },
+  {
+   "s": "cart",
+   "r": "dependsOn",
+   "o": "inventory",
+   "docs": [
+    "svc-cart"
+   ]
+  },
+  {
+   "s": "cart",
+   "r": "dependsOn",
+   "o": "member-auth",
+   "docs": [
+    "svc-cart"
+   ]
+  },
+  {
+   "s": "cart",
+   "r": "ownedBy",
+   "o": "주문경험팀",
+   "docs": [
+    "svc-cart",
+    "team-order"
+   ]
+  },
+  {
+   "s": "cart",
+   "r": "usesStore",
+   "o": "session-cache",
+   "docs": [
+    "svc-cart"
+   ]
+  },
+  {
+   "s": "event-bus",
+   "r": "ownedBy",
+   "o": "인프라운영팀",
+   "docs": [
+    "svc-event-bus",
+    "team-infra"
+   ]
+  },
+  {
+   "s": "event-bus",
+   "r": "usesStore",
+   "o": "kafka-main",
+   "docs": [
+    "svc-event-bus"
+   ]
+  },
+  {
+   "s": "feature-store",
+   "r": "ownedBy",
+   "o": "데이터플랫폼팀",
+   "docs": [
+    "svc-feature-store",
+    "team-data"
+   ]
+  },
+  {
+   "s": "feature-store",
+   "r": "usesStore",
+   "o": "warehouse",
+   "docs": [
+    "svc-feature-store"
+   ]
+  },
+  {
+   "s": "fraud-check",
+   "r": "ownedBy",
+   "o": "데이터플랫폼팀",
+   "docs": [
+    "svc-fraud-check",
+    "team-data"
+   ]
+  },
+  {
+   "s": "fraud-check",
+   "r": "usesStore",
+   "o": "feature-store",
+   "docs": [
+    "svc-fraud-check"
+   ]
+  },
+  {
+   "s": "inc-2026-0312",
+   "r": "affected",
+   "o": "order-api",
+   "docs": [
+    "inc-2026-0312"
+   ]
+  },
+  {
+   "s": "inc-2026-0312",
+   "r": "affected",
+   "o": "pay-gateway",
+   "docs": [
+    "inc-2026-0312"
+   ]
+  },
+  {
+   "s": "inc-2026-0312",
+   "r": "resolvedBy",
+   "o": "송재헌",
+   "docs": [
+    "inc-2026-0312"
+   ]
+  },
+  {
+   "s": "inc-2026-0312",
+   "r": "rootCause",
+   "o": "pay-db",
+   "docs": [
+    "adr-005",
+    "inc-2026-0312"
+   ]
+  },
+  {
+   "s": "inc-2026-0405",
+   "r": "affected",
+   "o": "cart",
+   "docs": [
+    "inc-2026-0405"
+   ]
+  },
+  {
+   "s": "inc-2026-0405",
+   "r": "affected",
+   "o": "member-auth",
+   "docs": [
+    "inc-2026-0405"
+   ]
+  },
+  {
+   "s": "inc-2026-0405",
+   "r": "affected",
+   "o": "order-api",
+   "docs": [
+    "inc-2026-0405"
+   ]
+  },
+  {
+   "s": "inc-2026-0405",
+   "r": "resolvedBy",
+   "o": "배다솜",
+   "docs": [
+    "inc-2026-0405"
+   ]
+  },
+  {
+   "s": "inc-2026-0405",
+   "r": "rootCause",
+   "o": "session-cache",
+   "docs": [
+    "inc-2026-0405"
+   ]
+  },
+  {
+   "s": "inc-2026-0520",
+   "r": "affected",
+   "o": "search-api",
+   "docs": [
+    "inc-2026-0520"
+   ]
+  },
+  {
+   "s": "inc-2026-0520",
+   "r": "resolvedBy",
+   "o": "임태현",
+   "docs": [
+    "inc-2026-0520"
+   ]
+  },
+  {
+   "s": "inc-2026-0520",
+   "r": "rootCause",
+   "o": "search-index",
+   "docs": [
+    "inc-2026-0520"
+   ]
+  },
+  {
+   "s": "inc-2026-0611",
+   "r": "affected",
+   "o": "inventory",
+   "docs": [
+    "inc-2026-0611"
+   ]
+  },
+  {
+   "s": "inc-2026-0611",
+   "r": "affected",
+   "o": "order-api",
+   "docs": [
+    "inc-2026-0611"
+   ]
+  },
+  {
+   "s": "inc-2026-0611",
+   "r": "resolvedBy",
+   "o": "김도윤",
+   "docs": [
+    "inc-2026-0611"
+   ]
+  },
+  {
+   "s": "inc-2026-0611",
+   "r": "rootCause",
+   "o": "order-db",
+   "docs": [
+    "inc-2026-0611"
+   ]
+  },
+  {
+   "s": "inc-2026-0702",
+   "r": "affected",
+   "o": "recommend",
+   "docs": [
+    "inc-2026-0702"
+   ]
+  },
+  {
+   "s": "inc-2026-0702",
+   "r": "resolvedBy",
+   "o": "류채원",
+   "docs": [
+    "inc-2026-0702"
+   ]
+  },
+  {
+   "s": "inc-2026-0702",
+   "r": "rootCause",
+   "o": "feature-store",
+   "docs": [
+    "inc-2026-0702"
+   ]
+  },
+  {
+   "s": "inc-2026-0815",
+   "r": "affected",
+   "o": "ledger",
+   "docs": [
+    "inc-2026-0815"
+   ]
+  },
+  {
+   "s": "inc-2026-0815",
+   "r": "resolvedBy",
+   "o": "송재헌",
+   "docs": [
+    "inc-2026-0815"
+   ]
+  },
+  {
+   "s": "inc-2026-0815",
+   "r": "rootCause",
+   "o": "kafka-main",
+   "docs": [
+    "inc-2026-0815"
+   ]
+  },
+  {
+   "s": "inc-2026-0903",
+   "r": "affected",
+   "o": "notify",
+   "docs": [
+    "inc-2026-0903"
+   ]
+  },
+  {
+   "s": "inc-2026-0903",
+   "r": "resolvedBy",
+   "o": "홍건우",
+   "docs": [
+    "inc-2026-0903"
+   ]
+  },
+  {
+   "s": "inc-2026-0903",
+   "r": "rootCause",
+   "o": "member-db",
+   "docs": [
+    "inc-2026-0903"
+   ]
+  },
+  {
+   "s": "inc-2026-1010",
+   "r": "affected",
+   "o": "api-edge",
+   "docs": [
+    "inc-2026-1010"
+   ]
+  },
+  {
+   "s": "inc-2026-1010",
+   "r": "affected",
+   "o": "cart",
+   "docs": [
+    "inc-2026-1010"
+   ]
+  },
+  {
+   "s": "inc-2026-1010",
+   "r": "affected",
+   "o": "member-auth",
+   "docs": [
+    "svc-member-auth"
+   ]
+  },
+  {
+   "s": "inc-2026-1010",
+   "r": "affected",
+   "o": "order-api",
+   "docs": [
+    "inc-2026-1010"
+   ]
+  },
+  {
+   "s": "inc-2026-1010",
+   "r": "affected",
+   "o": "search-api",
+   "docs": [
+    "inc-2026-1010"
+   ]
+  },
+  {
+   "s": "inc-2026-1010",
+   "r": "resolvedBy",
+   "o": "신예준",
+   "docs": [
+    "inc-2026-1010"
+   ]
+  },
+  {
+   "s": "inc-2026-1010",
+   "r": "rootCause",
+   "o": "member-auth",
+   "docs": [
+    "inc-2026-1010"
+   ]
+  },
+  {
+   "s": "inventory",
+   "r": "ownedBy",
+   "o": "주문경험팀",
+   "docs": [
+    "svc-inventory",
+    "team-order"
+   ]
+  },
+  {
+   "s": "inventory",
+   "r": "usesStore",
+   "o": "event-bus",
+   "docs": [
+    "svc-inventory"
+   ]
+  },
+  {
+   "s": "inventory",
+   "r": "usesStore",
+   "o": "order-db",
+   "docs": [
+    "inc-2026-0611",
+    "svc-inventory",
+    "svc-order-api"
+   ]
+  },
+  {
+   "s": "kafka-main",
+   "r": "operatedBy",
+   "o": "인프라운영팀",
+   "docs": [
+    "ds-kafka-main"
+   ]
+  },
+  {
+   "s": "ledger",
+   "r": "dependsOn",
+   "o": "event-bus",
+   "docs": [
+    "svc-ledger"
+   ]
+  },
+  {
+   "s": "ledger",
+   "r": "ownedBy",
+   "o": "결제플랫폼팀",
+   "docs": [
+    "svc-ledger",
+    "team-payments"
+   ]
+  },
+  {
+   "s": "ledger",
+   "r": "usesStore",
+   "o": "ledger-db",
+   "docs": [
+    "svc-ledger"
+   ]
+  },
+  {
+   "s": "ledger-db",
+   "r": "operatedBy",
+   "o": "인프라운영팀",
+   "docs": [
+    "ds-ledger-db"
+   ]
+  },
+  {
+   "s": "member-auth",
+   "r": "ownedBy",
+   "o": "회원인증팀",
+   "docs": [
+    "svc-member-auth",
+    "team-identity"
+   ]
+  },
+  {
+   "s": "member-auth",
+   "r": "usesStore",
+   "o": "member-db",
+   "docs": [
+    "svc-member-auth"
+   ]
+  },
+  {
+   "s": "member-auth",
+   "r": "usesStore",
+   "o": "session-cache",
+   "docs": [
+    "svc-member-auth",
+    "team-identity"
+   ]
+  },
+  {
+   "s": "member-db",
+   "r": "operatedBy",
+   "o": "회원인증팀",
+   "docs": [
+    "ds-member-db",
+    "team-identity"
+   ]
+  },
+  {
+   "s": "notify",
+   "r": "dependsOn",
+   "o": "event-bus",
+   "docs": [
+    "svc-notify"
+   ]
+  },
+  {
+   "s": "notify",
+   "r": "dependsOn",
+   "o": "member-auth",
+   "docs": [
+    "svc-notify"
+   ]
+  },
+  {
+   "s": "notify",
+   "r": "ownedBy",
+   "o": "회원인증팀",
+   "docs": [
+    "svc-notify",
+    "team-identity"
+   ]
+  },
+  {
+   "s": "order-api",
+   "r": "dependsOn",
+   "o": "inventory",
+   "docs": [
+    "svc-order-api",
+    "team-order"
+   ]
+  },
+  {
+   "s": "order-api",
+   "r": "dependsOn",
+   "o": "member-auth",
+   "docs": [
+    "svc-order-api"
+   ]
+  },
+  {
+   "s": "order-api",
+   "r": "dependsOn",
+   "o": "pay-gateway",
+   "docs": [
+    "svc-order-api"
+   ]
+  },
+  {
+   "s": "order-api",
+   "r": "ownedBy",
+   "o": "주문경험팀",
+   "docs": [
+    "svc-order-api",
+    "team-order"
+   ]
+  },
+  {
+   "s": "order-api",
+   "r": "usesStore",
+   "o": "order-db",
+   "docs": [
+    "svc-order-api"
+   ]
+  },
+  {
+   "s": "order-db",
+   "r": "operatedBy",
+   "o": "인프라운영팀",
+   "docs": [
+    "ds-order-db"
+   ]
+  },
+  {
+   "s": "pay-db",
+   "r": "operatedBy",
+   "o": "인프라운영팀",
+   "docs": [
+    "ds-pay-db"
+   ]
+  },
+  {
+   "s": "pay-gateway",
+   "r": "dependsOn",
+   "o": "fraud-check",
+   "docs": [
+    "adr-006",
+    "svc-pay-gateway"
+   ]
+  },
+  {
+   "s": "pay-gateway",
+   "r": "dependsOn",
+   "o": "ledger",
+   "docs": [
+    "svc-pay-gateway"
+   ]
+  },
+  {
+   "s": "pay-gateway",
+   "r": "ownedBy",
+   "o": "결제플랫폼팀",
+   "docs": [
+    "svc-pay-gateway",
+    "team-payments"
+   ]
+  },
+  {
+   "s": "pay-gateway",
+   "r": "usesStore",
+   "o": "pay-db",
+   "docs": [
+    "svc-pay-gateway"
+   ]
+  },
+  {
+   "s": "recommend",
+   "r": "dependsOn",
+   "o": "search-api",
+   "docs": [
+    "svc-recommend"
+   ]
+  },
+  {
+   "s": "recommend",
+   "r": "ownedBy",
+   "o": "검색추천팀",
+   "docs": [
+    "svc-recommend",
+    "team-search"
+   ]
+  },
+  {
+   "s": "recommend",
+   "r": "usesStore",
+   "o": "feature-store",
+   "docs": [
+    "svc-recommend"
+   ]
+  },
+  {
+   "s": "search-api",
+   "r": "dependsOn",
+   "o": "member-auth",
+   "docs": [
+    "svc-search-api"
+   ]
+  },
+  {
+   "s": "search-api",
+   "r": "ownedBy",
+   "o": "검색추천팀",
+   "docs": [
+    "svc-search-api",
+    "team-search"
+   ]
+  },
+  {
+   "s": "search-api",
+   "r": "usesStore",
+   "o": "search-cluster",
+   "docs": [
+    "svc-search-api"
+   ]
+  },
+  {
+   "s": "search-cluster",
+   "r": "operatedBy",
+   "o": "검색추천팀",
+   "docs": [
+    "ds-search-cluster",
+    "team-search"
+   ]
+  },
+  {
+   "s": "search-index",
+   "r": "dependsOn",
+   "o": "event-bus",
+   "docs": [
+    "svc-search-index"
+   ]
+  },
+  {
+   "s": "search-index",
+   "r": "ownedBy",
+   "o": "검색추천팀",
+   "docs": [
+    "svc-search-index",
+    "team-search"
+   ]
+  },
+  {
+   "s": "search-index",
+   "r": "usesStore",
+   "o": "search-cluster",
+   "docs": [
+    "svc-search-index"
+   ]
+  },
+  {
+   "s": "session-cache",
+   "r": "operatedBy",
+   "o": "인프라운영팀",
+   "docs": [
+    "ds-session-cache",
+    "team-identity"
+   ]
+  },
+  {
+   "s": "warehouse",
+   "r": "operatedBy",
+   "o": "데이터플랫폼팀",
+   "docs": [
+    "ds-warehouse",
+    "team-data"
+   ]
+  },
+  {
+   "s": "강민재",
+   "r": "memberOf",
+   "o": "주문경험팀",
+   "docs": [
+    "inc-2026-0611",
+    "team-order"
+   ]
+  },
+  {
+   "s": "김도윤",
+   "r": "leads",
+   "o": "인프라운영팀",
+   "docs": [
+    "inc-2026-0611",
+    "team-infra"
+   ]
+  },
+  {
+   "s": "김도윤",
+   "r": "memberOf",
+   "o": "인프라운영팀",
+   "docs": [
+    "inc-2026-1010"
+   ]
+  },
+  {
+   "s": "류채원",
+   "r": "memberOf",
+   "o": "데이터플랫폼팀",
+   "docs": [
+    "inc-2026-0702",
+    "team-data"
+   ]
+  },
+  {
+   "s": "문성빈",
+   "r": "memberOf",
+   "o": "데이터플랫폼팀",
+   "docs": [
+    "team-data"
+   ]
+  },
+  {
+   "s": "박시온",
+   "r": "memberOf",
+   "o": "결제플랫폼팀",
+   "docs": [
+    "inc-2026-0312",
+    "team-payments"
+   ]
+  },
+  {
+   "s": "배다솜",
+   "r": "memberOf",
+   "o": "인프라운영팀",
+   "docs": [
+    "inc-2026-0405",
+    "team-infra"
+   ]
+  },
+  {
+   "s": "송재헌",
+   "r": "memberOf",
+   "o": "인프라운영팀",
+   "docs": [
+    "inc-2026-0312",
+    "inc-2026-0815",
+    "team-infra"
+   ]
+  },
+  {
+   "s": "신예준",
+   "r": "leads",
+   "o": "회원인증팀",
+   "docs": [
+    "inc-2026-1010",
+    "team-identity"
+   ]
+  },
+  {
+   "s": "오지우",
+   "r": "memberOf",
+   "o": "검색추천팀",
+   "docs": [
+    "team-search"
+   ]
+  },
+  {
+   "s": "윤가람",
+   "r": "leads",
+   "o": "검색추천팀",
+   "docs": [
+    "team-search"
+   ]
+  },
+  {
+   "s": "이나래",
+   "r": "memberOf",
+   "o": "결제플랫폼팀",
+   "docs": [
+    "inc-2026-0815",
+    "team-payments"
+   ]
+  },
+  {
+   "s": "임태현",
+   "r": "memberOf",
+   "o": "검색추천팀",
+   "docs": [
+    "inc-2026-0520",
+    "team-search"
+   ]
+  },
+  {
+   "s": "장하린",
+   "r": "leads",
+   "o": "데이터플랫폼팀",
+   "docs": [
+    "team-data"
+   ]
+  },
+  {
+   "s": "정우진",
+   "r": "leads",
+   "o": "주문경험팀",
+   "docs": [
+    "team-order"
+   ]
+  },
+  {
+   "s": "조은서",
+   "r": "memberOf",
+   "o": "회원인증팀",
+   "docs": [
+    "inc-2026-0405",
+    "team-identity"
+   ]
+  },
+  {
+   "s": "최유나",
+   "r": "memberOf",
+   "o": "주문경험팀",
+   "docs": [
+    "team-order"
+   ]
+  },
+  {
+   "s": "한유정",
+   "r": "leads",
+   "o": "결제플랫폼팀",
+   "docs": [
+    "team-payments"
+   ]
+  },
+  {
+   "s": "홍건우",
+   "r": "memberOf",
+   "o": "회원인증팀",
+   "docs": [
+    "inc-2026-0903",
+    "team-identity"
+   ]
+  }
+ ]
+}

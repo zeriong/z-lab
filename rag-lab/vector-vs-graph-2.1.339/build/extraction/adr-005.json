@@ -1,0 +1,106 @@
+{
+ "doc": "adr-005",
+ "wall_s": 6.91,
+ "parsed": {
+  "entities": [
+   {
+    "name": "ADR-005",
+    "type": "Decision",
+    "aliases": [
+     "결제 DB 커넥션 풀러 도입"
+    ]
+   },
+   {
+    "name": "김도윤",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "INC-2026-0312",
+    "type": "Incident",
+    "aliases": []
+   },
+   {
+    "name": "pay-db",
+    "type": "Datastore",
+    "aliases": [
+     "결제 DB"
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "subject": "ADR-005",
+    "relation": "decidedBy",
+    "object": "김도윤"
+   },
+   {
+    "subject": "ADR-005",
+    "relation": "motivatedBy",
+    "object": "INC-2026-0312"
+   },
+   {
+    "subject": "ADR-005",
+    "relation": "appliesTo",
+    "object": "pay-db"
+   },
+   {
+    "subject": "INC-2026-0312",
+    "relation": "rootCause",
+    "object": "pay-db"
+   }
+  ],
+  "attributes": [
+   {
+    "entity": "ADR-005",
+    "key": "status",
+    "value": "채택"
+   },
+   {
+    "entity": "ADR-005",
+    "key": "date",
+    "value": "2026-03-25"
+   }
+  ]
+ },
+ "raw": "{\"entities\": [{\"name\": \"ADR-005\", \"type\": \"Decision\", \"aliases\": [\"결제 DB 커넥션 풀러 도입\"]}, {\"name\": \"김도윤\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"INC-2026-0312\", \"type\": \"Incident\", \"aliases\": []}, {\"name\": \"pay-db\", \"type\": \"Datastore\", \"aliases\": [\"결제 DB\"]}], \"relations\": [{\"subject\": \"ADR-005\", \"relation\": \"decidedBy\", \"object\": \"김도윤\"}, {\"subject\": \"ADR-005\", \"relation\": \"motivatedBy\", \"object\": \"INC-2026-0312\"}, {\"subject\": \"ADR-005\", \"relation\": \"appliesTo\", \"object\": \"pay-db\"}, {\"subject\": \"INC-2026-0312\", \"relation\": \"rootCause\", \"object\": \"pay-db\"}], \"attributes\": [{\"entity\": \"ADR-005\", \"key\": \"status\", \"value\": \"채택\"}, {\"entity\": \"ADR-005\", \"key\": \"date\", \"value\": \"2026-03-25\"}]}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3928,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 875,
+  "output_tokens_details": {
+   "thinking_tokens": 517
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3928,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 875,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 3928,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3928
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 6261,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

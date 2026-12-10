@@ -1,0 +1,129 @@
+{
+ "doc": "svc-order-api",
+ "wall_s": 4.12,
+ "parsed": {
+  "entities": [
+   {
+    "name": "order-api",
+    "type": "Service",
+    "aliases": [
+     "주문 API"
+    ]
+   },
+   {
+    "name": "주문경험팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "inventory",
+    "type": "Service",
+    "aliases": [
+     "재고"
+    ]
+   },
+   {
+    "name": "pay-gateway",
+    "type": "Service",
+    "aliases": [
+     "결제 게이트웨이"
+    ]
+   },
+   {
+    "name": "member-auth",
+    "type": "Service",
+    "aliases": [
+     "회원 인증"
+    ]
+   },
+   {
+    "name": "order-db",
+    "type": "Datastore",
+    "aliases": []
+   },
+   {
+    "name": "ADR-001",
+    "type": "Decision",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "order-api",
+    "relation": "ownedBy",
+    "object": "주문경험팀"
+   },
+   {
+    "subject": "order-api",
+    "relation": "dependsOn",
+    "object": "inventory"
+   },
+   {
+    "subject": "order-api",
+    "relation": "dependsOn",
+    "object": "pay-gateway"
+   },
+   {
+    "subject": "order-api",
+    "relation": "dependsOn",
+    "object": "member-auth"
+   },
+   {
+    "subject": "order-api",
+    "relation": "usesStore",
+    "object": "order-db"
+   },
+   {
+    "subject": "inventory",
+    "relation": "usesStore",
+    "object": "order-db"
+   },
+   {
+    "subject": "ADR-001",
+    "relation": "appliesTo",
+    "object": "order-api"
+   }
+  ],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"order-api\", \"type\": \"Service\", \"aliases\": [\"주문 API\"]}, {\"name\": \"주문경험팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"inventory\", \"type\": \"Service\", \"aliases\": [\"재고\"]}, {\"name\": \"pay-gateway\", \"type\": \"Service\", \"aliases\": [\"결제 게이트웨이\"]}, {\"name\": \"member-auth\", \"type\": \"Service\", \"aliases\": [\"회원 인증\"]}, {\"name\": \"order-db\", \"type\": \"Datastore\", \"aliases\": []}, {\"name\": \"ADR-001\", \"type\": \"Decision\", \"aliases\": []}],\n\"relations\": [{\"subject\": \"order-api\", \"relation\": \"ownedBy\", \"object\": \"주문경험팀\"}, {\"subject\": \"order-api\", \"relation\": \"dependsOn\", \"object\": \"inventory\"}, {\"subject\": \"order-api\", \"relation\": \"dependsOn\", \"object\": \"pay-gateway\"}, {\"subject\": \"order-api\", \"relation\": \"dependsOn\", \"object\": \"member-auth\"}, {\"subject\": \"order-api\", \"relation\": \"usesStore\", \"object\": \"order-db\"}, {\"subject\": \"inventory\", \"relation\": \"usesStore\", \"object\": \"order-db\"}, {\"subject\": \"ADR-001\", \"relation\": \"appliesTo\", \"object\": \"order-api\"}],\n\"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2133,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 458,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2133,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 458,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2133,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2133
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 3249,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

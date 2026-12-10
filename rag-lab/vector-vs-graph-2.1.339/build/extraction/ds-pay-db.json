@@ -1,0 +1,76 @@
+{
+ "doc": "ds-pay-db",
+ "wall_s": 3.09,
+ "parsed": {
+  "entities": [
+   {
+    "name": "pay-db",
+    "type": "Datastore",
+    "aliases": []
+   },
+   {
+    "name": "인프라운영팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "ADR-005",
+    "type": "Decision",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "pay-db",
+    "relation": "operatedBy",
+    "object": "인프라운영팀"
+   },
+   {
+    "subject": "ADR-005",
+    "relation": "appliesTo",
+    "object": "pay-db"
+   }
+  ],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"pay-db\", \"type\": \"Datastore\", \"aliases\": []}, {\"name\": \"인프라운영팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"ADR-005\", \"type\": \"Decision\", \"aliases\": []}], \"relations\": [{\"subject\": \"pay-db\", \"relation\": \"operatedBy\", \"object\": \"인프라운영팀\"}, {\"subject\": \"ADR-005\", \"relation\": \"appliesTo\", \"object\": \"pay-db\"}], \"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2073,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 172,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2073,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 172,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2073,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2073
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 2215,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

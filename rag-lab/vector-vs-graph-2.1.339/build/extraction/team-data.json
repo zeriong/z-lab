@@ -1,0 +1,127 @@
+{
+ "doc": "team-data",
+ "wall_s": 4.01,
+ "parsed": {
+  "entities": [
+   {
+    "name": "데이터플랫폼팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "결제플랫폼팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "장하린",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "문성빈",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "류채원",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "feature-store",
+    "type": "Service",
+    "aliases": [
+     "피처 스토어"
+    ]
+   },
+   {
+    "name": "fraud-check",
+    "type": "Service",
+    "aliases": [
+     "이상거래 탐지"
+    ]
+   },
+   {
+    "name": "warehouse",
+    "type": "Datastore",
+    "aliases": [
+     "분석용 데이터 웨어하우스"
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "subject": "장하린",
+    "relation": "leads",
+    "object": "데이터플랫폼팀"
+   },
+   {
+    "subject": "문성빈",
+    "relation": "memberOf",
+    "object": "데이터플랫폼팀"
+   },
+   {
+    "subject": "류채원",
+    "relation": "memberOf",
+    "object": "데이터플랫폼팀"
+   },
+   {
+    "subject": "feature-store",
+    "relation": "ownedBy",
+    "object": "데이터플랫폼팀"
+   },
+   {
+    "subject": "fraud-check",
+    "relation": "ownedBy",
+    "object": "데이터플랫폼팀"
+   },
+   {
+    "subject": "warehouse",
+    "relation": "operatedBy",
+    "object": "데이터플랫폼팀"
+   }
+  ],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"데이터플랫폼팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"결제플랫폼팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"장하린\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"문성빈\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"류채원\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"feature-store\", \"type\": \"Service\", \"aliases\": [\"피처 스토어\"]}, {\"name\": \"fraud-check\", \"type\": \"Service\", \"aliases\": [\"이상거래 탐지\"]}, {\"name\": \"warehouse\", \"type\": \"Datastore\", \"aliases\": [\"분석용 데이터 웨어하우스\"]}],\n \"relations\": [{\"subject\": \"장하린\", \"relation\": \"leads\", \"object\": \"데이터플랫폼팀\"}, {\"subject\": \"문성빈\", \"relation\": \"memberOf\", \"object\": \"데이터플랫폼팀\"}, {\"subject\": \"류채원\", \"relation\": \"memberOf\", \"object\": \"데이터플랫폼팀\"}, {\"subject\": \"feature-store\", \"relation\": \"ownedBy\", \"object\": \"데이터플랫폼팀\"}, {\"subject\": \"fraud-check\", \"relation\": \"ownedBy\", \"object\": \"데이터플랫폼팀\"}, {\"subject\": \"warehouse\", \"relation\": \"operatedBy\", \"object\": \"데이터플랫폼팀\"}],\n \"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2092,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 501,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2092,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 501,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2092,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2092
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 3132,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

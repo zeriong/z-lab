@@ -1,0 +1,111 @@
+{
+ "doc": "inc-2026-0520",
+ "wall_s": 3.76,
+ "parsed": {
+  "entities": [
+   {
+    "name": "INC-2026-0520",
+    "type": "Incident",
+    "aliases": [
+     "검색 결과 누락"
+    ]
+   },
+   {
+    "name": "search-api",
+    "type": "Service",
+    "aliases": []
+   },
+   {
+    "name": "search-index",
+    "type": "Service",
+    "aliases": [
+     "색인 파이프라인"
+    ]
+   },
+   {
+    "name": "임태현",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "검색추천팀",
+    "type": "Team",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "INC-2026-0520",
+    "relation": "affected",
+    "object": "search-api"
+   },
+   {
+    "subject": "INC-2026-0520",
+    "relation": "rootCause",
+    "object": "search-index"
+   },
+   {
+    "subject": "INC-2026-0520",
+    "relation": "resolvedBy",
+    "object": "임태현"
+   },
+   {
+    "subject": "임태현",
+    "relation": "memberOf",
+    "object": "검색추천팀"
+   }
+  ],
+  "attributes": [
+   {
+    "entity": "INC-2026-0520",
+    "key": "severity",
+    "value": "SEV3"
+   },
+   {
+    "entity": "INC-2026-0520",
+    "key": "date",
+    "value": "2026-05-20"
+   }
+  ]
+ },
+ "raw": "{\"entities\": [{\"name\": \"INC-2026-0520\", \"type\": \"Incident\", \"aliases\": [\"검색 결과 누락\"]}, {\"name\": \"search-api\", \"type\": \"Service\", \"aliases\": []}, {\"name\": \"search-index\", \"type\": \"Service\", \"aliases\": [\"색인 파이프라인\"]}, {\"name\": \"임태현\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"검색추천팀\", \"type\": \"Team\", \"aliases\": []}],\n\"relations\": [{\"subject\": \"INC-2026-0520\", \"relation\": \"affected\", \"object\": \"search-api\"}, {\"subject\": \"INC-2026-0520\", \"relation\": \"rootCause\", \"object\": \"search-index\"}, {\"subject\": \"INC-2026-0520\", \"relation\": \"resolvedBy\", \"object\": \"임태현\"}, {\"subject\": \"임태현\", \"relation\": \"memberOf\", \"object\": \"검색추천팀\"}],\n\"attributes\": [{\"entity\": \"INC-2026-0520\", \"key\": \"severity\", \"value\": \"SEV3\"}, {\"entity\": \"INC-2026-0520\", \"key\": \"date\", \"value\": \"2026-05-20\"}]}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2204,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 378,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2204,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 378,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2204,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2204
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 2897,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

@@ -1,0 +1,158 @@
+{
+ "doc": "inc-2026-1010",
+ "wall_s": 4.76,
+ "parsed": {
+  "entities": [
+   {
+    "name": "INC-2026-1010",
+    "type": "Incident",
+    "aliases": []
+   },
+   {
+    "name": "api-edge",
+    "type": "Service",
+    "aliases": [
+     "API 엣지"
+    ]
+   },
+   {
+    "name": "order-api",
+    "type": "Service",
+    "aliases": []
+   },
+   {
+    "name": "search-api",
+    "type": "Service",
+    "aliases": []
+   },
+   {
+    "name": "cart",
+    "type": "Service",
+    "aliases": [
+     "장바구니"
+    ]
+   },
+   {
+    "name": "member-auth",
+    "type": "Service",
+    "aliases": [
+     "회원 인증"
+    ]
+   },
+   {
+    "name": "신예준",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "김도윤",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "인프라운영팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "회원인증팀",
+    "type": "Team",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "INC-2026-1010",
+    "relation": "affected",
+    "object": "api-edge"
+   },
+   {
+    "subject": "INC-2026-1010",
+    "relation": "affected",
+    "object": "order-api"
+   },
+   {
+    "subject": "INC-2026-1010",
+    "relation": "affected",
+    "object": "search-api"
+   },
+   {
+    "subject": "INC-2026-1010",
+    "relation": "affected",
+    "object": "cart"
+   },
+   {
+    "subject": "INC-2026-1010",
+    "relation": "rootCause",
+    "object": "member-auth"
+   },
+   {
+    "subject": "INC-2026-1010",
+    "relation": "resolvedBy",
+    "object": "신예준"
+   },
+   {
+    "subject": "김도윤",
+    "relation": "memberOf",
+    "object": "인프라운영팀"
+   },
+   {
+    "subject": "신예준",
+    "relation": "leads",
+    "object": "회원인증팀"
+   }
+  ],
+  "attributes": [
+   {
+    "entity": "INC-2026-1010",
+    "key": "severity",
+    "value": "SEV1"
+   },
+   {
+    "entity": "INC-2026-1010",
+    "key": "date",
+    "value": "2026-10-10"
+   }
+  ]
+ },
+ "raw": "{\"entities\": [{\"name\": \"INC-2026-1010\", \"type\": \"Incident\", \"aliases\": []}, {\"name\": \"api-edge\", \"type\": \"Service\", \"aliases\": [\"API 엣지\"]}, {\"name\": \"order-api\", \"type\": \"Service\", \"aliases\": []}, {\"name\": \"search-api\", \"type\": \"Service\", \"aliases\": []}, {\"name\": \"cart\", \"type\": \"Service\", \"aliases\": [\"장바구니\"]}, {\"name\": \"member-auth\", \"type\": \"Service\", \"aliases\": [\"회원 인증\"]}, {\"name\": \"신예준\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"김도윤\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"인프라운영팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"회원인증팀\", \"type\": \"Team\", \"aliases\": []}],\n\"relations\": [{\"subject\": \"INC-2026-1010\", \"relation\": \"affected\", \"object\": \"api-edge\"}, {\"subject\": \"INC-2026-1010\", \"relation\": \"affected\", \"object\": \"order-api\"}, {\"subject\": \"INC-2026-1010\", \"relation\": \"affected\", \"object\": \"search-api\"}, {\"subject\": \"INC-2026-1010\", \"relation\": \"affected\", \"object\": \"cart\"}, {\"subject\": \"INC-2026-1010\", \"relation\": \"rootCause\", \"object\": \"member-auth\"}, {\"subject\": \"INC-2026-1010\", \"relation\": \"resolvedBy\", \"object\": \"신예준\"}, {\"subject\": \"김도윤\", \"relation\": \"memberOf\", \"object\": \"인프라운영팀\"}, {\"subject\": \"신예준\", \"relation\": \"leads\", \"object\": \"회원인증팀\"}],\n\"attributes\": [{\"entity\": \"INC-2026-1010\", \"key\": \"severity\", \"value\": \"SEV1\"}, {\"entity\": \"INC-2026-1010\", \"key\": \"date\", \"value\": \"2026-10-10\"}]}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2199,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 638,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2199,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 638,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2199,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2199
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 3896,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

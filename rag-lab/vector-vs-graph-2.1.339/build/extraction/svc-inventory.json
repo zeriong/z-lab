@@ -1,0 +1,90 @@
+{
+ "doc": "svc-inventory",
+ "wall_s": 5.28,
+ "parsed": {
+  "entities": [
+   {
+    "name": "inventory",
+    "type": "Service",
+    "aliases": [
+     "재고"
+    ]
+   },
+   {
+    "name": "주문경험팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "event-bus",
+    "type": "Datastore",
+    "aliases": [
+     "이벤트 버스"
+    ]
+   },
+   {
+    "name": "order-db",
+    "type": "Datastore",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "inventory",
+    "relation": "ownedBy",
+    "object": "주문경험팀"
+   },
+   {
+    "subject": "inventory",
+    "relation": "usesStore",
+    "object": "event-bus"
+   },
+   {
+    "subject": "inventory",
+    "relation": "usesStore",
+    "object": "order-db"
+   }
+  ],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"inventory\", \"type\": \"Service\", \"aliases\": [\"재고\"]}, {\"name\": \"주문경험팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"event-bus\", \"type\": \"Datastore\", \"aliases\": [\"이벤트 버스\"]}, {\"name\": \"order-db\", \"type\": \"Datastore\", \"aliases\": []}], \"relations\": [{\"subject\": \"inventory\", \"relation\": \"ownedBy\", \"object\": \"주문경험팀\"}, {\"subject\": \"inventory\", \"relation\": \"usesStore\", \"object\": \"event-bus\"}, {\"subject\": \"inventory\", \"relation\": \"usesStore\", \"object\": \"order-db\"}], \"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2055,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 572,
+  "output_tokens_details": {
+   "thinking_tokens": 338
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2055,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 572,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2055,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2055
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 4421,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

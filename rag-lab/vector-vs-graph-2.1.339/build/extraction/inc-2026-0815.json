@@ -1,0 +1,126 @@
+{
+ "doc": "inc-2026-0815",
+ "wall_s": 4.36,
+ "parsed": {
+  "entities": [
+   {
+    "name": "INC-2026-0815",
+    "type": "Incident",
+    "aliases": [
+     "정산 누락"
+    ]
+   },
+   {
+    "name": "ledger",
+    "type": "Service",
+    "aliases": [
+     "정산 원장"
+    ]
+   },
+   {
+    "name": "kafka-main",
+    "type": "Datastore",
+    "aliases": []
+   },
+   {
+    "name": "송재헌",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "이나래",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "결제플랫폼팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "인프라운영팀",
+    "type": "Team",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "INC-2026-0815",
+    "relation": "affected",
+    "object": "ledger"
+   },
+   {
+    "subject": "INC-2026-0815",
+    "relation": "rootCause",
+    "object": "kafka-main"
+   },
+   {
+    "subject": "INC-2026-0815",
+    "relation": "resolvedBy",
+    "object": "송재헌"
+   },
+   {
+    "subject": "이나래",
+    "relation": "memberOf",
+    "object": "결제플랫폼팀"
+   },
+   {
+    "subject": "송재헌",
+    "relation": "memberOf",
+    "object": "인프라운영팀"
+   }
+  ],
+  "attributes": [
+   {
+    "entity": "INC-2026-0815",
+    "key": "severity",
+    "value": "SEV2"
+   },
+   {
+    "entity": "INC-2026-0815",
+    "key": "date",
+    "value": "2026-08-15"
+   }
+  ]
+ },
+ "raw": "{\"entities\": [{\"name\": \"INC-2026-0815\", \"type\": \"Incident\", \"aliases\": [\"정산 누락\"]}, {\"name\": \"ledger\", \"type\": \"Service\", \"aliases\": [\"정산 원장\"]}, {\"name\": \"kafka-main\", \"type\": \"Datastore\", \"aliases\": []}, {\"name\": \"송재헌\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"이나래\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"결제플랫폼팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"인프라운영팀\", \"type\": \"Team\", \"aliases\": []}],\n\"relations\": [{\"subject\": \"INC-2026-0815\", \"relation\": \"affected\", \"object\": \"ledger\"}, {\"subject\": \"INC-2026-0815\", \"relation\": \"rootCause\", \"object\": \"kafka-main\"}, {\"subject\": \"INC-2026-0815\", \"relation\": \"resolvedBy\", \"object\": \"송재헌\"}, {\"subject\": \"이나래\", \"relation\": \"memberOf\", \"object\": \"결제플랫폼팀\"}, {\"subject\": \"송재헌\", \"relation\": \"memberOf\", \"object\": \"인프라운영팀\"}],\n\"attributes\": [{\"entity\": \"INC-2026-0815\", \"key\": \"severity\", \"value\": \"SEV2\"}, {\"entity\": \"INC-2026-0815\", \"key\": \"date\", \"value\": \"2026-08-15\"}]}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2216,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 473,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2216,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 473,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2216,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2216
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 3073,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}
