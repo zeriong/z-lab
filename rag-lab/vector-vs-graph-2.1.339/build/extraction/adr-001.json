@@ -1,0 +1,91 @@
+{
+ "doc": "adr-001",
+ "wall_s": 5.89,
+ "parsed": {
+  "entities": [
+   {
+    "name": "ADR-001",
+    "type": "Decision",
+    "aliases": [
+     "주문-결제 동기 호출 유지"
+    ]
+   },
+   {
+    "name": "정우진",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "order-api",
+    "type": "Service",
+    "aliases": [
+     "주문 API"
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "subject": "ADR-001",
+    "relation": "decidedBy",
+    "object": "정우진"
+   },
+   {
+    "subject": "ADR-001",
+    "relation": "appliesTo",
+    "object": "order-api"
+   }
+  ],
+  "attributes": [
+   {
+    "entity": "ADR-001",
+    "key": "status",
+    "value": "채택"
+   },
+   {
+    "entity": "ADR-001",
+    "key": "date",
+    "value": "2025-11-20"
+   }
+  ]
+ },
+ "raw": "{\"entities\": [{\"name\": \"ADR-001\", \"type\": \"Decision\", \"aliases\": [\"주문-결제 동기 호출 유지\"]}, {\"name\": \"정우진\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"order-api\", \"type\": \"Service\", \"aliases\": [\"주문 API\"]}],\n\"relations\": [{\"subject\": \"ADR-001\", \"relation\": \"decidedBy\", \"object\": \"정우진\"}, {\"subject\": \"ADR-001\", \"relation\": \"appliesTo\", \"object\": \"order-api\"}],\n\"attributes\": [{\"entity\": \"ADR-001\", \"key\": \"status\", \"value\": \"채택\"}, {\"entity\": \"ADR-001\", \"key\": \"date\", \"value\": \"2025-11-20\"}]}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4032,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 665,
+  "output_tokens_details": {
+   "thinking_tokens": 420
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4032,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 665,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 4032,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4032
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 5077,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

@@ -1,0 +1,80 @@
+{
+ "doc": "guide-onboarding",
+ "wall_s": 2.58,
+ "parsed": {
+  "entities": [
+   {
+    "name": "결제플랫폼팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "주문경험팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "검색추천팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "인프라운영팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "데이터플랫폼팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "회원인증팀",
+    "type": "Team",
+    "aliases": []
+   }
+  ],
+  "relations": [],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"결제플랫폼팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"주문경험팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"검색추천팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"인프라운영팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"데이터플랫폼팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"회원인증팀\", \"type\": \"Team\", \"aliases\": []}], \"relations\": [], \"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2165,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 191,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2165,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 191,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2165,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2165
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 1726,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

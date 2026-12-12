@@ -1,0 +1,92 @@
+{
+ "doc": "svc-notify",
+ "wall_s": 3.28,
+ "parsed": {
+  "entities": [
+   {
+    "name": "notify",
+    "type": "Service",
+    "aliases": [
+     "알림 발송"
+    ]
+   },
+   {
+    "name": "event-bus",
+    "type": "Service",
+    "aliases": [
+     "이벤트 버스"
+    ]
+   },
+   {
+    "name": "member-auth",
+    "type": "Service",
+    "aliases": [
+     "회원 인증"
+    ]
+   },
+   {
+    "name": "회원인증팀",
+    "type": "Team",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "notify",
+    "relation": "ownedBy",
+    "object": "회원인증팀"
+   },
+   {
+    "subject": "notify",
+    "relation": "dependsOn",
+    "object": "event-bus"
+   },
+   {
+    "subject": "notify",
+    "relation": "dependsOn",
+    "object": "member-auth"
+   }
+  ],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"notify\", \"type\": \"Service\", \"aliases\": [\"알림 발송\"]}, {\"name\": \"event-bus\", \"type\": \"Service\", \"aliases\": [\"이벤트 버스\"]}, {\"name\": \"member-auth\", \"type\": \"Service\", \"aliases\": [\"회원 인증\"]}, {\"name\": \"회원인증팀\", \"type\": \"Team\", \"aliases\": []}],\n\"relations\": [{\"subject\": \"notify\", \"relation\": \"ownedBy\", \"object\": \"회원인증팀\"}, {\"subject\": \"notify\", \"relation\": \"dependsOn\", \"object\": \"event-bus\"}, {\"subject\": \"notify\", \"relation\": \"dependsOn\", \"object\": \"member-auth\"}],\n\"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2053,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 243,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2053,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 243,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2053,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2053
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 2384,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

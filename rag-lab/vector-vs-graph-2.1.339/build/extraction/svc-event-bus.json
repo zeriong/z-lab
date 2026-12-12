@@ -1,0 +1,78 @@
+{
+ "doc": "svc-event-bus",
+ "wall_s": 2.58,
+ "parsed": {
+  "entities": [
+   {
+    "name": "event-bus",
+    "type": "Service",
+    "aliases": [
+     "이벤트 버스"
+    ]
+   },
+   {
+    "name": "인프라운영팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "kafka-main",
+    "type": "Datastore",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "event-bus",
+    "relation": "ownedBy",
+    "object": "인프라운영팀"
+   },
+   {
+    "subject": "event-bus",
+    "relation": "usesStore",
+    "object": "kafka-main"
+   }
+  ],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"event-bus\", \"type\": \"Service\", \"aliases\": [\"이벤트 버스\"]}, {\"name\": \"인프라운영팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"kafka-main\", \"type\": \"Datastore\", \"aliases\": []}], \"relations\": [{\"subject\": \"event-bus\", \"relation\": \"ownedBy\", \"object\": \"인프라운영팀\"}, {\"subject\": \"event-bus\", \"relation\": \"usesStore\", \"object\": \"kafka-main\"}], \"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2086,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 180,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2086,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 180,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2086,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2086
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 1703,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

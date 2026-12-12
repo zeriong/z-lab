@@ -1,0 +1,731 @@
+{
+ "runs": 144,
+ "missing_result": [],
+ "arms": {
+  "N": {
+   "n": 36,
+   "correct": 33,
+   "accuracy": 0.917,
+   "f1_mean": 0.992,
+   "tool_calls_mean": 4.4,
+   "tool_result_tokens_mean": 1200.9,
+   "input_total_mean": 29758.1,
+   "input_total_median": 28274.0,
+   "output_tokens_mean": 822.8,
+   "duration_s_mean": 7.36,
+   "duration_s_median": 6.37,
+   "turns_mean": 5.4,
+   "first_turn_input_median": 5907.5,
+   "variable_input_mean": 5630.6
+  },
+  "V-fixed": {
+   "n": 36,
+   "correct": 33,
+   "accuracy": 0.917,
+   "f1_mean": 0.962,
+   "tool_calls_mean": 4.2,
+   "tool_result_tokens_mean": 2470.8,
+   "input_total_mean": 20087.6,
+   "input_total_median": 14260.0,
+   "output_tokens_mean": 678.1,
+   "duration_s_mean": 5.97,
+   "duration_s_median": 4.09,
+   "turns_mean": 5.2,
+   "first_turn_input_median": 3769.0,
+   "variable_input_mean": 8674.6
+  },
+  "V-section": {
+   "n": 36,
+   "correct": 33,
+   "accuracy": 0.917,
+   "f1_mean": 0.988,
+   "tool_calls_mean": 4.4,
+   "tool_result_tokens_mean": 1860.8,
+   "input_total_mean": 20615,
+   "input_total_median": 13601.5,
+   "output_tokens_mean": 689.9,
+   "duration_s_mean": 6.35,
+   "duration_s_median": 4.58,
+   "turns_mean": 5.4,
+   "first_turn_input_median": 3768.5,
+   "variable_input_mean": 7948.6
+  },
+  "GV": {
+   "n": 36,
+   "correct": 36,
+   "accuracy": 1.0,
+   "f1_mean": 1.0,
+   "tool_calls_mean": 2.1,
+   "tool_result_tokens_mean": 3314.1,
+   "input_total_mean": 15853.5,
+   "input_total_median": 12690.0,
+   "output_tokens_mean": 512.1,
+   "duration_s_mean": 4.74,
+   "duration_s_median": 4.24,
+   "turns_mean": 3.1,
+   "first_turn_input_median": 3768.5,
+   "variable_input_mean": 6852.9
+  }
+ },
+ "groups": {
+  "N": {
+   "single": {
+    "n": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "f1_mean": 1.0,
+    "tool_calls_mean": 2.6,
+    "tool_result_tokens_mean": 606.6,
+    "input_total_mean": 19711.1,
+    "input_total_median": 19765.5,
+    "output_tokens_mean": 452.3,
+    "duration_s_mean": 4.46,
+    "duration_s_median": 3.99,
+    "turns_mean": 3.6,
+    "first_turn_input_median": 5897.5,
+    "variable_input_mean": 2017.8
+   },
+   "multi": {
+    "n": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "f1_mean": 1.0,
+    "tool_calls_mean": 4.3,
+    "tool_result_tokens_mean": 1038.2,
+    "input_total_mean": 30378.6,
+    "input_total_median": 33538.0,
+    "output_tokens_mean": 666.6,
+    "duration_s_mean": 6.44,
+    "duration_s_median": 6.37,
+    "turns_mean": 5.3,
+    "first_turn_input_median": 5912.0,
+    "variable_input_mean": 4250.3
+   },
+   "global": {
+    "n": 12,
+    "correct": 9,
+    "accuracy": 0.75,
+    "f1_mean": 0.977,
+    "tool_calls_mean": 6.2,
+    "tool_result_tokens_mean": 1957.8,
+    "input_total_mean": 39184.5,
+    "input_total_median": 31381.5,
+    "output_tokens_mean": 1349.4,
+    "duration_s_mean": 11.17,
+    "duration_s_median": 11.09,
+    "turns_mean": 7.2,
+    "first_turn_input_median": 5907.5,
+    "variable_input_mean": 10623.7
+   }
+  },
+  "V-fixed": {
+   "single": {
+    "n": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "f1_mean": 1.0,
+    "tool_calls_mean": 1.2,
+    "tool_result_tokens_mean": 754.2,
+    "input_total_mean": 8869.8,
+    "input_total_median": 8691.5,
+    "output_tokens_mean": 259.6,
+    "duration_s_mean": 2.95,
+    "duration_s_median": 2.75,
+    "turns_mean": 2.2,
+    "first_turn_input_median": 3758.5,
+    "variable_input_mean": 1339
+   },
+   "multi": {
+    "n": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "f1_mean": 1.0,
+    "tool_calls_mean": 2,
+    "tool_result_tokens_mean": 1209.8,
+    "input_total_mean": 13293.8,
+    "input_total_median": 14260.0,
+    "output_tokens_mean": 390.2,
+    "duration_s_mean": 4.03,
+    "duration_s_median": 4.0,
+    "turns_mean": 3,
+    "first_turn_input_median": 3773.0,
+    "variable_input_mean": 2923.8
+   },
+   "global": {
+    "n": 12,
+    "correct": 9,
+    "accuracy": 0.75,
+    "f1_mean": 0.887,
+    "tool_calls_mean": 9.3,
+    "tool_result_tokens_mean": 5448.5,
+    "input_total_mean": 38099.2,
+    "input_total_median": 36677.0,
+    "output_tokens_mean": 1384.3,
+    "duration_s_mean": 10.92,
+    "duration_s_median": 11.59,
+    "turns_mean": 10.3,
+    "first_turn_input_median": 3768.5,
+    "variable_input_mean": 21761.1
+   }
+  },
+  "V-section": {
+   "single": {
+    "n": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "f1_mean": 1.0,
+    "tool_calls_mean": 1.2,
+    "tool_result_tokens_mean": 569.5,
+    "input_total_mean": 8918.9,
+    "input_total_median": 8318.0,
+    "output_tokens_mean": 287.2,
+    "duration_s_mean": 3.52,
+    "duration_s_median": 2.7,
+    "turns_mean": 2.2,
+    "first_turn_input_median": 3758.5,
+    "variable_input_mean": 1086.9
+   },
+   "multi": {
+    "n": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "f1_mean": 1.0,
+    "tool_calls_mean": 2.4,
+    "tool_result_tokens_mean": 990.6,
+    "input_total_mean": 14031.1,
+    "input_total_median": 13561.5,
+    "output_tokens_mean": 380.2,
+    "duration_s_mean": 4.12,
+    "duration_s_median": 3.94,
+    "turns_mean": 3.4,
+    "first_turn_input_median": 3773.0,
+    "variable_input_mean": 2715.8
+   },
+   "global": {
+    "n": 12,
+    "correct": 9,
+    "accuracy": 0.75,
+    "f1_mean": 0.964,
+    "tool_calls_mean": 9.4,
+    "tool_result_tokens_mean": 4022.4,
+    "input_total_mean": 38895,
+    "input_total_median": 34167.0,
+    "output_tokens_mean": 1402.3,
+    "duration_s_mean": 11.39,
+    "duration_s_median": 11.32,
+    "turns_mean": 10.4,
+    "first_turn_input_median": 3768.5,
+    "variable_input_mean": 20043
+   }
+  },
+  "GV": {
+   "single": {
+    "n": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "f1_mean": 1.0,
+    "tool_calls_mean": 1.2,
+    "tool_result_tokens_mean": 1898,
+    "input_total_mean": 10516.6,
+    "input_total_median": 10125.5,
+    "output_tokens_mean": 268.5,
+    "duration_s_mean": 3.2,
+    "duration_s_median": 3.01,
+    "turns_mean": 2.2,
+    "first_turn_input_median": 3758.5,
+    "variable_input_mean": 2999.1
+   },
+   "multi": {
+    "n": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "f1_mean": 1.0,
+    "tool_calls_mean": 1.8,
+    "tool_result_tokens_mean": 2711.3,
+    "input_total_mean": 14360.8,
+    "input_total_median": 12484.0,
+    "output_tokens_mean": 414.5,
+    "duration_s_mean": 4.15,
+    "duration_s_median": 4.1,
+    "turns_mean": 2.8,
+    "first_turn_input_median": 3773.0,
+    "variable_input_mean": 5247.4
+   },
+   "global": {
+    "n": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "f1_mean": 1.0,
+    "tool_calls_mean": 3.2,
+    "tool_result_tokens_mean": 5332.9,
+    "input_total_mean": 22683.1,
+    "input_total_median": 25296.0,
+    "output_tokens_mean": 853.2,
+    "duration_s_mean": 6.87,
+    "duration_s_median": 6.89,
+    "turns_mean": 4.2,
+    "first_turn_input_median": 3768.5,
+    "variable_input_mean": 12312.2
+   }
+  }
+ },
+ "questions": {
+  "N": {
+   "S1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "윤가람",
+     "윤가람",
+     "윤가람"
+    ]
+   },
+   "S2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "session-cache",
+     "session-cache",
+     "session-cache"
+    ]
+   },
+   "S3": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "SEV3",
+     "SEV3",
+     "SEV3"
+    ]
+   },
+   "S4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "300",
+     "300",
+     "300"
+    ]
+   },
+   "M1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "인프라운영팀",
+     "인프라운영팀",
+     "인프라운영팀"
+    ]
+   },
+   "M2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "김도윤",
+     "김도윤",
+     "김도윤"
+    ]
+   },
+   "M3": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "윤가람",
+     "윤가람",
+     "윤가람"
+    ]
+   },
+   "M4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "warehouse",
+     "warehouse",
+     "warehouse"
+    ]
+   },
+   "G1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "event-bus|feature-store|fraud-check|ledger",
+     "event-bus|feature-store|fraud-check|ledger",
+     "event-bus|feature-store|fraud-check|ledger"
+    ]
+   },
+   "G2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815",
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815",
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815"
+    ]
+   },
+   "G3": {
+    "correct": 0,
+    "f1_mean": 0.907,
+    "answers": [
+     "cart|inventory|ledger|notify|order-api|search-index",
+     "cart|inventory|ledger|notify|order-api|pay-gateway|recommend|search-api|search-index",
+     "cart|inventory|ledger|notify|order-api|search-index"
+    ]
+   },
+   "G4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀",
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀",
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀"
+    ]
+   }
+  },
+  "V-fixed": {
+   "S1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "윤가람",
+     "윤가람",
+     "윤가람"
+    ]
+   },
+   "S2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "session-cache",
+     "session-cache",
+     "session-cache"
+    ]
+   },
+   "S3": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "SEV3",
+     "SEV3",
+     "SEV3"
+    ]
+   },
+   "S4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "300",
+     "300",
+     "300"
+    ]
+   },
+   "M1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "인프라운영팀",
+     "인프라운영팀",
+     "인프라운영팀"
+    ]
+   },
+   "M2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "김도윤",
+     "김도윤",
+     "김도윤"
+    ]
+   },
+   "M3": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "윤가람",
+     "윤가람",
+     "윤가람"
+    ]
+   },
+   "M4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "warehouse",
+     "warehouse",
+     "warehouse"
+    ]
+   },
+   "G1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "event-bus|feature-store|fraud-check|ledger",
+     "event-bus|feature-store|fraud-check|ledger",
+     "event-bus|feature-store|fraud-check|ledger"
+    ]
+   },
+   "G2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815",
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815",
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815"
+    ]
+   },
+   "G3": {
+    "correct": 0,
+    "f1_mean": 0.548,
+    "answers": [
+     "ledger|notify|search-index",
+     "ledger|notify|search-index",
+     "notify|search-index"
+    ]
+   },
+   "G4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀",
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀",
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀"
+    ]
+   }
+  },
+  "V-section": {
+   "S1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "윤가람",
+     "윤가람",
+     "윤가람"
+    ]
+   },
+   "S2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "session-cache",
+     "session-cache",
+     "session-cache"
+    ]
+   },
+   "S3": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "SEV3",
+     "SEV3",
+     "SEV3"
+    ]
+   },
+   "S4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "300",
+     "300",
+     "300"
+    ]
+   },
+   "M1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "인프라운영팀",
+     "인프라운영팀",
+     "인프라운영팀"
+    ]
+   },
+   "M2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "김도윤",
+     "김도윤",
+     "김도윤"
+    ]
+   },
+   "M3": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "윤가람",
+     "윤가람",
+     "윤가람"
+    ]
+   },
+   "M4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "warehouse",
+     "warehouse",
+     "warehouse"
+    ]
+   },
+   "G1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "event-bus|feature-store|fraud-check|ledger",
+     "event-bus|feature-store|fraud-check|ledger",
+     "event-bus|feature-store|fraud-check|ledger"
+    ]
+   },
+   "G2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815",
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815",
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815"
+    ]
+   },
+   "G3": {
+    "correct": 0,
+    "f1_mean": 0.858,
+    "answers": [
+     "inventory|ledger|notify|order-api",
+     "cart|inventory|ledger|notify|order-api|pay-gateway",
+     "cart|inventory|ledger|notify|order-api|pay-gateway"
+    ]
+   },
+   "G4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀",
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀",
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀"
+    ]
+   }
+  },
+  "GV": {
+   "S1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "윤가람",
+     "윤가람",
+     "윤가람"
+    ]
+   },
+   "S2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "session-cache",
+     "session-cache",
+     "session-cache"
+    ]
+   },
+   "S3": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "SEV3",
+     "SEV3",
+     "SEV3"
+    ]
+   },
+   "S4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "300",
+     "300",
+     "300"
+    ]
+   },
+   "M1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "인프라운영팀",
+     "인프라운영팀",
+     "인프라운영팀"
+    ]
+   },
+   "M2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "김도윤",
+     "김도윤",
+     "김도윤"
+    ]
+   },
+   "M3": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "윤가람",
+     "윤가람",
+     "윤가람"
+    ]
+   },
+   "M4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "warehouse",
+     "warehouse",
+     "warehouse"
+    ]
+   },
+   "G1": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "event-bus|feature-store|fraud-check|ledger",
+     "event-bus|feature-store|fraud-check|ledger",
+     "event-bus|feature-store|fraud-check|ledger"
+    ]
+   },
+   "G2": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815",
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815",
+     "INC-2026-0312|INC-2026-0405|INC-2026-0611|INC-2026-0815"
+    ]
+   },
+   "G3": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "cart|inventory|ledger|notify|order-api|pay-gateway|search-index",
+     "cart|inventory|ledger|notify|order-api|pay-gateway|search-index",
+     "cart|inventory|ledger|notify|order-api|pay-gateway|search-index"
+    ]
+   },
+   "G4": {
+    "correct": 3,
+    "f1_mean": 1.0,
+    "answers": [
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀",
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀",
+     "검색추천팀|인프라운영팀|주문경험팀|회원인증팀"
+    ]
+   }
+  }
+ },
+ "server_calls": {
+  "V-fixed": {
+   "calls": 151,
+   "ms_mean": 45.7,
+   "chars_mean": 1009.4
+  },
+  "V-section": {
+   "calls": 157,
+   "ms_mean": 45.6,
+   "chars_mean": 749.7
+  },
+  "GV": {
+   "calls": 74,
+   "ms_mean": 58.1,
+   "chars_mean": 3554.3
+  }
+ }
+}

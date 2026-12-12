@@ -1,0 +1,912 @@
+{
+  "embed_model": "BAAI/bge-m3",
+  "model_load_s": 2.85,
+  "k": 5,
+  "strategies": {
+    "fixed": {
+      "chunks": 90,
+      "chunk_chars_mean": 154.2,
+      "embed_s": 1.08,
+      "recall_mean": 0.604,
+      "hit_rate": 0.917,
+      "all_evidence_count": 5,
+      "returned_tokens_mean": 488.6,
+      "by_group": {
+        "single": {
+          "recall_mean": 1.0,
+          "all_evidence": 4
+        },
+        "multi": {
+          "recall_mean": 0.667,
+          "all_evidence": 1
+        },
+        "global": {
+          "recall_mean": 0.146,
+          "all_evidence": 0
+        }
+      },
+      "per_question": {
+        "S1": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 487,
+          "top_docs": [
+            "team-search",
+            "team-search",
+            "team-data",
+            "team-order",
+            "svc-recommend"
+          ]
+        },
+        "S2": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 418,
+          "top_docs": [
+            "svc-cart",
+            "svc-cart",
+            "svc-feature-store",
+            "ds-session-cache",
+            "ds-warehouse"
+          ]
+        },
+        "S3": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 576,
+          "top_docs": [
+            "inc-2026-0520",
+            "inc-2026-0815",
+            "inc-2026-0405",
+            "retro-2026-h1",
+            "oncall-policy"
+          ]
+        },
+        "S4": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 520,
+          "top_docs": [
+            "adr-006",
+            "adr-006",
+            "meeting-2026-08-arch",
+            "svc-pay-gateway",
+            "svc-fraud-check"
+          ]
+        },
+        "M1": {
+          "recall": 0.5,
+          "all_evidence": false,
+          "first_evidence_rank": 4,
+          "returned_tokens": 607,
+          "top_docs": [
+            "team-payments",
+            "retro-2026-h1",
+            "meeting-2026-08-arch",
+            "inc-2026-0312",
+            "adr-005"
+          ]
+        },
+        "M2": {
+          "recall": 0.667,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 495,
+          "top_docs": [
+            "inc-2026-0405",
+            "inc-2026-0405",
+            "inc-2026-0405",
+            "retro-2026-h1",
+            "team-infra"
+          ]
+        },
+        "M3": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 4,
+          "returned_tokens": 497,
+          "top_docs": [
+            "adr-003",
+            "team-search",
+            "svc-search-index",
+            "adr-004",
+            "retro-2026-h1"
+          ]
+        },
+        "M4": {
+          "recall": 0.5,
+          "all_evidence": false,
+          "first_evidence_rank": 4,
+          "returned_tokens": 414,
+          "top_docs": [
+            "team-search",
+            "team-data",
+            "team-infra",
+            "svc-feature-store",
+            "team-data"
+          ]
+        },
+        "G1": {
+          "recall": 0.2,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 430,
+          "top_docs": [
+            "svc-pay-gateway",
+            "guide-onboarding",
+            "inc-2026-0312",
+            "adr-005",
+            "svc-api-edge"
+          ]
+        },
+        "G2": {
+          "recall": 0.1,
+          "all_evidence": false,
+          "first_evidence_rank": 5,
+          "returned_tokens": 456,
+          "top_docs": [
+            "team-infra",
+            "team-infra",
+            "retro-2026-h1",
+            "oncall-policy",
+            "inc-2026-0312"
+          ]
+        },
+        "G3": {
+          "recall": 0.0,
+          "all_evidence": false,
+          "first_evidence_rank": null,
+          "returned_tokens": 440,
+          "top_docs": [
+            "svc-event-bus",
+            "guide-onboarding",
+            "svc-event-bus",
+            "oncall-policy",
+            "inc-2026-1010"
+          ]
+        },
+        "G4": {
+          "recall": 0.286,
+          "all_evidence": false,
+          "first_evidence_rank": 2,
+          "returned_tokens": 523,
+          "top_docs": [
+            "oncall-policy",
+            "inc-2026-1010",
+            "inc-2026-0405",
+            "retro-2026-h1",
+            "inc-2026-0405"
+          ]
+        }
+      }
+    },
+    "fixed_title": {
+      "chunks": 90,
+      "chunk_chars_mean": 178.3,
+      "embed_s": 1.06,
+      "recall_mean": 0.613,
+      "hit_rate": 0.917,
+      "all_evidence_count": 5,
+      "returned_tokens_mean": 558.6,
+      "by_group": {
+        "single": {
+          "recall_mean": 1.0,
+          "all_evidence": 4
+        },
+        "multi": {
+          "recall_mean": 0.667,
+          "all_evidence": 1
+        },
+        "global": {
+          "recall_mean": 0.171,
+          "all_evidence": 0
+        }
+      },
+      "per_question": {
+        "S1": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 529,
+          "top_docs": [
+            "team-search",
+            "team-search",
+            "team-data",
+            "team-order",
+            "svc-recommend"
+          ]
+        },
+        "S2": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 466,
+          "top_docs": [
+            "svc-cart",
+            "svc-cart",
+            "ds-session-cache",
+            "svc-feature-store",
+            "ds-warehouse"
+          ]
+        },
+        "S3": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 652,
+          "top_docs": [
+            "inc-2026-0520",
+            "inc-2026-0405",
+            "inc-2026-0815",
+            "retro-2026-h1",
+            "oncall-policy"
+          ]
+        },
+        "S4": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 570,
+          "top_docs": [
+            "adr-006",
+            "adr-006",
+            "svc-pay-gateway",
+            "meeting-2026-08-arch",
+            "svc-pay-gateway"
+          ]
+        },
+        "M1": {
+          "recall": 0.5,
+          "all_evidence": false,
+          "first_evidence_rank": 2,
+          "returned_tokens": 691,
+          "top_docs": [
+            "retro-2026-h1",
+            "inc-2026-0312",
+            "team-payments",
+            "meeting-2026-08-arch",
+            "inc-2026-0312"
+          ]
+        },
+        "M2": {
+          "recall": 0.667,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 570,
+          "top_docs": [
+            "inc-2026-0405",
+            "inc-2026-0405",
+            "inc-2026-0405",
+            "retro-2026-h1",
+            "team-infra"
+          ]
+        },
+        "M3": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 4,
+          "returned_tokens": 528,
+          "top_docs": [
+            "adr-003",
+            "team-search",
+            "svc-search-index",
+            "adr-004",
+            "retro-2026-h1"
+          ]
+        },
+        "M4": {
+          "recall": 0.5,
+          "all_evidence": false,
+          "first_evidence_rank": 4,
+          "returned_tokens": 540,
+          "top_docs": [
+            "team-data",
+            "team-infra",
+            "team-search",
+            "svc-feature-store",
+            "team-infra"
+          ]
+        },
+        "G1": {
+          "recall": 0.2,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 537,
+          "top_docs": [
+            "svc-pay-gateway",
+            "guide-onboarding",
+            "svc-pay-gateway",
+            "inc-2026-0312",
+            "svc-api-edge"
+          ]
+        },
+        "G2": {
+          "recall": 0.2,
+          "all_evidence": false,
+          "first_evidence_rank": 4,
+          "returned_tokens": 511,
+          "top_docs": [
+            "team-infra",
+            "team-infra",
+            "retro-2026-h1",
+            "inc-2026-0312",
+            "inc-2026-0815"
+          ]
+        },
+        "G3": {
+          "recall": 0.0,
+          "all_evidence": false,
+          "first_evidence_rank": null,
+          "returned_tokens": 493,
+          "top_docs": [
+            "svc-event-bus",
+            "svc-event-bus",
+            "guide-onboarding",
+            "oncall-policy",
+            "ds-kafka-main"
+          ]
+        },
+        "G4": {
+          "recall": 0.286,
+          "all_evidence": false,
+          "first_evidence_rank": 2,
+          "returned_tokens": 616,
+          "top_docs": [
+            "oncall-policy",
+            "inc-2026-0405",
+            "retro-2026-h1",
+            "inc-2026-1010",
+            "inc-2026-0312"
+          ]
+        }
+      }
+    },
+    "section": {
+      "chunks": 140,
+      "chunk_chars_mean": 84.6,
+      "embed_s": 0.84,
+      "recall_mean": 0.657,
+      "hit_rate": 1.0,
+      "all_evidence_count": 5,
+      "returned_tokens_mean": 283.2,
+      "by_group": {
+        "single": {
+          "recall_mean": 1.0,
+          "all_evidence": 4
+        },
+        "multi": {
+          "recall_mean": 0.667,
+          "all_evidence": 1
+        },
+        "global": {
+          "recall_mean": 0.304,
+          "all_evidence": 0
+        }
+      },
+      "per_question": {
+        "S1": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 243,
+          "top_docs": [
+            "team-search",
+            "ds-search-cluster",
+            "team-data",
+            "meeting-2026-08-arch",
+            "team-order"
+          ]
+        },
+        "S2": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 264,
+          "top_docs": [
+            "svc-cart",
+            "svc-cart",
+            "svc-order-api",
+            "team-infra",
+            "team-order"
+          ]
+        },
+        "S3": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 276,
+          "top_docs": [
+            "inc-2026-0520",
+            "inc-2026-0815",
+            "retro-2026-h1",
+            "svc-feature-store",
+            "inc-2026-0702"
+          ]
+        },
+        "S4": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 330,
+          "top_docs": [
+            "adr-006",
+            "adr-006",
+            "svc-pay-gateway",
+            "meeting-2026-08-arch",
+            "svc-fraud-check"
+          ]
+        },
+        "M1": {
+          "recall": 0.5,
+          "all_evidence": false,
+          "first_evidence_rank": 2,
+          "returned_tokens": 260,
+          "top_docs": [
+            "retro-2026-h1",
+            "inc-2026-0312",
+            "adr-005",
+            "ds-member-db",
+            "team-infra"
+          ]
+        },
+        "M2": {
+          "recall": 0.667,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 283,
+          "top_docs": [
+            "team-infra",
+            "ds-member-db",
+            "retro-2026-h1",
+            "inc-2026-0405",
+            "inc-2026-0405"
+          ]
+        },
+        "M3": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 2,
+          "returned_tokens": 265,
+          "top_docs": [
+            "adr-003",
+            "adr-004",
+            "retro-2026-h1",
+            "team-search",
+            "adr-004"
+          ]
+        },
+        "M4": {
+          "recall": 0.5,
+          "all_evidence": false,
+          "first_evidence_rank": 3,
+          "returned_tokens": 277,
+          "top_docs": [
+            "team-infra",
+            "team-search",
+            "svc-feature-store",
+            "team-data",
+            "team-search"
+          ]
+        },
+        "G1": {
+          "recall": 0.4,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 279,
+          "top_docs": [
+            "svc-pay-gateway",
+            "guide-onboarding",
+            "svc-ledger",
+            "team-payments",
+            "adr-001"
+          ]
+        },
+        "G2": {
+          "recall": 0.1,
+          "all_evidence": false,
+          "first_evidence_rank": 5,
+          "returned_tokens": 316,
+          "top_docs": [
+            "team-infra",
+            "team-infra",
+            "team-infra",
+            "retro-2026-h1",
+            "ds-kafka-main"
+          ]
+        },
+        "G3": {
+          "recall": 0.429,
+          "all_evidence": false,
+          "first_evidence_rank": 2,
+          "returned_tokens": 269,
+          "top_docs": [
+            "svc-event-bus",
+            "svc-ledger",
+            "svc-inventory",
+            "team-infra",
+            "svc-notify"
+          ]
+        },
+        "G4": {
+          "recall": 0.286,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 336,
+          "top_docs": [
+            "inc-2026-1010",
+            "oncall-policy",
+            "inc-2026-0405",
+            "inc-2026-0520",
+            "guide-onboarding"
+          ]
+        }
+      }
+    },
+    "section_title": {
+      "chunks": 140,
+      "chunk_chars_mean": 108.6,
+      "embed_s": 1.01,
+      "recall_mean": 0.609,
+      "hit_rate": 0.917,
+      "all_evidence_count": 5,
+      "returned_tokens_mean": 352.8,
+      "by_group": {
+        "single": {
+          "recall_mean": 1.0,
+          "all_evidence": 4
+        },
+        "multi": {
+          "recall_mean": 0.583,
+          "all_evidence": 1
+        },
+        "global": {
+          "recall_mean": 0.243,
+          "all_evidence": 0
+        }
+      },
+      "per_question": {
+        "S1": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 288,
+          "top_docs": [
+            "team-search",
+            "ds-search-cluster",
+            "team-data",
+            "team-identity",
+            "team-search"
+          ]
+        },
+        "S2": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 274,
+          "top_docs": [
+            "svc-cart",
+            "svc-cart",
+            "ds-session-cache",
+            "svc-order-api",
+            "team-order"
+          ]
+        },
+        "S3": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 401,
+          "top_docs": [
+            "inc-2026-0520",
+            "retro-2026-h1",
+            "inc-2026-0815",
+            "inc-2026-0405",
+            "inc-2026-0702"
+          ]
+        },
+        "S4": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 417,
+          "top_docs": [
+            "adr-006",
+            "adr-006",
+            "svc-pay-gateway",
+            "meeting-2026-08-arch",
+            "svc-fraud-check"
+          ]
+        },
+        "M1": {
+          "recall": 0.5,
+          "all_evidence": false,
+          "first_evidence_rank": 2,
+          "returned_tokens": 428,
+          "top_docs": [
+            "retro-2026-h1",
+            "inc-2026-0312",
+            "meeting-2026-08-arch",
+            "team-payments",
+            "adr-005"
+          ]
+        },
+        "M2": {
+          "recall": 0.333,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 358,
+          "top_docs": [
+            "inc-2026-0405",
+            "retro-2026-h1",
+            "ds-member-db",
+            "inc-2026-0405",
+            "inc-2026-0405"
+          ]
+        },
+        "M3": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 3,
+          "returned_tokens": 343,
+          "top_docs": [
+            "adr-003",
+            "retro-2026-h1",
+            "adr-004",
+            "adr-004",
+            "team-search"
+          ]
+        },
+        "M4": {
+          "recall": 0.5,
+          "all_evidence": false,
+          "first_evidence_rank": 3,
+          "returned_tokens": 338,
+          "top_docs": [
+            "team-infra",
+            "team-search",
+            "svc-feature-store",
+            "team-search",
+            "team-data"
+          ]
+        },
+        "G1": {
+          "recall": 0.4,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 310,
+          "top_docs": [
+            "svc-pay-gateway",
+            "guide-onboarding",
+            "team-payments",
+            "svc-ledger",
+            "svc-pay-gateway"
+          ]
+        },
+        "G2": {
+          "recall": 0.0,
+          "all_evidence": false,
+          "first_evidence_rank": null,
+          "returned_tokens": 367,
+          "top_docs": [
+            "team-infra",
+            "team-infra",
+            "team-infra",
+            "oncall-policy",
+            "retro-2026-h1"
+          ]
+        },
+        "G3": {
+          "recall": 0.286,
+          "all_evidence": false,
+          "first_evidence_rank": 2,
+          "returned_tokens": 287,
+          "top_docs": [
+            "svc-event-bus",
+            "svc-ledger",
+            "svc-inventory",
+            "svc-event-bus",
+            "team-infra"
+          ]
+        },
+        "G4": {
+          "recall": 0.286,
+          "all_evidence": false,
+          "first_evidence_rank": 2,
+          "returned_tokens": 422,
+          "top_docs": [
+            "oncall-policy",
+            "inc-2026-1010",
+            "oncall-policy",
+            "inc-2026-0405",
+            "inc-2026-0815"
+          ]
+        }
+      }
+    },
+    "doc": {
+      "chunks": 46,
+      "chunk_chars_mean": 262.4,
+      "embed_s": 0.87,
+      "recall_mean": 0.626,
+      "hit_rate": 0.833,
+      "all_evidence_count": 6,
+      "returned_tokens_mean": 777.2,
+      "by_group": {
+        "single": {
+          "recall_mean": 1.0,
+          "all_evidence": 4
+        },
+        "multi": {
+          "recall_mean": 0.792,
+          "all_evidence": 2
+        },
+        "global": {
+          "recall_mean": 0.086,
+          "all_evidence": 0
+        }
+      },
+      "per_question": {
+        "S1": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 679,
+          "top_docs": [
+            "team-search",
+            "team-data",
+            "team-order",
+            "svc-recommend",
+            "team-identity"
+          ]
+        },
+        "S2": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 595,
+          "top_docs": [
+            "svc-cart",
+            "ds-session-cache",
+            "svc-feature-store",
+            "ds-warehouse",
+            "team-infra"
+          ]
+        },
+        "S3": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 2,
+          "returned_tokens": 918,
+          "top_docs": [
+            "inc-2026-0815",
+            "inc-2026-0520",
+            "retro-2026-h1",
+            "oncall-policy",
+            "inc-2026-0702"
+          ]
+        },
+        "S4": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 1,
+          "returned_tokens": 866,
+          "top_docs": [
+            "adr-006",
+            "svc-pay-gateway",
+            "svc-fraud-check",
+            "meeting-2026-08-arch",
+            "inc-2026-0312"
+          ]
+        },
+        "M1": {
+          "recall": 0.5,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 900,
+          "top_docs": [
+            "inc-2026-0312",
+            "team-infra",
+            "team-payments",
+            "retro-2026-h1",
+            "adr-005"
+          ]
+        },
+        "M2": {
+          "recall": 0.667,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 826,
+          "top_docs": [
+            "inc-2026-0405",
+            "team-infra",
+            "retro-2026-h1",
+            "team-data",
+            "ds-member-db"
+          ]
+        },
+        "M3": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 3,
+          "returned_tokens": 758,
+          "top_docs": [
+            "adr-003",
+            "team-search",
+            "adr-004",
+            "svc-search-index",
+            "inc-2026-0520"
+          ]
+        },
+        "M4": {
+          "recall": 1.0,
+          "all_evidence": true,
+          "first_evidence_rank": 2,
+          "returned_tokens": 679,
+          "top_docs": [
+            "team-data",
+            "svc-feature-store",
+            "team-infra",
+            "svc-recommend",
+            "team-search"
+          ]
+        },
+        "G1": {
+          "recall": 0.2,
+          "all_evidence": false,
+          "first_evidence_rank": 1,
+          "returned_tokens": 861,
+          "top_docs": [
+            "svc-pay-gateway",
+            "svc-api-edge",
+            "inc-2026-0312",
+            "ds-pay-db",
+            "team-payments"
+          ]
+        },
+        "G2": {
+          "recall": 0.0,
+          "all_evidence": false,
+          "first_evidence_rank": null,
+          "returned_tokens": 739,
+          "top_docs": [
+            "team-infra",
+            "svc-feature-store",
+            "retro-2026-h1",
+            "oncall-policy",
+            "team-data"
+          ]
+        },
+        "G3": {
+          "recall": 0.143,
+          "all_evidence": false,
+          "first_evidence_rank": 4,
+          "returned_tokens": 674,
+          "top_docs": [
+            "svc-event-bus",
+            "oncall-policy",
+            "ds-kafka-main",
+            "svc-notify",
+            "team-infra"
+          ]
+        },
+        "G4": {
+          "recall": 0.0,
+          "all_evidence": false,
+          "first_evidence_rank": null,
+          "returned_tokens": 832,
+          "top_docs": [
+            "oncall-policy",
+            "retro-2026-h1",
+            "team-infra",
+            "svc-event-bus",
+            "inc-2026-0815"
+          ]
+        }
+      }
+    }
+  }
+}

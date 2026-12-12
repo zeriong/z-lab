@@ -1,0 +1,103 @@
+{
+ "doc": "adr-006",
+ "wall_s": 3.3,
+ "parsed": {
+  "entities": [
+   {
+    "name": "ADR-006",
+    "type": "Decision",
+    "aliases": [
+     "이상거래 탐지 타임아웃 단축"
+    ]
+   },
+   {
+    "name": "한유정",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "pay-gateway",
+    "type": "Service",
+    "aliases": [
+     "결제 게이트웨이"
+    ]
+   },
+   {
+    "name": "fraud-check",
+    "type": "Service",
+    "aliases": [
+     "이상거래 탐지"
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "subject": "ADR-006",
+    "relation": "decidedBy",
+    "object": "한유정"
+   },
+   {
+    "subject": "ADR-006",
+    "relation": "appliesTo",
+    "object": "pay-gateway"
+   },
+   {
+    "subject": "pay-gateway",
+    "relation": "dependsOn",
+    "object": "fraud-check"
+   }
+  ],
+  "attributes": [
+   {
+    "entity": "ADR-006",
+    "key": "status",
+    "value": "채택"
+   },
+   {
+    "entity": "ADR-006",
+    "key": "date",
+    "value": "2026-08-28"
+   }
+  ]
+ },
+ "raw": "{\"entities\": [{\"name\": \"ADR-006\", \"type\": \"Decision\", \"aliases\": [\"이상거래 탐지 타임아웃 단축\"]}, {\"name\": \"한유정\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"pay-gateway\", \"type\": \"Service\", \"aliases\": [\"결제 게이트웨이\"]}, {\"name\": \"fraud-check\", \"type\": \"Service\", \"aliases\": [\"이상거래 탐지\"]}], \"relations\": [{\"subject\": \"ADR-006\", \"relation\": \"decidedBy\", \"object\": \"한유정\"}, {\"subject\": \"ADR-006\", \"relation\": \"appliesTo\", \"object\": \"pay-gateway\"}, {\"subject\": \"pay-gateway\", \"relation\": \"dependsOn\", \"object\": \"fraud-check\"}], \"attributes\": [{\"entity\": \"ADR-006\", \"key\": \"status\", \"value\": \"채택\"}, {\"entity\": \"ADR-006\", \"key\": \"date\", \"value\": \"2026-08-28\"}]}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3988,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 330,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3988,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 330,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 3988,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3988
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 2427,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

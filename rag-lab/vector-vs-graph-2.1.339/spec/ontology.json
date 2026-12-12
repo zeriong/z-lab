@@ -1,0 +1,30 @@
+{
+  "_comment": "모아마켓 사내 위키의 온톨로지. 그래프 추출기에 그대로 주어지는 스키마이며, 그래프+벡터 arm은 이 관계 이름으로 이웃을 확장한다.",
+  "classes": {
+    "Team":      "조직의 팀. 이름 예: 결제플랫폼팀",
+    "Person":    "사람. 이름은 한국어 성명 세 글자",
+    "Service":   "실행되는 서비스. 이름은 영문 ID (예: pay-gateway)",
+    "Datastore": "데이터베이스·캐시·메시징 클러스터. 이름은 영문 ID (예: pay-db)",
+    "Incident":  "장애. 이름은 INC 번호 (예: INC-2026-0312)",
+    "Decision":  "아키텍처 결정 기록. 이름은 ADR 번호 (예: ADR-001)"
+  },
+  "relations": {
+    "memberOf":    {"domain": "Person",    "range": "Team",                 "label": "소속"},
+    "leads":       {"domain": "Person",    "range": "Team",                 "label": "리드"},
+    "ownedBy":     {"domain": "Service",   "range": "Team",                 "label": "소유 팀"},
+    "dependsOn":   {"domain": "Service",   "range": "Service",              "label": "호출·구독 의존"},
+    "usesStore":   {"domain": "Service",   "range": "Datastore",            "label": "저장소 사용"},
+    "operatedBy":  {"domain": "Datastore", "range": "Team",                 "label": "운영 팀"},
+    "affected":    {"domain": "Incident",  "range": "Service",              "label": "영향 서비스"},
+    "rootCause":   {"domain": "Incident",  "range": ["Service", "Datastore"], "label": "근본 원인"},
+    "resolvedBy":  {"domain": "Incident",  "range": "Person",               "label": "해결 담당"},
+    "decidedBy":   {"domain": "Decision",  "range": "Person",               "label": "결정자"},
+    "appliesTo":   {"domain": "Decision",  "range": ["Service", "Datastore"], "label": "적용 대상"},
+    "supersedes":  {"domain": "Decision",  "range": "Decision",             "label": "대체"},
+    "motivatedBy": {"domain": "Decision",  "range": "Incident",             "label": "계기 장애"}
+  },
+  "attributes": {
+    "Incident": ["severity", "date"],
+    "Decision": ["status", "date"]
+  }
+}

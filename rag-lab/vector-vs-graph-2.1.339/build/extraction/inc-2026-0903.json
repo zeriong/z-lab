@@ -1,0 +1,109 @@
+{
+ "doc": "inc-2026-0903",
+ "wall_s": 3.51,
+ "parsed": {
+  "entities": [
+   {
+    "name": "INC-2026-0903",
+    "type": "Incident",
+    "aliases": [
+     "알림 발송 지연"
+    ]
+   },
+   {
+    "name": "notify",
+    "type": "Service",
+    "aliases": []
+   },
+   {
+    "name": "member-db",
+    "type": "Datastore",
+    "aliases": []
+   },
+   {
+    "name": "홍건우",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "회원인증팀",
+    "type": "Team",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "INC-2026-0903",
+    "relation": "affected",
+    "object": "notify"
+   },
+   {
+    "subject": "INC-2026-0903",
+    "relation": "rootCause",
+    "object": "member-db"
+   },
+   {
+    "subject": "INC-2026-0903",
+    "relation": "resolvedBy",
+    "object": "홍건우"
+   },
+   {
+    "subject": "홍건우",
+    "relation": "memberOf",
+    "object": "회원인증팀"
+   }
+  ],
+  "attributes": [
+   {
+    "entity": "INC-2026-0903",
+    "key": "severity",
+    "value": "SEV3"
+   },
+   {
+    "entity": "INC-2026-0903",
+    "key": "date",
+    "value": "2026-09-03"
+   }
+  ]
+ },
+ "raw": "{\"entities\": [{\"name\": \"INC-2026-0903\", \"type\": \"Incident\", \"aliases\": [\"알림 발송 지연\"]}, {\"name\": \"notify\", \"type\": \"Service\", \"aliases\": []}, {\"name\": \"member-db\", \"type\": \"Datastore\", \"aliases\": []}, {\"name\": \"홍건우\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"회원인증팀\", \"type\": \"Team\", \"aliases\": []}],\n\"relations\": [{\"subject\": \"INC-2026-0903\", \"relation\": \"affected\", \"object\": \"notify\"}, {\"subject\": \"INC-2026-0903\", \"relation\": \"rootCause\", \"object\": \"member-db\"}, {\"subject\": \"INC-2026-0903\", \"relation\": \"resolvedBy\", \"object\": \"홍건우\"}, {\"subject\": \"홍건우\", \"relation\": \"memberOf\", \"object\": \"회원인증팀\"}],\n\"attributes\": [{\"entity\": \"INC-2026-0903\", \"key\": \"severity\", \"value\": \"SEV3\"}, {\"entity\": \"INC-2026-0903\", \"key\": \"date\", \"value\": \"2026-09-03\"}]}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2142,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 370,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2142,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 370,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2142,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2142
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 2630,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

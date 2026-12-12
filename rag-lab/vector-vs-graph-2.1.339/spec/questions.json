@@ -1,0 +1,401 @@
+{
+  "prompt_template": "모아마켓 사내 위키에서 근거를 찾아 아래 질문에 답하세요. 위키에서 확인한 내용만 답하고, 추측하지 마세요.\n\n질문: {question}\n\n답변의 마지막 줄은 반드시 `ANSWER: `로 시작하고, 답이 여러 개면 쉼표로 구분해 적으세요. 서비스와 데이터스토어는 위키에 적힌 영문 ID로, 사람과 팀은 이름으로, 장애는 INC 번호로 적으세요.",
+  "questions": [
+    {
+      "id": "S1",
+      "group": "single",
+      "answer_type": "person",
+      "question": "검색추천팀의 팀 리드는 누구인가요?",
+      "answer": [
+        "윤가람"
+      ],
+      "evidence_docs": [
+        "team-search"
+      ]
+    },
+    {
+      "id": "S2",
+      "group": "single",
+      "answer_type": "datastore",
+      "question": "장바구니 서비스는 어떤 데이터스토어에 데이터를 저장하나요?",
+      "answer": [
+        "session-cache"
+      ],
+      "evidence_docs": [
+        "svc-cart"
+      ]
+    },
+    {
+      "id": "S3",
+      "group": "single",
+      "answer_type": "severity",
+      "question": "2026년 5월 20일 검색 결과 누락 장애의 심각도 등급은 무엇인가요?",
+      "answer": [
+        "SEV3"
+      ],
+      "evidence_docs": [
+        "inc-2026-0520"
+      ]
+    },
+    {
+      "id": "S4",
+      "group": "single",
+      "answer_type": "number",
+      "question": "결제 게이트웨이가 이상거래 탐지를 호출할 때 현재 적용되는 타임아웃은 몇 ms인가요?",
+      "answer": [
+        "300"
+      ],
+      "evidence_docs": [
+        "adr-006"
+      ]
+    },
+    {
+      "id": "M1",
+      "group": "multi",
+      "answer_type": "team",
+      "question": "2026년 3월 결제 승인 지연 장애의 근본 원인이 된 데이터스토어는 어느 팀이 운영하나요?",
+      "answer": [
+        "인프라운영팀"
+      ],
+      "evidence_docs": [
+        "inc-2026-0312",
+        "ds-pay-db"
+      ]
+    },
+    {
+      "id": "M2",
+      "group": "multi",
+      "answer_type": "person",
+      "question": "4월 로그인 실패 급증 장애의 근본 원인 데이터스토어를 운영하는 팀의 리드는 누구인가요?",
+      "answer": [
+        "김도윤"
+      ],
+      "evidence_docs": [
+        "inc-2026-0405",
+        "ds-session-cache",
+        "team-infra"
+      ]
+    },
+    {
+      "id": "M3",
+      "group": "multi",
+      "answer_type": "person",
+      "question": "검색 색인 방식에 대해 현재 유효한 결정을 내린 사람은 누구인가요?",
+      "answer": [
+        "윤가람"
+      ],
+      "evidence_docs": [
+        "adr-004"
+      ]
+    },
+    {
+      "id": "M4",
+      "group": "multi",
+      "answer_type": "datastore",
+      "question": "추천 서비스가 의존하는 서비스 중 데이터플랫폼팀이 소유한 서비스는 어떤 데이터스토어를 쓰나요?",
+      "answer": [
+        "warehouse"
+      ],
+      "evidence_docs": [
+        "svc-recommend",
+        "svc-feature-store"
+      ]
+    },
+    {
+      "id": "G1",
+      "group": "global",
+      "answer_type": "service",
+      "question": "결제 게이트웨이가 직접 또는 간접으로 의존하는 서비스를 모두 나열해 주세요.",
+      "answer": [
+        "event-bus",
+        "feature-store",
+        "fraud-check",
+        "ledger"
+      ],
+      "evidence_docs": [
+        "svc-pay-gateway",
+        "svc-fraud-check",
+        "svc-ledger",
+        "svc-feature-store",
+        "svc-event-bus"
+      ]
+    },
+    {
+      "id": "G2",
+      "group": "global",
+      "answer_type": "incident",
+      "question": "인프라운영팀이 운영하는 데이터스토어가 근본 원인이었던 장애를 모두 나열해 주세요.",
+      "answer": [
+        "INC-2026-0312",
+        "INC-2026-0405",
+        "INC-2026-0611",
+        "INC-2026-0815"
+      ],
+      "evidence_docs": [
+        "inc-2026-0312",
+        "inc-2026-0405",
+        "inc-2026-0611",
+        "inc-2026-0815",
+        "inc-2026-0903",
+        "ds-pay-db",
+        "ds-session-cache",
+        "ds-order-db",
+        "ds-kafka-main",
+        "ds-member-db"
+      ]
+    },
+    {
+      "id": "G3",
+      "group": "global",
+      "answer_type": "service",
+      "question": "이벤트 버스(event-bus)에 장애가 나면 직접 또는 간접으로 영향을 받는 서비스를 모두 나열해 주세요.",
+      "answer": [
+        "cart",
+        "inventory",
+        "ledger",
+        "notify",
+        "order-api",
+        "pay-gateway",
+        "search-index"
+      ],
+      "evidence_docs": [
+        "svc-notify",
+        "svc-inventory",
+        "svc-ledger",
+        "svc-search-index",
+        "svc-order-api",
+        "svc-cart",
+        "svc-pay-gateway"
+      ]
+    },
+    {
+      "id": "G4",
+      "group": "global",
+      "answer_type": "team",
+      "question": "심각도 SEV1 장애에서 영향을 받은 서비스를 소유한 팀을 모두 나열해 주세요.",
+      "answer": [
+        "검색추천팀",
+        "인프라운영팀",
+        "주문경험팀",
+        "회원인증팀"
+      ],
+      "evidence_docs": [
+        "inc-2026-0405",
+        "inc-2026-1010",
+        "svc-member-auth",
+        "svc-cart",
+        "svc-order-api",
+        "svc-api-edge",
+        "svc-search-api"
+      ]
+    }
+  ],
+  "alias": {
+    "team": {
+      "결제플랫폼팀": [
+        "결제플랫폼팀",
+        "결제플랫폼 팀",
+        "결제플랫폼"
+      ],
+      "주문경험팀": [
+        "주문경험팀",
+        "주문경험 팀",
+        "주문경험"
+      ],
+      "검색추천팀": [
+        "검색추천팀",
+        "검색추천 팀",
+        "검색추천"
+      ],
+      "인프라운영팀": [
+        "인프라운영팀",
+        "인프라운영 팀",
+        "인프라운영"
+      ],
+      "데이터플랫폼팀": [
+        "데이터플랫폼팀",
+        "데이터플랫폼 팀",
+        "데이터플랫폼"
+      ],
+      "회원인증팀": [
+        "회원인증팀",
+        "회원인증 팀",
+        "회원인증"
+      ]
+    },
+    "person": {
+      "한유정": [
+        "한유정"
+      ],
+      "박시온": [
+        "박시온"
+      ],
+      "이나래": [
+        "이나래"
+      ],
+      "정우진": [
+        "정우진"
+      ],
+      "최유나": [
+        "최유나"
+      ],
+      "강민재": [
+        "강민재"
+      ],
+      "윤가람": [
+        "윤가람"
+      ],
+      "임태현": [
+        "임태현"
+      ],
+      "오지우": [
+        "오지우"
+      ],
+      "김도윤": [
+        "김도윤"
+      ],
+      "송재헌": [
+        "송재헌"
+      ],
+      "배다솜": [
+        "배다솜"
+      ],
+      "장하린": [
+        "장하린"
+      ],
+      "문성빈": [
+        "문성빈"
+      ],
+      "류채원": [
+        "류채원"
+      ],
+      "신예준": [
+        "신예준"
+      ],
+      "조은서": [
+        "조은서"
+      ],
+      "홍건우": [
+        "홍건우"
+      ]
+    },
+    "service": {
+      "api-edge": [
+        "api-edge",
+        "API 엣지"
+      ],
+      "member-auth": [
+        "member-auth",
+        "회원 인증"
+      ],
+      "notify": [
+        "notify",
+        "알림 발송"
+      ],
+      "order-api": [
+        "order-api",
+        "주문 API"
+      ],
+      "cart": [
+        "cart",
+        "장바구니"
+      ],
+      "inventory": [
+        "inventory",
+        "재고"
+      ],
+      "pay-gateway": [
+        "pay-gateway",
+        "결제 게이트웨이"
+      ],
+      "ledger": [
+        "ledger",
+        "정산 원장"
+      ],
+      "fraud-check": [
+        "fraud-check",
+        "이상거래 탐지"
+      ],
+      "feature-store": [
+        "feature-store",
+        "피처 스토어"
+      ],
+      "search-api": [
+        "search-api",
+        "검색 API"
+      ],
+      "search-index": [
+        "search-index",
+        "색인 파이프라인"
+      ],
+      "recommend": [
+        "recommend",
+        "추천"
+      ],
+      "event-bus": [
+        "event-bus",
+        "이벤트 버스"
+      ]
+    },
+    "datastore": {
+      "pay-db": [
+        "pay-db"
+      ],
+      "ledger-db": [
+        "ledger-db"
+      ],
+      "order-db": [
+        "order-db"
+      ],
+      "member-db": [
+        "member-db"
+      ],
+      "session-cache": [
+        "session-cache"
+      ],
+      "search-cluster": [
+        "search-cluster"
+      ],
+      "warehouse": [
+        "warehouse"
+      ],
+      "kafka-main": [
+        "kafka-main"
+      ]
+    },
+    "incident": {
+      "INC-2026-0312": [
+        "INC-2026-0312",
+        "2026-0312"
+      ],
+      "INC-2026-0405": [
+        "INC-2026-0405",
+        "2026-0405"
+      ],
+      "INC-2026-0520": [
+        "INC-2026-0520",
+        "2026-0520"
+      ],
+      "INC-2026-0611": [
+        "INC-2026-0611",
+        "2026-0611"
+      ],
+      "INC-2026-0702": [
+        "INC-2026-0702",
+        "2026-0702"
+      ],
+      "INC-2026-0815": [
+        "INC-2026-0815",
+        "2026-0815"
+      ],
+      "INC-2026-0903": [
+        "INC-2026-0903",
+        "2026-0903"
+      ],
+      "INC-2026-1010": [
+        "INC-2026-1010",
+        "2026-1010"
+      ]
+    }
+  }
+}

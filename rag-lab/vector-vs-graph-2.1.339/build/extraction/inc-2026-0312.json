@@ -1,0 +1,150 @@
+{
+ "doc": "inc-2026-0312",
+ "wall_s": 4.66,
+ "parsed": {
+  "entities": [
+   {
+    "name": "INC-2026-0312",
+    "type": "Incident",
+    "aliases": [
+     "결제 승인 지연"
+    ]
+   },
+   {
+    "name": "pay-gateway",
+    "type": "Service",
+    "aliases": [
+     "결제 게이트웨이"
+    ]
+   },
+   {
+    "name": "order-api",
+    "type": "Service",
+    "aliases": [
+     "주문 API"
+    ]
+   },
+   {
+    "name": "pay-db",
+    "type": "Datastore",
+    "aliases": []
+   },
+   {
+    "name": "송재헌",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "박시온",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "결제플랫폼팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "인프라운영팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "ADR-005",
+    "type": "Decision",
+    "aliases": [
+     "커넥션 풀러 도입"
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "subject": "INC-2026-0312",
+    "relation": "affected",
+    "object": "pay-gateway"
+   },
+   {
+    "subject": "INC-2026-0312",
+    "relation": "affected",
+    "object": "order-api"
+   },
+   {
+    "subject": "INC-2026-0312",
+    "relation": "rootCause",
+    "object": "pay-db"
+   },
+   {
+    "subject": "INC-2026-0312",
+    "relation": "resolvedBy",
+    "object": "송재헌"
+   },
+   {
+    "subject": "박시온",
+    "relation": "memberOf",
+    "object": "결제플랫폼팀"
+   },
+   {
+    "subject": "송재헌",
+    "relation": "memberOf",
+    "object": "인프라운영팀"
+   },
+   {
+    "subject": "ADR-005",
+    "relation": "motivatedBy",
+    "object": "INC-2026-0312"
+   }
+  ],
+  "attributes": [
+   {
+    "entity": "INC-2026-0312",
+    "key": "severity",
+    "value": "SEV2"
+   },
+   {
+    "entity": "INC-2026-0312",
+    "key": "date",
+    "value": "2026-03-12"
+   }
+  ]
+ },
+ "raw": "{\"entities\": [{\"name\": \"INC-2026-0312\", \"type\": \"Incident\", \"aliases\": [\"결제 승인 지연\"]}, {\"name\": \"pay-gateway\", \"type\": \"Service\", \"aliases\": [\"결제 게이트웨이\"]}, {\"name\": \"order-api\", \"type\": \"Service\", \"aliases\": [\"주문 API\"]}, {\"name\": \"pay-db\", \"type\": \"Datastore\", \"aliases\": []}, {\"name\": \"송재헌\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"박시온\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"결제플랫폼팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"인프라운영팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"ADR-005\", \"type\": \"Decision\", \"aliases\": [\"커넥션 풀러 도입\"]}],\n\"relations\": [{\"subject\": \"INC-2026-0312\", \"relation\": \"affected\", \"object\": \"pay-gateway\"}, {\"subject\": \"INC-2026-0312\", \"relation\": \"affected\", \"object\": \"order-api\"}, {\"subject\": \"INC-2026-0312\", \"relation\": \"rootCause\", \"object\": \"pay-db\"}, {\"subject\": \"INC-2026-0312\", \"relation\": \"resolvedBy\", \"object\": \"송재헌\"}, {\"subject\": \"박시온\", \"relation\": \"memberOf\", \"object\": \"결제플랫폼팀\"}, {\"subject\": \"송재헌\", \"relation\": \"memberOf\", \"object\": \"인프라운영팀\"}, {\"subject\": \"ADR-005\", \"relation\": \"motivatedBy\", \"object\": \"INC-2026-0312\"}],\n\"attributes\": [{\"entity\": \"INC-2026-0312\", \"key\": \"severity\", \"value\": \"SEV2\"}, {\"entity\": \"INC-2026-0312\", \"key\": \"date\", \"value\": \"2026-03-12\"}]}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2275,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 628,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2275,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 628,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2275,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2275
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 3727,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

@@ -1,0 +1,68 @@
+{
+ "doc": "ds-warehouse",
+ "wall_s": 2.5,
+ "parsed": {
+  "entities": [
+   {
+    "name": "warehouse",
+    "type": "Datastore",
+    "aliases": [
+     "BigQuery 데이터 웨어하우스"
+    ]
+   },
+   {
+    "name": "데이터플랫폼팀",
+    "type": "Team",
+    "aliases": []
+   }
+  ],
+  "relations": [
+   {
+    "subject": "warehouse",
+    "relation": "operatedBy",
+    "object": "데이터플랫폼팀"
+   }
+  ],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"warehouse\", \"type\": \"Datastore\", \"aliases\": [\"BigQuery 데이터 웨어하우스\"]}, {\"name\": \"데이터플랫폼팀\", \"type\": \"Team\", \"aliases\": []}], \"relations\": [{\"subject\": \"warehouse\", \"relation\": \"operatedBy\", \"object\": \"데이터플랫폼팀\"}], \"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2001,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 136,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2001,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 136,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2001,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2001
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 1640,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

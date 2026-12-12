@@ -1,0 +1,139 @@
+{
+ "docs": 46,
+ "parse_fail": [],
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "nodes": 60,
+ "edges": 117,
+ "truth_triples": 121,
+ "extracted_triples": 117,
+ "precision": 0.966,
+ "recall": 0.975,
+ "false_positives": [
+  [
+   "fraud-check",
+   "usesStore",
+   "feature-store"
+  ],
+  [
+   "inc-2026-1010",
+   "affected",
+   "member-auth"
+  ],
+  [
+   "inventory",
+   "usesStore",
+   "event-bus"
+  ],
+  [
+   "recommend",
+   "usesStore",
+   "feature-store"
+  ]
+ ],
+ "missed": [
+  [
+   "fraud-check",
+   "dependsOn",
+   "feature-store"
+  ],
+  [
+   "inventory",
+   "dependsOn",
+   "event-bus"
+  ],
+  [
+   "recommend",
+   "dependsOn",
+   "feature-store"
+  ]
+ ],
+ "by_relation": {
+  "affected": {
+   "truth": 15,
+   "extracted": 16,
+   "recall": 1.0,
+   "precision": 0.938
+  },
+  "appliesTo": {
+   "truth": 6,
+   "extracted": 6,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "decidedBy": {
+   "truth": 6,
+   "extracted": 6,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "dependsOn": {
+   "truth": 17,
+   "extracted": 14,
+   "recall": 0.824,
+   "precision": 1.0
+  },
+  "leads": {
+   "truth": 6,
+   "extracted": 6,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "memberOf": {
+   "truth": 18,
+   "extracted": 13,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "motivatedBy": {
+   "truth": 3,
+   "extracted": 3,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "operatedBy": {
+   "truth": 8,
+   "extracted": 8,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "ownedBy": {
+   "truth": 14,
+   "extracted": 14,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "resolvedBy": {
+   "truth": 8,
+   "extracted": 8,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "rootCause": {
+   "truth": 8,
+   "extracted": 8,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "supersedes": {
+   "truth": 1,
+   "extracted": 1,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "usesStore": {
+   "truth": 11,
+   "extracted": 14,
+   "recall": 1.0,
+   "precision": 0.786
+  }
+ },
+ "tokens": {
+  "input": 92,
+  "cache_creation": 113343,
+  "cache_read": 98045,
+  "output": 16863
+ },
+ "sum_duration_s": 129.5
+}

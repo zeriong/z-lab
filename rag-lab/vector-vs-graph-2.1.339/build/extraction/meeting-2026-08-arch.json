@@ -1,0 +1,85 @@
+{
+ "doc": "meeting-2026-08-arch",
+ "wall_s": 4.93,
+ "parsed": {
+  "entities": [
+   {
+    "name": "한유정",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "장하린",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "정우진",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "김도윤",
+    "type": "Person",
+    "aliases": []
+   },
+   {
+    "name": "데이터플랫폼팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "결제플랫폼팀",
+    "type": "Team",
+    "aliases": []
+   },
+   {
+    "name": "검색추천팀",
+    "type": "Team",
+    "aliases": []
+   }
+  ],
+  "relations": [],
+  "attributes": []
+ },
+ "raw": "{\"entities\": [{\"name\": \"한유정\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"장하린\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"정우진\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"김도윤\", \"type\": \"Person\", \"aliases\": []}, {\"name\": \"데이터플랫폼팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"결제플랫폼팀\", \"type\": \"Team\", \"aliases\": []}, {\"name\": \"검색추천팀\", \"type\": \"Team\", \"aliases\": []}], \"relations\": [], \"attributes\": []}",
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 2156,
+  "cache_read_input_tokens": 2492,
+  "output_tokens": 469,
+  "output_tokens_details": {
+   "thinking_tokens": 263
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2156,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 469,
+    "cache_read_input_tokens": 2492,
+    "cache_creation_input_tokens": 2156,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2156
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "duration_ms": 4034,
+ "model": [
+  "claude-sonnet-5-5"
+ ],
+ "is_error": false
+}

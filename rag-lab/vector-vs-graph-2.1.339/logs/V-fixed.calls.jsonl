@@ -1,0 +1,153 @@
+{"ts": 1796905626.1090481, "query": "4월 로그인 실패 급증 장애 근본 원인", "ms": 703.3, "chars": 1039, "edges": 0, "top_docs": ["inc-2026-0405", "inc-2026-0405", "retro-2026-h1", "inc-2026-0405", "inc-2026-0903"]}
+{"ts": 1796905627.437511, "query": "session-cache 운영 팀 리드", "ms": 197.2, "chars": 1037, "edges": 0, "top_docs": ["team-identity", "ds-session-cache", "team-infra", "team-order", "team-search"]}
+{"ts": 1796905676.082125, "query": "4월 로그인 실패 급증 장애 근본 원인", "ms": 67.9, "chars": 1039, "edges": 0, "top_docs": ["inc-2026-0405", "inc-2026-0405", "retro-2026-h1", "inc-2026-0405", "inc-2026-0903"]}
+{"ts": 1796905676.23121, "query": "결제 게이트웨이 의존", "ms": 119.5, "chars": 1017, "edges": 0, "top_docs": ["svc-pay-gateway", "adr-005", "inc-2026-0312", "adr-006", "inc-2026-0312"]}
+{"ts": 1796905676.511783, "query": "payment gateway dependencies", "ms": 193.0, "chars": 1112, "edges": 0, "top_docs": ["svc-pay-gateway", "ds-pay-db", "inc-2026-0312", "adr-005", "guide-onboarding"]}
+{"ts": 1796905677.2517881, "query": "session-cache 운영 팀 리드", "ms": 22.4, "chars": 1037, "edges": 0, "top_docs": ["team-identity", "ds-session-cache", "team-infra", "team-order", "team-search"]}
+{"ts": 1796905677.734296, "query": "svc-pay-gateway 의존 서비스 PG사 호출", "ms": 82.1, "chars": 958, "edges": 0, "top_docs": ["svc-pay-gateway", "inc-2026-0312", "adr-005", "inc-2026-0312", "guide-onboarding"]}
+{"ts": 1796905678.180657, "query": "fraud-check 이상거래 탐지 서비스 의존", "ms": 142.9, "chars": 1020, "edges": 0, "top_docs": ["svc-fraud-check", "team-payments", "adr-006", "adr-006", "meeting-2026-08-arch"]}
+{"ts": 1796905678.2721589, "query": "pay-db 커넥션 풀러", "ms": 21.9, "chars": 785, "edges": 0, "top_docs": ["adr-005", "ds-pay-db", "adr-005", "ds-pay-db", "inc-2026-0312"]}
+{"ts": 1796905679.489596, "query": "추천 서비스 의존 서비스", "ms": 59.9, "chars": 1042, "edges": 0, "top_docs": ["svc-recommend", "team-search", "inc-2026-0702", "guide-onboarding", "team-search"]}
+{"ts": 1796905679.797688, "query": "feature-store 피처 스토어 의존 모델 파일 배포", "ms": 136.7, "chars": 961, "edges": 0, "top_docs": ["svc-fraud-check", "svc-feature-store", "inc-2026-0702", "team-data", "ds-warehouse"]}
+{"ts": 1796905679.922961, "query": "데이터플랫폼팀 소유 서비스 데이터스토어", "ms": 256.0, "chars": 1015, "edges": 0, "top_docs": ["team-data", "team-infra", "team-infra", "svc-feature-store", "team-data"]}
+{"ts": 1796905680.006967, "query": "pay-gateway 이벤트 버스 PG사 연동 외부", "ms": 23.9, "chars": 1118, "edges": 0, "top_docs": ["svc-pay-gateway", "svc-event-bus", "guide-onboarding", "ds-pay-db", "inc-2026-0312"]}
+{"ts": 1796905680.936142, "query": "결제 게이트웨이 이상거래 탐지 타임아웃", "ms": 144.6, "chars": 1096, "edges": 0, "top_docs": ["adr-006", "adr-006", "svc-pay-gateway", "meeting-2026-08-arch", "svc-fraud-check"]}
+{"ts": 1796905681.3991418, "query": "event-bus", "ms": 185.8, "chars": 1042, "edges": 0, "top_docs": ["svc-event-bus", "svc-notify", "svc-event-bus", "ds-kafka-main", "svc-search-index"]}
+{"ts": 1796905681.4161549, "query": "pay-gateway 응답이 없으면 결제 저장소 이벤트 발행", "ms": 38.9, "chars": 1099, "edges": 0, "top_docs": ["svc-pay-gateway", "svc-pay-gateway", "ds-pay-db", "inc-2026-0312", "inc-2026-0312"]}
+{"ts": 1796905681.577752, "query": "event-bus 의존 서비스", "ms": 175.3, "chars": 840, "edges": 0, "top_docs": ["svc-event-bus", "svc-event-bus", "guide-onboarding", "ds-kafka-main", "adr-003"]}
+{"ts": 1796905681.5902238, "query": "검색추천팀 팀 리드", "ms": 82.5, "chars": 1042, "edges": 0, "top_docs": ["team-search", "team-search", "svc-recommend", "meeting-2026-08-arch", "team-data"]}
+{"ts": 1796905682.530986, "query": "정산 원장 ledger", "ms": 25.4, "chars": 927, "edges": 0, "top_docs": ["svc-ledger", "ds-ledger-db", "svc-ledger", "inc-2026-0815", "svc-pay-gateway"]}
+{"ts": 1796905682.7718048, "query": "이벤트 버스에서 구독한다", "ms": 17.4, "chars": 974, "edges": 0, "top_docs": ["svc-event-bus", "svc-event-bus", "svc-notify", "guide-onboarding", "ds-kafka-main"]}
+{"ts": 1796905683.062397, "query": "이벤트 버스로 발행", "ms": 24.6, "chars": 902, "edges": 0, "top_docs": ["svc-event-bus", "svc-event-bus", "svc-notify", "ds-kafka-main", "adr-003"]}
+{"ts": 1796905683.349646, "query": "notify 를 호출하는 서비스", "ms": 25.1, "chars": 770, "edges": 0, "top_docs": ["svc-notify", "ds-member-db", "adr-003", "svc-event-bus", "inc-2026-0312"]}
+{"ts": 1796905683.557517, "query": "search-index 에 의존하는 서비스", "ms": 21.3, "chars": 919, "edges": 0, "top_docs": ["svc-search-index", "svc-search-api", "ds-search-cluster", "team-search", "adr-003"]}
+{"ts": 1796905684.9213219, "query": "SEV1 장애 영향 서비스", "ms": 83.3, "chars": 1110, "edges": 0, "top_docs": ["oncall-policy", "retro-2026-h1", "svc-member-auth", "inc-2026-1010", "inc-2026-0405"]}
+{"ts": 1796905685.0947971, "query": "SEV1 incident INC", "ms": 22.1, "chars": 1185, "edges": 0, "top_docs": ["oncall-policy", "inc-2026-0405", "retro-2026-h1", "inc-2026-0903", "inc-2026-0520"]}
+{"ts": 1796905685.443599, "query": "notify 호출 알림 발송을 요청하는 서비스", "ms": 24.4, "chars": 984, "edges": 0, "top_docs": ["svc-notify", "ds-member-db", "inc-2026-0903", "svc-order-api", "svc-order-api"]}
+{"ts": 1796905685.90542, "query": "recommend 추천 서비스 이벤트", "ms": 170.2, "chars": 1046, "edges": 0, "top_docs": ["svc-recommend", "team-search", "team-search", "inc-2026-0702", "meeting-2026-08-arch"]}
+{"ts": 1796905686.017639, "query": "event-bus 구독 토픽 주문 이벤트 order-api", "ms": 22.3, "chars": 999, "edges": 0, "top_docs": ["svc-order-api", "svc-event-bus", "svc-event-bus", "svc-notify", "guide-onboarding"]}
+{"ts": 1796905686.377871, "query": "api-edge 소유 팀", "ms": 27.3, "chars": 959, "edges": 0, "top_docs": ["svc-api-edge", "team-infra", "svc-api-edge", "team-identity", "team-payments"]}
+{"ts": 1796905686.659022, "query": "order-api 소유 팀", "ms": 24.9, "chars": 1027, "edges": 0, "top_docs": ["svc-order-api", "team-order", "svc-inventory", "team-payments", "ds-order-db"]}
+{"ts": 1796905686.906788, "query": "search-api 소유 팀", "ms": 25.0, "chars": 981, "edges": 0, "top_docs": ["svc-search-api", "team-search", "team-search", "team-identity", "team-data"]}
+{"ts": 1796905687.18851, "query": "cart 서비스 소유 팀", "ms": 23.1, "chars": 1174, "edges": 0, "top_docs": ["team-payments", "team-infra", "team-order", "svc-cart", "team-identity"]}
+{"ts": 1796905687.4405818, "query": "member-auth 소유 팀", "ms": 27.2, "chars": 1082, "edges": 0, "top_docs": ["svc-member-auth", "team-identity", "team-identity", "team-payments", "ds-member-db"]}
+{"ts": 1796905687.651572, "query": "심각도: SEV1 영향 서비스", "ms": 24.5, "chars": 1185, "edges": 0, "top_docs": ["oncall-policy", "inc-2026-0405", "inc-2026-1010", "retro-2026-h1", "inc-2026-0312"]}
+{"ts": 1796905691.3227541, "query": "event-bus", "ms": 72.3, "chars": 1042, "edges": 0, "top_docs": ["svc-event-bus", "svc-notify", "svc-event-bus", "ds-kafka-main", "svc-search-index"]}
+{"ts": 1796905691.439691, "query": "event-bus 의존 서비스", "ms": 14.9, "chars": 840, "edges": 0, "top_docs": ["svc-event-bus", "svc-event-bus", "guide-onboarding", "ds-kafka-main", "adr-003"]}
+{"ts": 1796905693.71253, "query": "이벤트 버스(event-bus)에서 구독한다", "ms": 70.5, "chars": 954, "edges": 0, "top_docs": ["svc-event-bus", "svc-event-bus", "svc-notify", "svc-search-index", "svc-ledger"]}
+{"ts": 1796905694.0137331, "query": "이벤트 버스로 이벤트를 발행한다", "ms": 18.7, "chars": 902, "edges": 0, "top_docs": ["svc-event-bus", "svc-event-bus", "svc-notify", "ds-kafka-main", "adr-003"]}
+{"ts": 1796905694.331968, "query": "notify에 의존하는 서비스", "ms": 18.1, "chars": 748, "edges": 0, "top_docs": ["svc-notify", "svc-member-auth", "ds-member-db", "adr-003", "guide-onboarding"]}
+{"ts": 1796905694.622381, "query": "search-index 호출 서비스 search-cluster 의존", "ms": 20.8, "chars": 919, "edges": 0, "top_docs": ["ds-search-cluster", "svc-search-index", "team-search", "svc-search-api", "adr-003"]}
+{"ts": 1796905696.1786518, "query": "원장 ledger 이벤트 구독 정산", "ms": 65.9, "chars": 1011, "edges": 0, "top_docs": ["svc-ledger", "svc-ledger", "ds-ledger-db", "inc-2026-0815", "inc-2026-0815"]}
+{"ts": 1796905696.427708, "query": "ledger를 호출하는 서비스", "ms": 19.5, "chars": 886, "edges": 0, "top_docs": ["ds-ledger-db", "svc-ledger", "svc-ledger", "svc-pay-gateway", "svc-order-api"]}
+{"ts": 1796905696.6758301, "query": "토픽 구독 서비스 주문 이벤트", "ms": 22.0, "chars": 951, "edges": 0, "top_docs": ["svc-event-bus", "svc-notify", "svc-order-api", "svc-ledger", "svc-event-bus"]}
+{"ts": 1796905698.0505338, "query": "SEV1 장애 영향받은 서비스", "ms": 97.1, "chars": 1045, "edges": 0, "top_docs": ["oncall-policy", "retro-2026-h1", "svc-member-auth", "inc-2026-1010", "guide-onboarding"]}
+{"ts": 1796905698.137842, "query": "SEV1 incident", "ms": 16.4, "chars": 1093, "edges": 0, "top_docs": ["oncall-policy", "retro-2026-h1", "inc-2026-0405", "inc-2026-0405", "inc-2026-1010"]}
+{"ts": 1796905698.498302, "query": "event-bus", "ms": 19.4, "chars": 1042, "edges": 0, "top_docs": ["svc-event-bus", "svc-notify", "svc-event-bus", "ds-kafka-main", "svc-search-index"]}
+{"ts": 1796905698.675029, "query": "event-bus 의존 서비스", "ms": 21.5, "chars": 840, "edges": 0, "top_docs": ["svc-event-bus", "svc-event-bus", "guide-onboarding", "ds-kafka-main", "adr-003"]}
+{"ts": 1796905699.4794822, "query": "member-auth 소유 팀", "ms": 28.1, "chars": 1082, "edges": 0, "top_docs": ["svc-member-auth", "team-identity", "team-identity", "team-payments", "ds-member-db"]}
+{"ts": 1796905699.495302, "query": "알림 발송(notify)을 호출한다", "ms": 19.8, "chars": 978, "edges": 0, "top_docs": ["svc-notify", "ds-member-db", "inc-2026-0903", "adr-001", "svc-order-api"]}
+{"ts": 1796905699.7493591, "query": "cart 서비스 소유 팀", "ms": 20.2, "chars": 1174, "edges": 0, "top_docs": ["team-payments", "team-infra", "team-order", "svc-cart", "team-identity"]}
+{"ts": 1796905699.763089, "query": "pay-gateway를 호출하는 서비스", "ms": 28.8, "chars": 1018, "edges": 0, "top_docs": ["svc-pay-gateway", "ds-pay-db", "inc-2026-0312", "svc-api-edge", "adr-005"]}
+{"ts": 1796905699.82436, "query": "이벤트 버스(event-bus)에서 구독", "ms": 13.6, "chars": 954, "edges": 0, "top_docs": ["svc-event-bus", "svc-event-bus", "svc-notify", "svc-ledger", "svc-search-index"]}
+{"ts": 1796905700.010373, "query": "order-api 소유 팀", "ms": 24.3, "chars": 1027, "edges": 0, "top_docs": ["svc-order-api", "team-order", "svc-inventory", "team-payments", "ds-order-db"]}
+{"ts": 1796905700.147396, "query": "이벤트 버스로 발행하는 서비스", "ms": 19.8, "chars": 974, "edges": 0, "top_docs": ["svc-event-bus", "svc-event-bus", "svc-notify", "ds-kafka-main", "guide-onboarding"]}
+{"ts": 1796905700.286058, "query": "api-edge 소유 팀", "ms": 20.0, "chars": 959, "edges": 0, "top_docs": ["svc-api-edge", "team-infra", "svc-api-edge", "team-identity", "team-payments"]}
+{"ts": 1796905700.48749, "query": "notify 를 호출하는 서비스 의존", "ms": 24.6, "chars": 779, "edges": 0, "top_docs": ["svc-notify", "svc-member-auth", "svc-event-bus", "ds-member-db", "adr-001"]}
+{"ts": 1796905700.530313, "query": "search-api 소유 팀", "ms": 15.4, "chars": 981, "edges": 0, "top_docs": ["svc-search-api", "team-search", "team-search", "team-identity", "team-data"]}
+{"ts": 1796905700.7311628, "query": "search-index 에 의존하는 서비스", "ms": 25.0, "chars": 919, "edges": 0, "top_docs": ["svc-search-index", "svc-search-api", "ds-search-cluster", "team-search", "adr-003"]}
+{"ts": 1796905700.7796102, "query": "심각도: SEV1 영향 서비스", "ms": 18.9, "chars": 1185, "edges": 0, "top_docs": ["oncall-policy", "inc-2026-0405", "inc-2026-1010", "retro-2026-h1", "inc-2026-0312"]}
+{"ts": 1796905702.13375, "query": "원장 ledger 이벤트 구독 정산", "ms": 68.5, "chars": 1011, "edges": 0, "top_docs": ["svc-ledger", "svc-ledger", "ds-ledger-db", "inc-2026-0815", "inc-2026-0815"]}
+{"ts": 1796905702.383617, "query": "알림 발송(notify)을 호출한다", "ms": 29.7, "chars": 978, "edges": 0, "top_docs": ["svc-notify", "ds-member-db", "inc-2026-0903", "adr-001", "svc-order-api"]}
+{"ts": 1796905702.702454, "query": "ledger를 호출하거나 원장 조회하는 서비스", "ms": 28.2, "chars": 886, "edges": 0, "top_docs": ["svc-ledger", "ds-ledger-db", "svc-ledger", "svc-order-api", "svc-pay-gateway"]}
+{"ts": 1796905706.538938, "query": "검색추천팀 팀 리드", "ms": 72.4, "chars": 1042, "edges": 0, "top_docs": ["team-search", "team-search", "svc-recommend", "meeting-2026-08-arch", "team-data"]}
+{"ts": 1796905715.849279, "query": "장바구니 서비스 데이터스토어", "ms": 70.1, "chars": 928, "edges": 0, "top_docs": ["svc-cart", "svc-cart", "ds-session-cache", "team-infra", "ds-warehouse"]}
+{"ts": 1796905715.966919, "query": "cart service datastore", "ms": 14.4, "chars": 1018, "edges": 0, "top_docs": ["svc-feature-store", "team-infra", "oncall-policy", "svc-cart", "team-infra"]}
+{"ts": 1796905717.370317, "query": "결제 게이트웨이 이상거래 탐지 타임아웃", "ms": 67.2, "chars": 1096, "edges": 0, "top_docs": ["adr-006", "adr-006", "svc-pay-gateway", "meeting-2026-08-arch", "svc-fraud-check"]}
+{"ts": 1796905732.294848, "query": "결제 게이트웨이 의존", "ms": 76.7, "chars": 1017, "edges": 0, "top_docs": ["svc-pay-gateway", "adr-005", "inc-2026-0312", "adr-006", "inc-2026-0312"]}
+{"ts": 1796905732.439181, "query": "payment gateway dependencies", "ms": 19.8, "chars": 1112, "edges": 0, "top_docs": ["svc-pay-gateway", "ds-pay-db", "inc-2026-0312", "adr-005", "guide-onboarding"]}
+{"ts": 1796905733.828192, "query": "svc-pay-gateway 의존 서비스 fraud-check 호출 PG사 타임아웃 시 동작", "ms": 113.7, "chars": 1003, "edges": 0, "top_docs": ["svc-pay-gateway", "adr-006", "svc-pay-gateway", "inc-2026-0312", "adr-006"]}
+{"ts": 1796905734.0215502, "query": "fraud-check 이상거래 탐지 서비스 의존", "ms": 22.0, "chars": 1020, "edges": 0, "top_docs": ["svc-fraud-check", "team-payments", "adr-006", "adr-006", "meeting-2026-08-arch"]}
+{"ts": 1796905735.272054, "query": "결제 게이트웨이 이상거래 탐지 타임아웃", "ms": 79.2, "chars": 1096, "edges": 0, "top_docs": ["adr-006", "adr-006", "svc-pay-gateway", "meeting-2026-08-arch", "svc-fraud-check"]}
+{"ts": 1796905735.286744, "query": "feature-store 피처 스토어 의존", "ms": 44.4, "chars": 965, "edges": 0, "top_docs": ["svc-feature-store", "svc-fraud-check", "inc-2026-0702", "ds-warehouse", "inc-2026-0702"]}
+{"ts": 1796905735.593448, "query": "fraud-check 모델 파일 배포 저장소", "ms": 28.4, "chars": 803, "edges": 0, "top_docs": ["svc-fraud-check", "svc-fraud-check", "svc-feature-store", "svc-notify", "svc-ledger"]}
+{"ts": 1796905735.802239, "query": "ledger 정산 원장 의존", "ms": 26.4, "chars": 927, "edges": 0, "top_docs": ["svc-ledger", "ds-ledger-db", "svc-ledger", "inc-2026-0815", "svc-pay-gateway"]}
+{"ts": 1796905737.183617, "query": "event-bus 이벤트 버스 서비스 저장소", "ms": 76.5, "chars": 1045, "edges": 0, "top_docs": ["svc-event-bus", "svc-event-bus", "svc-search-index", "ds-kafka-main", "svc-inventory"]}
+{"ts": 1796905738.2880352, "query": "SEV1 장애 영향받은 서비스", "ms": 45.2, "chars": 1045, "edges": 0, "top_docs": ["oncall-policy", "retro-2026-h1", "svc-member-auth", "inc-2026-1010", "guide-onboarding"]}
+{"ts": 1796905738.494535, "query": "SEV1 incident affected services", "ms": 21.2, "chars": 1110, "edges": 0, "top_docs": ["oncall-policy", "retro-2026-h1", "inc-2026-1010", "inc-2026-0405", "svc-member-auth"]}
+{"ts": 1796905738.816548, "query": "장바구니 서비스 데이터스토어", "ms": 18.8, "chars": 928, "edges": 0, "top_docs": ["svc-cart", "svc-cart", "ds-session-cache", "team-infra", "ds-warehouse"]}
+{"ts": 1796905738.9818492, "query": "cart service datastore", "ms": 14.6, "chars": 1018, "edges": 0, "top_docs": ["svc-feature-store", "team-infra", "oncall-policy", "svc-cart", "team-infra"]}
+{"ts": 1796905739.676467, "query": "심각도: SEV1 INC 영향 서비스", "ms": 19.9, "chars": 1110, "edges": 0, "top_docs": ["oncall-policy", "inc-2026-0405", "inc-2026-1010", "inc-2026-0903", "svc-member-auth"]}
+{"ts": 1796905739.9249542, "query": "api-edge 소유 팀", "ms": 20.8, "chars": 959, "edges": 0, "top_docs": ["svc-api-edge", "team-infra", "svc-api-edge", "team-identity", "team-payments"]}
+{"ts": 1796905740.1817029, "query": "order-api 소유 팀", "ms": 21.7, "chars": 1027, "edges": 0, "top_docs": ["svc-order-api", "team-order", "svc-inventory", "team-payments", "ds-order-db"]}
+{"ts": 1796905740.4309719, "query": "search-api cart member-auth 담당 팀", "ms": 23.4, "chars": 1166, "edges": 0, "top_docs": ["svc-search-api", "team-search", "svc-order-api", "team-identity", "svc-member-auth"]}
+{"ts": 1796905742.913118, "query": "인프라운영팀 데이터스토어", "ms": 67.8, "chars": 867, "edges": 0, "top_docs": ["team-infra", "team-infra", "team-identity", "oncall-policy", "ds-warehouse"]}
+{"ts": 1796905743.066116, "query": "장애 근본 원인 데이터스토어", "ms": 18.9, "chars": 1091, "edges": 0, "top_docs": ["team-infra", "retro-2026-h1", "inc-2026-0702", "oncall-policy", "svc-feature-store"]}
+{"ts": 1796905744.662024, "query": "데이터스토어 운영 인프라운영팀이 운영한다 ds-", "ms": 77.7, "chars": 799, "edges": 0, "top_docs": ["team-infra", "team-infra", "team-identity", "team-data", "oncall-policy"]}
+{"ts": 1796905744.877439, "query": "결제 승인 지연 근본 원인", "ms": 18.7, "chars": 1186, "edges": 0, "top_docs": ["inc-2026-0312", "meeting-2026-08-arch", "inc-2026-0312", "adr-001", "inc-2026-1010"]}
+{"ts": 1796905745.166241, "query": "로그인 실패 장애 원인", "ms": 17.7, "chars": 1039, "edges": 0, "top_docs": ["inc-2026-0405", "inc-2026-0405", "inc-2026-0405", "inc-2026-0903", "retro-2026-h1"]}
+{"ts": 1796905745.444407, "query": "재고 불일치 장애 원인", "ms": 14.3, "chars": 1051, "edges": 0, "top_docs": ["inc-2026-0611", "svc-inventory", "retro-2026-h1", "inc-2026-0611", "inc-2026-0815"]}
+{"ts": 1796905745.629289, "query": "검색 결과 누락 장애 원인", "ms": 23.8, "chars": 974, "edges": 0, "top_docs": ["inc-2026-0520", "inc-2026-0903", "ds-member-db", "inc-2026-0520", "inc-2026-0815"]}
+{"ts": 1796905747.5425699, "query": "pay-db 운영 팀", "ms": 71.2, "chars": 1171, "edges": 0, "top_docs": ["ds-pay-db", "team-payments", "team-infra", "adr-005", "ds-member-db"]}
+{"ts": 1796905747.731806, "query": "order-db 운영 팀", "ms": 18.7, "chars": 965, "edges": 0, "top_docs": ["ds-order-db", "svc-inventory", "ds-pay-db", "team-infra", "ds-ledger-db"]}
+{"ts": 1796905748.01481, "query": "kafka-main 운영 팀", "ms": 14.4, "chars": 1083, "edges": 0, "top_docs": ["ds-kafka-main", "inc-2026-0815", "svc-event-bus", "team-search", "team-search"]}
+{"ts": 1796905748.19946, "query": "member-db 운영 팀", "ms": 18.3, "chars": 1073, "edges": 0, "top_docs": ["ds-member-db", "team-identity", "team-identity", "ds-pay-db", "team-infra"]}
+{"ts": 1796905749.9461818, "query": "INC 근본 원인 DB 클러스터 장애 10월 11월 12월", "ms": 73.4, "chars": 932, "edges": 0, "top_docs": ["retro-2026-h1", "ds-member-db", "svc-member-auth", "inc-2026-0405", "ds-order-db"]}
+{"ts": 1796905752.7777972, "query": "추천 서비스 의존 서비스", "ms": 70.0, "chars": 1042, "edges": 0, "top_docs": ["svc-recommend", "team-search", "inc-2026-0702", "guide-onboarding", "team-search"]}
+{"ts": 1796905752.9800498, "query": "데이터플랫폼팀 소유 서비스 데이터스토어", "ms": 24.8, "chars": 1015, "edges": 0, "top_docs": ["team-data", "team-infra", "team-infra", "svc-feature-store", "team-data"]}
+{"ts": 1796905756.523695, "query": "인프라운영팀 운영 데이터스토어", "ms": 64.7, "chars": 799, "edges": 0, "top_docs": ["team-infra", "team-infra", "team-identity", "team-data", "oncall-policy"]}
+{"ts": 1796905756.689064, "query": "장애 근본 원인 데이터스토어", "ms": 18.9, "chars": 1091, "edges": 0, "top_docs": ["team-infra", "retro-2026-h1", "inc-2026-0702", "oncall-policy", "svc-feature-store"]}
+{"ts": 1796905758.158558, "query": "데이터스토어 운영 인프라운영팀 소관 문서", "ms": 73.9, "chars": 911, "edges": 0, "top_docs": ["team-infra", "team-infra", "oncall-policy", "team-identity", "team-data"]}
+{"ts": 1796905758.426784, "query": "결제 승인 지연 근본 원인", "ms": 24.1, "chars": 1186, "edges": 0, "top_docs": ["inc-2026-0312", "meeting-2026-08-arch", "inc-2026-0312", "adr-001", "inc-2026-1010"]}
+{"ts": 1796905758.701866, "query": "로그인 실패 장애 원인", "ms": 18.1, "chars": 1039, "edges": 0, "top_docs": ["inc-2026-0405", "inc-2026-0405", "inc-2026-0405", "inc-2026-0903", "retro-2026-h1"]}
+{"ts": 1796905759.03015, "query": "재고 불일치 장애 원인", "ms": 24.3, "chars": 1051, "edges": 0, "top_docs": ["inc-2026-0611", "svc-inventory", "retro-2026-h1", "inc-2026-0611", "inc-2026-0815"]}
+{"ts": 1796905759.244469, "query": "검색 결과 누락 장애 원인", "ms": 19.2, "chars": 974, "edges": 0, "top_docs": ["inc-2026-0520", "inc-2026-0903", "ds-member-db", "inc-2026-0520", "inc-2026-0815"]}
+{"ts": 1796905761.044312, "query": "pay-db 운영 팀", "ms": 75.9, "chars": 1171, "edges": 0, "top_docs": ["ds-pay-db", "team-payments", "team-infra", "adr-005", "ds-member-db"]}
+{"ts": 1796905761.236327, "query": "order-db 운영 팀", "ms": 22.9, "chars": 965, "edges": 0, "top_docs": ["ds-order-db", "svc-inventory", "ds-pay-db", "team-infra", "ds-ledger-db"]}
+{"ts": 1796905761.522617, "query": "kafka-main 운영 팀", "ms": 21.6, "chars": 1083, "edges": 0, "top_docs": ["ds-kafka-main", "inc-2026-0815", "svc-event-bus", "team-search", "team-search"]}
+{"ts": 1796905761.909913, "query": "근본 원인 INC 장애 회고 데이터스토어 장애 목록", "ms": 22.9, "chars": 858, "edges": 0, "top_docs": ["retro-2026-h1", "team-infra", "oncall-policy", "inc-2026-0702", "svc-cart"]}
+{"ts": 1796905778.238274, "query": "검색 색인 방식 결정", "ms": 65.1, "chars": 869, "edges": 0, "top_docs": ["adr-003", "svc-search-index", "retro-2026-h1", "adr-004", "adr-003"]}
+{"ts": 1796905779.407786, "query": "ADR-004 스트리밍 색인 결정자", "ms": 15.7, "chars": 939, "edges": 0, "top_docs": ["adr-004", "adr-004", "svc-search-index", "adr-003", "adr-001"]}
+{"ts": 1796905780.6914701, "query": "2026년 3월 결제 승인 지연 장애 근본 원인", "ms": 132.0, "chars": 1186, "edges": 0, "top_docs": ["inc-2026-0312", "meeting-2026-08-arch", "adr-005", "retro-2026-h1", "inc-2026-0312"]}
+{"ts": 1796905781.732745, "query": "pay-db 운영 팀 오너", "ms": 19.2, "chars": 1073, "edges": 0, "top_docs": ["ds-pay-db", "ds-member-db", "team-infra", "team-payments", "team-identity"]}
+{"ts": 1796905783.222092, "query": "검색 색인 방식 결정", "ms": 84.5, "chars": 869, "edges": 0, "top_docs": ["adr-003", "svc-search-index", "retro-2026-h1", "adr-004", "adr-003"]}
+{"ts": 1796905784.417142, "query": "ADR-004 스트리밍 색인 결정자", "ms": 62.8, "chars": 939, "edges": 0, "top_docs": ["adr-004", "adr-004", "svc-search-index", "adr-003", "adr-001"]}
+{"ts": 1796905796.1273322, "query": "2026년 3월 결제 승인 지연 장애 근본 원인", "ms": 78.8, "chars": 1186, "edges": 0, "top_docs": ["inc-2026-0312", "meeting-2026-08-arch", "adr-005", "retro-2026-h1", "inc-2026-0312"]}
+{"ts": 1796905797.2916, "query": "pay-db 운영 팀 오너", "ms": 41.0, "chars": 1073, "edges": 0, "top_docs": ["ds-pay-db", "ds-member-db", "team-infra", "team-payments", "team-identity"]}
+{"ts": 1796905799.365961, "query": "2026년 5월 20일 검색 결과 누락 장애 심각도", "ms": 69.8, "chars": 1185, "edges": 0, "top_docs": ["inc-2026-0520", "inc-2026-0815", "inc-2026-0405", "retro-2026-h1", "inc-2026-0702"]}
+{"ts": 1796905801.514059, "query": "4월 로그인 실패 급증 장애 근본 원인", "ms": 88.7, "chars": 1039, "edges": 0, "top_docs": ["inc-2026-0405", "inc-2026-0405", "retro-2026-h1", "inc-2026-0405", "inc-2026-0903"]}
+{"ts": 1796905802.6886442, "query": "session-cache 운영 팀 리드", "ms": 90.7, "chars": 1037, "edges": 0, "top_docs": ["team-identity", "ds-session-cache", "team-infra", "team-order", "team-search"]}
+{"ts": 1796905806.110216, "query": "4월 로그인 실패 급증 장애 근본 원인", "ms": 70.7, "chars": 1039, "edges": 0, "top_docs": ["inc-2026-0405", "inc-2026-0405", "retro-2026-h1", "inc-2026-0405", "inc-2026-0903"]}
+{"ts": 1796905806.135009, "query": "검색 색인 방식 결정", "ms": 13.6, "chars": 869, "edges": 0, "top_docs": ["adr-003", "svc-search-index", "retro-2026-h1", "adr-004", "adr-003"]}
+{"ts": 1796905807.0424042, "query": "장바구니 서비스 데이터스토어", "ms": 18.0, "chars": 928, "edges": 0, "top_docs": ["svc-cart", "svc-cart", "ds-session-cache", "team-infra", "ds-warehouse"]}
+{"ts": 1796905807.167441, "query": "ADR-004 스트리밍 색인 결정자", "ms": 23.7, "chars": 939, "edges": 0, "top_docs": ["adr-004", "adr-004", "svc-search-index", "adr-003", "adr-001"]}
+{"ts": 1796905807.212508, "query": "cart service datastore", "ms": 16.0, "chars": 1018, "edges": 0, "top_docs": ["svc-feature-store", "team-infra", "oncall-policy", "svc-cart", "team-infra"]}
+{"ts": 1796905807.247343, "query": "session-cache 운영 팀 리드", "ms": 17.3, "chars": 1037, "edges": 0, "top_docs": ["team-identity", "ds-session-cache", "team-infra", "team-order", "team-search"]}
+{"ts": 1796905813.15938, "query": "2026년 3월 결제 승인 지연 장애 근본 원인", "ms": 77.4, "chars": 1186, "edges": 0, "top_docs": ["inc-2026-0312", "meeting-2026-08-arch", "adr-005", "retro-2026-h1", "inc-2026-0312"]}
+{"ts": 1796905813.204715, "query": "결제 게이트웨이 의존", "ms": 14.1, "chars": 1017, "edges": 0, "top_docs": ["svc-pay-gateway", "adr-005", "inc-2026-0312", "adr-006", "inc-2026-0312"]}
+{"ts": 1796905813.422626, "query": "payment gateway dependencies", "ms": 21.7, "chars": 1112, "edges": 0, "top_docs": ["svc-pay-gateway", "ds-pay-db", "inc-2026-0312", "adr-005", "guide-onboarding"]}
+{"ts": 1796905814.227975, "query": "pay-db 운영 팀 오너", "ms": 22.2, "chars": 1073, "edges": 0, "top_docs": ["ds-pay-db", "ds-member-db", "team-infra", "team-payments", "team-identity"]}
+{"ts": 1796905814.7181308, "query": "svc-pay-gateway 의존 서비스 fraud-check 호출 PG사", "ms": 54.4, "chars": 1025, "edges": 0, "top_docs": ["svc-pay-gateway", "inc-2026-0312", "inc-2026-0312", "svc-fraud-check", "adr-005"]}
+{"ts": 1796905815.035601, "query": "fraud-check 이상거래 탐지 서비스 의존", "ms": 19.4, "chars": 1020, "edges": 0, "top_docs": ["svc-fraud-check", "team-payments", "adr-006", "adr-006", "meeting-2026-08-arch"]}
+{"ts": 1796905815.275093, "query": "2026년 5월 20일 검색 결과 누락 장애 심각도", "ms": 26.3, "chars": 1185, "edges": 0, "top_docs": ["inc-2026-0520", "inc-2026-0815", "inc-2026-0405", "retro-2026-h1", "inc-2026-0702"]}
+{"ts": 1796905815.3226838, "query": "pay-db 커넥션 풀러 pgbouncer", "ms": 17.7, "chars": 785, "edges": 0, "top_docs": ["adr-005", "ds-pay-db", "adr-005", "ds-pay-db", "inc-2026-0312"]}
+{"ts": 1796905816.355968, "query": "추천 서비스 의존 서비스", "ms": 23.4, "chars": 1042, "edges": 0, "top_docs": ["svc-recommend", "team-search", "inc-2026-0702", "guide-onboarding", "team-search"]}
+{"ts": 1796905816.579343, "query": "데이터플랫폼팀 소유 서비스 데이터스토어", "ms": 20.1, "chars": 1015, "edges": 0, "top_docs": ["team-data", "team-infra", "team-infra", "svc-feature-store", "team-data"]}
+{"ts": 1796905816.738411, "query": "feature-store 피처 스토어 의존 저장소", "ms": 22.2, "chars": 890, "edges": 0, "top_docs": ["svc-fraud-check", "svc-feature-store", "inc-2026-0702", "ds-warehouse", "team-search"]}
+{"ts": 1796905817.094767, "query": "fraud-check 모델 파일 배포 저장", "ms": 25.1, "chars": 803, "edges": 0, "top_docs": ["svc-fraud-check", "svc-fraud-check", "svc-feature-store", "svc-notify", "svc-ledger"]}
+{"ts": 1796905817.349526, "query": "pay-gateway 이벤트 버스 알림 PG사 연동", "ms": 29.9, "chars": 981, "edges": 0, "top_docs": ["svc-pay-gateway", "svc-event-bus", "guide-onboarding", "ds-pay-db", "adr-003"]}
+{"ts": 1796905818.860868, "query": "pay-gateway 응답이 없으면 결제 승인 결과 저장 pay-db 이벤트 발행", "ms": 91.6, "chars": 1093, "edges": 0, "top_docs": ["ds-pay-db", "svc-pay-gateway", "svc-pay-gateway", "adr-005", "inc-2026-0312"]}
+{"ts": 1796905820.010168, "query": "svc-ledger 정산 원장 이벤트 구독 ledger-db", "ms": 41.9, "chars": 1011, "edges": 0, "top_docs": ["svc-ledger", "svc-ledger", "ds-ledger-db", "inc-2026-0815", "inc-2026-0815"]}
+{"ts": 1796905825.233016, "query": "2026년 5월 20일 검색 결과 누락 장애 심각도", "ms": 73.5, "chars": 1185, "edges": 0, "top_docs": ["inc-2026-0520", "inc-2026-0815", "inc-2026-0405", "retro-2026-h1", "inc-2026-0702"]}
+{"ts": 1796905832.3653069, "query": "검색추천팀 팀 리드", "ms": 67.4, "chars": 1042, "edges": 0, "top_docs": ["team-search", "team-search", "svc-recommend", "meeting-2026-08-arch", "team-data"]}
+{"ts": 1796905832.751016, "query": "인프라운영팀 데이터스토어", "ms": 18.6, "chars": 867, "edges": 0, "top_docs": ["team-infra", "team-infra", "team-identity", "oncall-policy", "ds-warehouse"]}
+{"ts": 1796905832.962249, "query": "장애 근본 원인 데이터스토어", "ms": 20.7, "chars": 1091, "edges": 0, "top_docs": ["team-infra", "retro-2026-h1", "inc-2026-0702", "oncall-policy", "svc-feature-store"]}
+{"ts": 1796905834.317745, "query": "인프라운영팀이 운영한다 데이터스토어 ds-", "ms": 67.1, "chars": 907, "edges": 0, "top_docs": ["team-infra", "team-infra", "team-identity", "team-data", "team-data"]}
+{"ts": 1796905834.560257, "query": "결제 승인 지연 장애 원인", "ms": 23.4, "chars": 1186, "edges": 0, "top_docs": ["inc-2026-0312", "meeting-2026-08-arch", "inc-2026-0312", "adr-001", "inc-2026-1010"]}
+{"ts": 1796905834.84483, "query": "로그인 실패 장애 원인", "ms": 23.9, "chars": 1039, "edges": 0, "top_docs": ["inc-2026-0405", "inc-2026-0405", "inc-2026-0405", "inc-2026-0903", "retro-2026-h1"]}
+{"ts": 1796905835.0878122, "query": "재고 불일치 장애 원인", "ms": 21.2, "chars": 1051, "edges": 0, "top_docs": ["inc-2026-0611", "svc-inventory", "retro-2026-h1", "inc-2026-0611", "inc-2026-0815"]}
+{"ts": 1796905835.298937, "query": "검색 결과 누락 장애 원인", "ms": 20.4, "chars": 974, "edges": 0, "top_docs": ["inc-2026-0520", "inc-2026-0903", "ds-member-db", "inc-2026-0520", "inc-2026-0815"]}
+{"ts": 1796905836.977702, "query": "pay-db 운영 팀", "ms": 66.8, "chars": 1171, "edges": 0, "top_docs": ["ds-pay-db", "team-payments", "team-infra", "adr-005", "ds-member-db"]}
+{"ts": 1796905837.214293, "query": "order-db 운영 팀", "ms": 20.7, "chars": 965, "edges": 0, "top_docs": ["ds-order-db", "svc-inventory", "ds-pay-db", "team-infra", "ds-ledger-db"]}
+{"ts": 1796905837.508756, "query": "kafka-main 운영 팀", "ms": 25.6, "chars": 1083, "edges": 0, "top_docs": ["ds-kafka-main", "inc-2026-0815", "svc-event-bus", "team-search", "team-search"]}
+{"ts": 1796905837.8285172, "query": "근본 원인 INC 데이터스토어 장애 회고 2026 하반기", "ms": 27.2, "chars": 925, "edges": 0, "top_docs": ["retro-2026-h1", "team-infra", "svc-member-auth", "inc-2026-0405", "svc-inventory"]}
