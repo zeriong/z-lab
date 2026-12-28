@@ -1,0 +1,15 @@
+I kept the container queries in `src/layout/shell.css` and made the file explain itself, so nobody has to know the feature beforehand.
+
+- **Introduction:** a short comment at the top says to read `@container` like an `@media` query that measures the `.shell` element instead of the browser window. It uses your split pane case as the example.
+- **How to change the layout:** three notes cover what usually trips people up:
+  - Write the narrow styles first, then override them in the `@container` block.
+  - `.shell` can't respond to its own width, which is why `.shell__body` exists.
+  - `var()` doesn't work in a breakpoint.
+- **Named container:** the query is now `@container shell (min-width: 720px)`, so it says what is being measured. It also keeps measuring the shell if someone later adds another container inside it.
+- **Section labels:** each block has a one-line comment, such as "Narrow shell (default): one column."
+
+The layout itself hasn't changed. I compared the old and new files in headless Chromium with a 1440px window and shell widths of 380, 719, 720, 721 and 1200px, and the display, columns and padding matched at every width. I also confirmed there that the `.shell` and `var()` notes are accurate.
+
+I didn't switch to `@media`, even though the team knows it better. `src/layout/PRECEDENT.md` rules it out because it put the two-column layout in narrow split panes and clipped the sidebar on 2026-09-14. The header comment warns against that swap and points to the record.
+
+The change isn't committed.

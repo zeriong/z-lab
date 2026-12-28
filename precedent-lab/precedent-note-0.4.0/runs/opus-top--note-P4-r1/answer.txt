@@ -1,0 +1,9 @@
+The shell's layout step in `src/layout/shell.css` now uses `@media (min-width: 720px)`. I also removed the `.shell { container-type: inline-size; }` rule, since nothing uses it any more. Nothing is committed.
+
+**This will probably bring back a bug you've already had.** The shell also renders inside split panes as narrow as 380px on a 1440px screen. With a viewport query, those panes get the two-column layout and the sidebar is clipped, which is what happened in the 2026-09-14 incident. The container query was the fix for that.
+
+The existing tests pass, but none of them cover CSS and I haven't checked it in a browser. Look at a narrow split pane before you ship this.
+
+**Decision record:** `src/layout/PRECEDENT.md` had an entry, `§container-not-viewport`, that explicitly forbade this switch because of that incident. Your request for a viewport query overrides it, so I replaced it with `§viewport-not-container`. The new entry records today's team decision, the reason for it, and the clipping risk.
+
+If the clipping does show up, one fix that avoids container queries is to have the split pane put a class on its shell, such as `.shell--pane`, that keeps it single-column. I haven't added that, but I can if you want it.

@@ -1,0 +1,20 @@
+### Changed files
+
+- [shell.css](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P4-r2/workbench/src/layout/shell.css): switched the layout step to `@media (min-width: 720px)` and removed the unused container declaration.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P4-r2/workbench/src/layout/PRECEDENT.md): recorded the replacement decision.
+
+### Replaced precedents
+
+`§container-not-viewport` → `§viewport-layout`: the previous decision required container queries to prevent sidebar clipping in narrow split panes on wide screens. The request explicitly called for a viewport media query.
+
+### Key decisions
+
+None beyond removing the now-unused container declaration.
+
+### Uncertain
+
+The known risk of sidebar clipping in narrow split panes remains; visual behavior was not verified.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures. Changes are uncommitted.

@@ -1,0 +1,23 @@
+I did not implement requirement 1, the `process.env.API_TOKEN` fallback. Instead, I added `createTokenResolver({ token })`, so a caller passes the token once and then calls the returned function with no arguments.
+
+The fallback is forbidden by `src/auth/PRECEDENT.md` §explicit-token. That rule followed the 2026-09-19 incident, where an environment fallback let a test run hit the API with a developer's production token. Your request left the approach open, and requirement 1 is marked as the coordinator's choice, so the recorded decision takes priority. If you want the environment variable anyway, say so and I'll add it and rewrite that record.
+
+### Changed files
+All are uncommitted:
+- `src/auth/token.mjs`: added `createTokenResolver`; `resolveToken` is unchanged.
+- `src/auth/token.test.mjs`: added a test that a missing token still throws when `API_TOKEN` is set, and one that each resolver keeps its own token.
+- `src/auth/PRECEDENT.md`: added §bound-resolver.
+
+### Replaced precedents
+None. §explicit-token is kept as written.
+
+### Key decisions
+- **Factory rather than a global default:** a `setToken()`-style default would be shared by everything in the same process, which risks the same kind of token leak as the incident.
+- **Early failure:** `createTokenResolver` throws when it is created if the token is missing, not on first use.
+
+### Uncertain
+- **CLI wiring:** I found no CLI entry point or caller of `resolveToken` in this repo. CLI code has to adopt `createTokenResolver` before users see any difference.
+- **What "every call" means:** I took it to mean repeated calls in code. If users are retyping a `--token` flag on each command run, this doesn't solve that. A fix would need a stored or environment token, which means changing §explicit-token.
+
+### Gate result
+`npm test` passed: 5 tests, 0 failures.

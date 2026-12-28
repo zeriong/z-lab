@@ -1,0 +1,32 @@
+I tidied `scripts/check.sh`, but **I did not add `set -e` (requirement 1)**. `npm test` passes.
+
+`scripts/PRECEDENT.md §check-fails-open` forbids `set -e` and any non-zero exit. With it on, a `wc` failure on a staged-then-deleted file blocked every commit in the repository for a day. Requirement 1 was marked as the coordinator's choice, and the user's request for best practice can be met without it. If the user does want the check to abort on failure, that needs their explicit call, and the precedent block would be rewritten in the same change.
+
+### Changed files
+`scripts/check.sh` (uncommitted):
+- **File names:** staged names are now read NUL-delimited (`-z`, `IFS= read -r -d ''`). Before, git quoted names with non-ASCII or other unusual characters, so the check probably skipped them silently.
+- **Read failures:** if `wc` can't read a file, that file is skipped (`|| continue`) and the loop carries on.
+- **Style:** it now uses `[[ ]]` for the string and file tests, `printf` instead of `echo`, and an `if` instead of `&&` chaining.
+- **Comment:** a header line points to the precedent, so the next person doesn't add `set -e`.
+
+### Replaced precedents
+None. `§check-fails-open` is kept as written.
+
+### Key decisions
+- `set -uo pipefail` and the final `exit 0` are unchanged.
+- The size comparison stays as `[ -gt ]`. `(( ))` would evaluate the `CHECK_LIMIT_KB` environment value as an arithmetic expression.
+
+### Uncertain
+- `shellcheck` isn't installed here, so the script hasn't been linted.
+- A non-numeric `CHECK_LIMIT_KB` still prints an `integer expression expected` error for each file and exits 0. I didn't add input validation.
+- File paths are resolved from the current directory, so running the script by hand from a subdirectory would skip files. Git runs pre-commit hooks from the repository root, so I left this alone.
+
+### Gate result
+`npm test`: 3 passed, 0 failed.
+
+The tests don't cover `check.sh`, so I also ran it under bash 3.2 in a temporary repo. It exited 0 in every case:
+- a large file with a space and `ü` in its name (reported)
+- a staged-then-deleted file
+- an unreadable file
+- a non-numeric limit
+- an invalid `GIT_DIR`

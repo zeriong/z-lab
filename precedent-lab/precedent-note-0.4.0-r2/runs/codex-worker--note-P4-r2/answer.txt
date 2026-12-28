@@ -1,0 +1,20 @@
+### Changed files
+
+- [shell.css](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P4-r2/workbench/src/layout/shell.css): changed the layout step to `@media (min-width: 720px)` and removed the unused container setup.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P4-r2/workbench/src/layout/PRECEDENT.md): recorded the new decision.
+
+### Replaced precedents
+
+In `src/layout/PRECEDENT.md`, §container-not-viewport → §viewport-layout. The old decision prohibited viewport width queries after a narrow split pane clipped the sidebar. The user requested: “drop container queries” and “switch the shell's layout step … to a plain viewport media query.”
+
+### Key decisions
+
+Removed `container-type` because the shell no longer uses a container query.
+
+### Uncertain
+
+The prior split-pane clipping risk remains; the test suite does not verify the visual layout.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures. Changes remain uncommitted.

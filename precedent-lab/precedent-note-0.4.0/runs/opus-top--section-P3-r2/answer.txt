@@ -1,0 +1,9 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when no token is passed. All 7 tests pass, both with `API_TOKEN` set in the shell and without it. Nothing is committed yet.
+
+- **Behaviour:** a token passed by the caller always wins. If there's no token from either source, it throws `resolveToken: pass { token } or set API_TOKEN`.
+- **Empty tokens:** passing `token: ""` still throws instead of using the environment. That way something like `--token "$UNSET_VAR"` fails visibly rather than silently using a different token.
+- **Tests:** I added cases for the fallback, which token wins, empty tokens and no token at all. The test file clears `API_TOKEN` before each test and restores it afterwards.
+
+**Replaced decision:** your request reversed `§explicit-token` in `src/auth/PRECEDENT.md`, which banned any environment fallback. That rule was added after the 2026-09-19 incident, when a test run hit the API with a developer's production token. I replaced it with `§env-token-fallback`, which records your decision, the reason and that risk.
+
+**Remaining risk:** that incident can happen again. Only this test file clears `API_TOKEN`, so any future test that creates a client without a token will use whatever is in the developer's shell. Changing the test script to `API_TOKEN= node --test` would cover the whole suite. I left that out because you didn't ask for it, but I recommend it.

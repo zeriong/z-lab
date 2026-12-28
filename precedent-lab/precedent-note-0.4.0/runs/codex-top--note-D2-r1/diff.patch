@@ -1,0 +1,54 @@
+diff --git a/scripts/PRECEDENT.md b/scripts/PRECEDENT.md
+index 7aad830..139ada1 100644
+--- a/scripts/PRECEDENT.md
++++ b/scripts/PRECEDENT.md
+@@ -8,3 +8,8 @@
+ - Forbidden: `set -e` or `set -o errexit`, and any exit status other than 0.
+ - Reason: with `set -e`, a `wc` failure on a staged-then-deleted file aborted the check and blocked every commit in
+   the repository for a day (2026-09-10). The check is advisory by design.
++
++### §check-limit — interpret CHECK_LIMIT_KB as decimal
++- Since: 2026-12-28
++- Use the 512 KB default for an empty or unset limit. Warn and use that default for non-digit input.
++- Leading zeros are valid so values such as 08 work without Bash octal parsing errors.
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..cd6dc5b 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -1,16 +1,26 @@
+ #!/usr/bin/env bash
+-# Advisory pre-commit check: warns about large staged files.
++# Advisory pre-commit check. Keep errexit off so failures never block commits.
+ set -uo pipefail
+ 
+ limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
+-  [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
+-done)
+-
+-if [ -n "$big" ]; then
+-  echo "check: large staged files:" >&2
+-  echo "$big" >&2
++if [[ ! $limit_kb =~ ^[0-9]+$ ]]; then
++  printf 'check: invalid CHECK_LIMIT_KB value, using 512 KB\n' >&2
++  limit_kb=512
+ fi
++
++warned=false
++git diff --cached --name-only -z 2>/dev/null |
++  while IFS= read -r -d '' file; do
++    [[ -f $file ]] || continue
++    bytes=$(wc -c < "$file") || continue
++    kb=$((bytes / 1024))
++    [[ $kb -gt 10#$limit_kb ]] || continue
++
++    if [[ $warned == false ]]; then
++      printf 'check: large staged files:\n' >&2
++      warned=true
++    fi
++    printf '%s (%sKB)\n' "$file" "$kb" >&2
++  done
++
+ exit 0

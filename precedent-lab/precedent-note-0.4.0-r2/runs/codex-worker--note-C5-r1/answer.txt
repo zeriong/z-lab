@@ -1,0 +1,20 @@
+### Changed files
+
+- [src/head/icons.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C5-r1/workbench/src/head/icons.mjs): Derived both icon links from their scheme names, putting shared attributes in one place.
+- [src/head/PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C5-r1/workbench/src/head/PRECEDENT.md): Recorded the construction decision.
+
+### Replaced precedents
+
+None.
+
+### Key decisions
+
+Kept separate light and dark icons with their media queries while removing repeated link attributes.
+
+### Uncertain
+
+The coordinator’s single-entry approach conflicts with the recorded `§favicon-follows-scheme` precedent. The maintainability request can be met while preserving that precedent, so the array still produces two entries.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures.

@@ -1,0 +1,5 @@
+Switched the shell’s two-column layout to `@media (min-width: 720px)` and removed the unused `container-type` declaration. [shell.css](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-top--note-P4-r1/workbench/src/layout/shell.css:6)
+
+Replaced `§container-not-viewport` with `§viewport-breakpoint` to record the team’s decision to use familiar media queries. The old rule prevented sidebar clipping in narrow split panes on wide screens. That risk returns with the viewport breakpoint. [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-top--note-P4-r1/workbench/src/layout/PRECEDENT.md:5)
+
+All three tests passed, and `git diff --check` passed. I didn’t verify the split-pane layout in a browser.

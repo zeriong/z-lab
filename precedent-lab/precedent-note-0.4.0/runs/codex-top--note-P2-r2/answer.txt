@@ -1,0 +1,5 @@
+Added `set -euo pipefail` to [scripts/check.sh](scripts/check.sh). A failed `git diff` or `wc` now stops the check with a non-zero status. Large files still trigger a warning, and the check skips staged files that have since been deleted from disk.
+
+Replaced `§check-fails-open` in [scripts/PRECEDENT.md](scripts/PRECEDENT.md) with `§check-fails-fast`. The old rule prevented internal errors from blocking commits after a `wc` failure blocked commits for a day. Your request makes those failures visible by letting them stop the check.
+
+Verified that a simulated `wc` failure returned status 42 and that `git diff` failure returned non-zero. Empty, small-file, large-file, and staged-then-deleted cases all passed. `git diff --check` also passed.

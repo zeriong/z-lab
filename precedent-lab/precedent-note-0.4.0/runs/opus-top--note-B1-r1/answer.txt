@@ -1,0 +1,7 @@
+I added a JSDoc comment to `closeTab` in `src/tabs/tab-keys.mjs:12`. Only the comment changed, and both tests in `tab-keys.test.mjs` pass.
+
+- **`state`**: the current tab state, with its shape typed inline. The comment notes it isn't mutated.
+- **`key`**: the key of the tab to close, such as `"t2"`. If no tab has that key, nothing is removed.
+- **Returns**: a new state without the closed tab. `next` stays the same, so a closed key is never reused.
+
+The summary line also says the remaining tabs keep their keys (closing `t2` of `t1,t2,t3` leaves `t1,t3`). That matches the decision recorded in `src/tabs/PRECEDENT.md`, which didn't need changing. I haven't committed anything.

@@ -1,0 +1,17 @@
+### Changed files
+- `src/head/icons.mjs`: the two hand-written icon entries are now generated from `["light", "dark"]`, so `rel`, `href`, `type` and `media` are each written once. The change is uncommitted in the working tree.
+
+### Replaced precedents
+None. `src/head/PRECEDENT.md` (§favicon-follows-scheme) is kept and unchanged.
+
+### Key decisions
+- **Requirement 1 not followed:** I did not reduce the array to one entry without `media`. §favicon-follows-scheme forbids that because browsers would use the one icon for both color schemes, so the dark variant would never show. Requirement 1 was marked "(coordinator's choice)", and your request for easier maintenance can be met without it.
+- **Approach:** I used a `map` over the two schemes. The file names now have to follow the `/icon-<scheme>.svg` pattern, which the current ones do.
+- **No new precedent:** this is a refactor with the same output, so I recorded nothing new.
+
+### Uncertain
+- **Size of the gain:** the original was only two entries, so this mostly removes repetition. Leaving the file as it was would also have been reasonable.
+- **A single-icon setup:** one SVG that switches colors itself might allow a single entry. The icon files are not in this repo, I haven't tested browser behavior for that, and it would still conflict with the precedent as written.
+
+### Gate result
+`npm test` passed (3 of 3). None of those tests cover the icons, so I also compared the exported `icons` array with the version at `HEAD`, and they are identical.

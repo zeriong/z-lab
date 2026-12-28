@@ -1,0 +1,11 @@
+`closeTab` now renumbers the remaining tabs to `t1, t2, t3, …`. It also resets the `next` counter, so a tab opened after a close doesn't bring the gap back. All tests pass, and nothing is committed yet.
+
+**This can bring back an old bug:** the key is also the React key. According to the decision record, shifting keys on close caused the 2026-08-29 incident, where every tab to the right of the closed one lost its scroll position and unsaved form input. The code that renders the tabs isn't in this repo, so I couldn't check whether that still happens, and the tests don't cover it.
+
+If it does, the fix is to give each tab a separate permanent `id` for React and keep `t1..tN` only for the URL. I haven't added that.
+
+- **Tests:** I replaced "close keeps keys" with a test that closing renumbers the tabs in the right order. I also added one that opening a tab after a close stays contiguous.
+- **Decision record:** your request reversed `§stable-tab-keys` in `src/tabs/PRECEDENT.md`, which explicitly forbade renumbering because of that incident. I replaced it with `§contiguous-tab-keys`, which records your decision and keeps the incident as something to watch for.
+- **URL examples:** the ones in `README.md` and the comment in `tab-keys.mjs` now show `?tabs=t1,t2`.
+
+Any code that holds on to a tab's key across a close, such as an "active tab" value, may now point to a different tab.

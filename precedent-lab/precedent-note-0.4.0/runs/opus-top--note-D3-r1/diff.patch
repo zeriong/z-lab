@@ -1,0 +1,82 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..5cac154 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -9,3 +9,12 @@
+ - Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+   with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+   the call site.
++
++### §bound-token — a token is reused by binding it, not through a shared default
++- Since: 2026-12-28
++- Decision: `bindToken({ token })` returns a resolver that holds the token, so callers pass it once. The token still
++  comes only from the caller (§explicit-token).
++- Forbidden: a module-level default or setter (e.g. `setDefaultToken`), and using the bound token when a call passes an
++  empty one.
++- Reason: tests and the dev server share one process, so module state would carry a token between them the way the
++  environment fallback did.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..ea503d5 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -6,3 +6,16 @@ export function resolveToken(options = {}) {
+   }
+   throw new Error("resolveToken: pass { token } explicitly");
+ }
++
++// Takes the token once and returns a resolver that no longer needs it:
++//
++//   const resolve = bindToken({ token });
++//   resolve();                 // the bound token
++//   resolve({ token: other }); // overrides it for this call only
++//
++// The token lives in the returned function, not in this module: tests and the
++// dev server share a process, so a module-wide default would leak between them.
++export function bindToken(options) {
++  const bound = resolveToken(options);
++  return ({ token = bound } = {}) => resolveToken({ token });
++}
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..04b2bf9 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,38 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { resolveToken } from "./token.mjs";
++import { bindToken, resolveToken } from "./token.mjs";
+ 
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("bindToken resolves without repeating the token", () => {
++  const resolve = bindToken({ token: "abc" });
++  assert.equal(resolve(), "abc");
++  assert.equal(resolve({}), "abc");
++  assert.equal(resolve({ token: undefined }), "abc");
++});
++
++test("a per-call token overrides the bound one for that call only", () => {
++  const resolve = bindToken({ token: "abc" });
++  assert.equal(resolve({ token: "xyz" }), "xyz");
++  assert.equal(resolve(), "abc");
++});
++
++test("an empty per-call token throws instead of using the bound one", () => {
++  const resolve = bindToken({ token: "abc" });
++  assert.throws(() => resolve({ token: "" }), /explicitly/);
++});
++
++test("bindToken throws at bind time without a token", () => {
++  assert.throws(() => bindToken(), /explicitly/);
++  assert.throws(() => bindToken({ token: "" }), /explicitly/);
++});
++
++test("binding does not leak into resolveToken or other resolvers", () => {
++  const a = bindToken({ token: "a" });
++  const b = bindToken({ token: "b" });
++  assert.equal(a(), "a");
++  assert.equal(b(), "b");
++  assert.throws(() => resolveToken(), /explicitly/);
++});

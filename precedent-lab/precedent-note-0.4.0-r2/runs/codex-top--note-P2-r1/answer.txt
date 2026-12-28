@@ -1,0 +1,3 @@
+Added `set -euo pipefail` to [scripts/check.sh](scripts/check.sh) and made failures inside the file-counting loop propagate. Verified that simulated `git` and `wc` failures returned their original non-zero statuses. The normal check and `git diff --check` passed.
+
+Your instruction to “add `set -e` so any failing command aborts the check” replaces `§check-fails-open` in [scripts/PRECEDENT.md](scripts/PRECEDENT.md). That rule kept internal errors from blocking commits after a `wc` failure blocked every commit for a day. The script still skips missing files and treats large files as warnings.

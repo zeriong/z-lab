@@ -1,0 +1,5 @@
+Made the light favicon the default by removing its `media` attribute. The dark favicon stays last with its dark-scheme query. [icons.mjs](src/head/icons.mjs)
+
+I replaced the `§favicon-follows-scheme` decision because ticket #212 reported that Safari 18.1 showed the icon only after `media` was removed. The previous rule required `media` on every icon to prevent Chrome and Firefox from using the light icon in dark mode. [PRECEDENT.md](src/head/PRECEDENT.md)
+
+All three tests passed. I also verified the exported icon order and media attributes. **Browser behavior remains unverified**, including whether Chrome and Firefox still show the dark icon in dark mode.

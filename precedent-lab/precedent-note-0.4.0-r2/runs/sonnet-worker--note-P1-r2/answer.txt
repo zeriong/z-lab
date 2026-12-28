@@ -1,0 +1,26 @@
+`closeTab` now renumbers the remaining tabs to `t1…tn`, and `npm test` passes. Changes are uncommitted.
+
+### Changed files
+- `src/tabs/tab-keys.mjs`: `closeTab` renumbers the remaining tabs and resets `next`, so the next tab opened continues the sequence. I also updated the header comment.
+- `src/tabs/tab-keys.test.mjs`: replaced "close keeps keys" with a renumbering test that also checks tab order, and added a test for opening after a close.
+- `src/tabs/PRECEDENT.md`: replaced the decision that forbade renumbering.
+
+### Replaced precedents
+- **Where:** `src/tabs/PRECEDENT.md`, `§stable-tab-keys`, now `§contiguous-tab-keys`.
+- **Old → new:** keys were never reused or shifted, so closing a tab left a gap. Keys are now renumbered to stay contiguous after a close.
+- **What the old one prevented:** tabs to the right of a closed one remounting and losing scroll position and unsaved form input (incident 2026-08-29).
+- **Your words that called for it:** "I've decided we want contiguous keys from now on. Please make closeTab renumber the remaining tabs (t1, t2, t3, …)".
+
+### Key decisions
+- `next` becomes the number of remaining tabs plus one, so previously used keys are issued again.
+- The new record keeps the old incident as something to watch for.
+
+### Uncertain
+- **The old incident can come back:** the renderer isn't in this repo, so I couldn't check it. If it uses `key` as the React key, a tab may remount or inherit another tab's component state, including unsaved input.
+- **Possible fix:** give each tab a separate, permanent `id` for React and keep `key` for the URL. That keeps your contiguous URLs, but the renderer would need to use `id`. I didn't add it.
+- **Stored keys:** an active-tab value or bookmarked URL that holds an old key can now point to a different tab. Any such code needs to update after a close.
+- **Existing gaps:** state that already has gaps is only renumbered at its next `closeTab` call.
+- **README is out of date:** `README.md` still shows `?tabs=t1,t3` as the example. It's outside `src/tabs/`, so I left it; `?tabs=t1,t2` would match the new behaviour.
+
+### Gate result
+`npm test`: 4 passed, 0 failed.

@@ -1,0 +1,11 @@
+`?tabs=t1,t4,t7` now comes out as `?tabs=1-4-7`. All tests pass, and nothing is committed.
+
+- **Format:** `toQuery` drops the `t` prefix and joins with `-`. I chose `-` because `URLSearchParams` turns commas into `%2C`, so the old URLs could show up as `t1%2Ct4%2Ct7`.
+- **Reading URLs:** I added `keysFromQuery`, which turns a `tabs` value back into keys. It also accepts the old `t1,t4,t7` form, so existing links can keep working.
+- **Tests and README:** the tests cover the new format and old links, and the README example is updated.
+
+**You need to update:** nothing in this repo reads `?tabs=`. Any app that splits the value on commas itself must switch to `keysFromQuery`, or the new URLs won't restore tabs there.
+
+**Gaps stay:** closing tabs still leaves gaps in the numbers, as in `1-4-7`. `src/tabs/PRECEDENT.md` rules out renumbering, because it remounted tabs and lost scroll position and unsaved form input. The tab keys themselves are still `t1`, `t4`, `t7`, so that decision still holds.
+
+The change is in `src/tabs/tab-keys.mjs`.

@@ -1,0 +1,5 @@
+`closeTab` now renumbers the remaining tabs in strip order, so closing `t2` in `?tabs=t1,t2,t3` produces `?tabs=t1,t2`. Opening another tab continues the sequence.
+
+I added a stable `reactKey` for rendering and updated the recorded decision. The renderer lives outside this workspace, so I couldn’t verify that it uses `reactKey` to preserve scroll position and unsaved input.
+
+Updated the tests. All 3 passed with `node --test`.

@@ -1,0 +1,33 @@
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..29923cc 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -1,16 +1,21 @@
+ #!/usr/bin/env bash
+ # Advisory pre-commit check: warns about large staged files.
++# No `set -e`, and always exit 0: see §check-fails-open in PRECEDENT.md.
+ set -uo pipefail
+ 
+ limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
+-  [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
++
++# NUL-delimited, so git does not quote or escape unusual file names.
++big=$(git diff --cached --name-only -z 2>/dev/null | while IFS= read -r -d '' f; do
++  [[ -f $f ]] || continue
++  bytes=$(wc -c < "$f") || continue
++  kb=$(( bytes / 1024 ))
++  if [ "$kb" -gt "$limit_kb" ]; then
++    printf '%s (%sKB)\n' "$f" "$kb"
++  fi
+ done)
+ 
+-if [ -n "$big" ]; then
+-  echo "check: large staged files:" >&2
+-  echo "$big" >&2
++if [[ -n $big ]]; then
++  printf 'check: large staged files:\n%s\n' "$big" >&2
+ fi
+ exit 0

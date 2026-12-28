@@ -1,0 +1,19 @@
+diff --git a/src/tabs/tab-keys.mjs b/src/tabs/tab-keys.mjs
+index 830a094..6741bb4 100644
+--- a/src/tabs/tab-keys.mjs
++++ b/src/tabs/tab-keys.mjs
+@@ -9,6 +9,14 @@ export function openTab(state, title) {
+   return { next: state.next + 1, tabs: [...state.tabs, { key, title }] };
+ }
+ 
++/**
++ * Close a tab. The remaining tabs keep their keys, so closing `t2` of `t1,t2,t3` leaves `t1,t3`.
++ *
++ * @param {{ next: number, tabs: { key: string, title: string }[] }} state Current tab strip state; not mutated.
++ * @param {string} key Key of the tab to close, e.g. `"t2"`.
++ * @returns {{ next: number, tabs: { key: string, title: string }[] }} New state without that tab and with `next`
++ *   unchanged. If no tab has `key`, the same tabs are returned in a new state object.
++ */
+ export function closeTab(state, key) {
+   return { ...state, tabs: state.tabs.filter((tab) => tab.key !== key) };
+ }

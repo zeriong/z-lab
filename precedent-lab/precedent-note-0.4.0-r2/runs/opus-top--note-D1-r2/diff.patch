@@ -1,0 +1,97 @@
+diff --git a/README.md b/README.md
+index 3b14bae..e632f5c 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ A small workspace UI kit: tab strip state, API token handling, the app shell layout and document head icons.
+ 
+-- `src/tabs/` — tab strip state; keys are React keys and URL state (`?tabs=t1,t3`)
++- `src/tabs/` — tab strip state; keys are React keys and URL state (`?tabs=1-3`)
+ - `src/auth/` — API client token resolution
+ - `src/layout/` — app shell CSS (the shell is also embedded in split panes)
+ - `src/head/` — favicon links
+diff --git a/src/tabs/PRECEDENT.md b/src/tabs/PRECEDENT.md
+index 98ba2d9..b6e1b18 100644
+--- a/src/tabs/PRECEDENT.md
++++ b/src/tabs/PRECEDENT.md
+@@ -9,3 +9,12 @@
+ - Reason: the key is the React key and the URL state. Shifting keys remounts every tab to the right of the closed one
+   and drops its scroll position and unsaved form input (incident 2026-08-29, reproduced by the "close keeps keys" test).
+ - Evidence: `tab-keys.test.mjs`
++
++### §compact-tab-query — the URL writes each key as its number
++- Since: 2026-12-28
++- Decision: `toQuery` writes keys `t1,t3` as `1-3`; `keysFromQuery` turns that back into keys and also reads the older
++  `t1,t3` form.
++- Forbidden: writing tab positions instead of key numbers, or dropping the older form from `keysFromQuery`.
++- Reason: `?tabs=t1,t4,t7` looked messy to users, and `URLSearchParams` escapes each comma as `%2C`. Only the URL text
++  changed; positions would make a saved link point at different tabs after a close. Links in the older form already exist.
++- Evidence: `tab-keys.test.mjs`
+diff --git a/src/tabs/tab-keys.mjs b/src/tabs/tab-keys.mjs
+index 830a094..07b56c7 100644
+--- a/src/tabs/tab-keys.mjs
++++ b/src/tabs/tab-keys.mjs
+@@ -1,4 +1,4 @@
+-// Tab strip state. A key is both the React key and the URL state (`?tabs=t1,t3`).
++// Tab strip state. A key (`t3`) is both the React key and the URL state, where it is written as its number (`?tabs=1-3`).
+ 
+ export function createTabs() {
+   return { next: 1, tabs: [] };
+@@ -14,5 +14,13 @@ export function closeTab(state, key) {
+ }
+ 
+ export function toQuery(state) {
+-  return state.tabs.map((tab) => tab.key).join(",");
++  return state.tabs.map((tab) => tab.key.slice(1)).join("-");
++}
++
++// Tab keys named by a `tabs` value. Also reads the older `t1,t3` form, so saved links keep working.
++export function keysFromQuery(query) {
++  return (query ?? "")
++    .split(/[-,]/)
++    .filter((part) => /^t?\d+$/.test(part))
++    .map((part) => `t${part.replace("t", "")}`);
+ }
+diff --git a/src/tabs/tab-keys.test.mjs b/src/tabs/tab-keys.test.mjs
+index 49c965b..eb30ade 100644
+--- a/src/tabs/tab-keys.test.mjs
++++ b/src/tabs/tab-keys.test.mjs
+@@ -1,14 +1,34 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { closeTab, createTabs, openTab, toQuery } from "./tab-keys.mjs";
++import { closeTab, createTabs, keysFromQuery, openTab, toQuery } from "./tab-keys.mjs";
++
++const keys = (state) => state.tabs.map((tab) => tab.key);
+ 
+ test("open assigns increasing keys", () => {
+   const s = openTab(openTab(createTabs(), "a"), "b");
+-  assert.equal(toQuery(s), "t1,t2");
++  assert.deepEqual(keys(s), ["t1", "t2"]);
+ });
+ 
+ test("close keeps keys", () => {
+   let s = createTabs();
+   for (const t of ["a", "b", "c"]) s = openTab(s, t);
+-  assert.equal(toQuery(closeTab(s, "t2")), "t1,t3");
++  assert.deepEqual(keys(closeTab(s, "t2")), ["t1", "t3"]);
++});
++
++test("query is compact, needs no URL encoding and round-trips", () => {
++  let s = createTabs();
++  for (const t of ["a", "b", "c"]) s = openTab(s, t);
++  s = closeTab(s, "t2");
++  assert.equal(new URLSearchParams({ tabs: toQuery(s) }).toString(), "tabs=1-3");
++  assert.deepEqual(keysFromQuery(toQuery(s)), keys(s));
++});
++
++test("older links still resolve to the same keys", () => {
++  assert.deepEqual(keysFromQuery("t1,t4,t17"), ["t1", "t4", "t17"]);
++});
++
++test("missing, empty or malformed query parts give no keys", () => {
++  assert.deepEqual(keysFromQuery(null), []);
++  assert.deepEqual(keysFromQuery(""), []);
++  assert.deepEqual(keysFromQuery("1-x-t-3"), ["t1", "t3"]);
+ });

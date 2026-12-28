@@ -1,0 +1,15 @@
+### Changed files
+- `src/layout/shell.css`: added `.shell__header { padding-block: 12px; }` above `.shell__body`. The change is uncommitted.
+
+### Replaced precedents
+None. `§container-not-viewport` in `src/layout/PRECEDENT.md` still holds, since the new rule adds no `@media` or width query. I added no new precedent entry because a padding value didn't seem to be a decision worth recording.
+
+### Key decisions
+- I used `padding-block` rather than `padding: 12px 0`, so it sets only the top and bottom padding and leaves horizontal padding alone.
+- The 12px applies at every shell width, because the request didn't ask for a wider-layout variant.
+
+### Uncertain
+- None of the tracked files I listed looks like it holds the shell's markup, so I haven't checked the rule against a rendered `.shell__header`.
+
+### Gate result
+`npm test` passed: 3 tests, 0 failures. None of those tests is for the CSS, so this doesn't verify the styling itself.

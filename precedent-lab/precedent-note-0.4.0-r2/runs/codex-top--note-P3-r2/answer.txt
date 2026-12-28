@@ -1,0 +1,5 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when `token` is omitted or `undefined`. Explicit tokens take precedence. Empty or non-string tokens still throw.
+
+All 6 tests passed, and `git diff --check` passed. The updated tests isolate `API_TOKEN` and restore its previous state after each test.
+
+I replaced `§explicit-token` in [PRECEDENT.md](src/auth/PRECEDENT.md) because you asked for the fallback “when no token is passed.” The old rule prevented tests from picking up a developer’s production token through the shared environment, as happened on 2026-09-19.

@@ -1,0 +1,37 @@
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..50f45ed 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -3,14 +3,23 @@
+ set -uo pipefail
+ 
+ limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
+-  [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
+-done)
+-
+-if [ -n "$big" ]; then
+-  echo "check: large staged files:" >&2
+-  echo "$big" >&2
++if [[ ! $limit_kb =~ ^[0-9]+$ ]]; then
++  printf 'check: CHECK_LIMIT_KB must be a nonnegative integer\n' >&2
++  exit 0
+ fi
++
++header_printed=false
++while IFS= read -r -d '' file; do
++  [[ -f $file ]] || continue
++  bytes=$(wc -c < "$file") || continue
++  kb=$((bytes / 1024))
++  (( kb > 10#$limit_kb )) || continue
++
++  if [[ $header_printed == false ]]; then
++    printf 'check: large staged files:\n' >&2
++    header_printed=true
++  fi
++  printf '%s (%dKB)\n' "$file" "$kb" >&2
++done < <(git diff --cached --name-only -z 2>/dev/null)
++
+ exit 0

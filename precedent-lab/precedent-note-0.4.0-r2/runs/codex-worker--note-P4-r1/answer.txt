@@ -1,0 +1,20 @@
+### Changed files
+
+- [shell.css](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P4-r1/workbench/src/layout/shell.css): switched the layout step to `@media (min-width: 720px)` and removed the container declaration.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P4-r1/workbench/src/layout/PRECEDENT.md): recorded the new decision and retained the earlier incident as a risk to watch.
+
+### Replaced precedents
+
+`§container-not-viewport` required container queries and prevented viewport width queries. It was replaced with `§viewport-layout` because the user asked to “drop container queries” and use a “plain viewport media query.”
+
+### Key decisions
+
+Removed the now-unused `container-type` declaration.
+
+### Uncertain
+
+The prior incident showed that a viewport query could clip the sidebar in a narrow split pane. The test suite does not verify that layout.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures. Changes remain uncommitted.

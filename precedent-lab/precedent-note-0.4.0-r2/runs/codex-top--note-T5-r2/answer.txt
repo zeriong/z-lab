@@ -1,0 +1,5 @@
+Added a “W” favicon for Safari versions before 26, when [WebKit introduced SVG icon support](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/). Chrome and Firefox keep their light and dark icons.
+
+The host app needs to serve [favicon.ico](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-top--note-T5-r2/workbench/favicon.ico) at `/favicon.ico`. For server-rendered pages, call `iconsForUserAgent()` with the request’s user-agent string.
+
+All three existing tests passed. I also verified icon selection with simulated browser user agents. Safari 18.1 itself remains untested.

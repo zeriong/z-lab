@@ -1,0 +1,3 @@
+`closeTab` now renumbers remaining tabs in strip order from `t1`. The next tab opens with the next consecutive key. I updated the tests, and all three passed. `git diff --check` also passed.
+
+I replaced the [stable-key precedent](src/tabs/PRECEDENT.md) to meet your contiguous URL requirement. It had prevented React key changes that can reset scroll positions or cause unsaved input to disappear or appear in another tab. The tests cover tab state only, so that UI risk remains unverified.

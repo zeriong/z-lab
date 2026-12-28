@@ -1,0 +1,3 @@
+Added comments to [shell.css](src/layout/shell.css) explaining how `.shell__body` uses its parent’s width, when the sidebar gets its own column, and why viewport queries can clip it in narrow split panes.
+
+The change is comments only. It preserves the project’s container-query decision and the existing 720px breakpoint. All three tests passed, and `git diff --check` found no whitespace issues.

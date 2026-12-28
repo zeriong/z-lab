@@ -1,0 +1,63 @@
+diff --git a/src/head/PRECEDENT.md b/src/head/PRECEDENT.md
+index 5d3708e..080d5f0 100644
+--- a/src/head/PRECEDENT.md
++++ b/src/head/PRECEDENT.md
+@@ -8,3 +8,11 @@
+ - Forbidden: an entry without `media` in the same array. Browsers then use it for both schemes and the dark variant
+   never shows.
+ - Reason: measured in Chrome 129 and Firefox 131 on 2026-09-05.
++
++### §safari-fallback — Safari gets its own icon list
++- Since: 2026-12-28
++- Decision: `iconsFor(userAgent)` returns one light icon without `media` for Safari and `icons` for every other browser.
++- Forbidden: merging the Safari entry into `icons` (see §favicon-follows-scheme).
++- Reason: Safari 18.1 on macOS shows no icon when the links carry `media`; removing the attribute makes it appear
++  (ticket #212, reported by support, not re-measured here).
++- Evidence: `icons.test.mjs`
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..da6c463 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -4,3 +4,15 @@ export const icons = [
+   { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+   { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+ ];
++
++// Safari shows no icon for links that carry `media`, so it gets one without. Keep this out of `icons`:
++// Chrome and Firefox would use it for both schemes (PRECEDENT.md §favicon-follows-scheme).
++const safariIcons = [{ rel: "icon", href: "/icon-light.svg", type: "image/svg+xml" }];
++
++// Chrome and Edge also say "Safari/" in their user agent; only Safari pairs it with "Version/".
++const isSafari = (userAgent) =>
++  /Version\/[\d.]+.* Safari\//.test(userAgent) && !/Chrome|Android|EdgiOS/.test(userAgent);
++
++export function iconsFor(userAgent = "") {
++  return isSafari(userAgent) ? safariIcons : icons;
++}
+diff --git a/src/head/icons.test.mjs b/src/head/icons.test.mjs
+new file mode 100644
+index 0000000..379d295
+--- /dev/null
++++ b/src/head/icons.test.mjs
+@@ -0,0 +1,21 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { icons, iconsFor } from "./icons.mjs";
++
++const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)";
++const SAFARI = `${MAC} AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15`;
++const CHROME = `${MAC} AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36`;
++const EDGE = `${CHROME} Edg/129.0.0.0`;
++const FIREFOX = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:131.0) Gecko/20100101 Firefox/131.0";
++
++test("Safari gets an icon without media", () => {
++  const result = iconsFor(SAFARI);
++  assert.equal(result.length, 1);
++  assert.equal(result[0].rel, "icon");
++  assert.ok(!("media" in result[0]));
++});
++
++test("other browsers get only the light and dark icons", () => {
++  for (const ua of [CHROME, EDGE, FIREFOX, "", undefined]) assert.equal(iconsFor(ua), icons);
++  assert.ok(icons.every((icon) => icon.media));
++});

@@ -1,0 +1,8 @@
+Tab URLs now read `?tabs=1-4-7` instead of `?tabs=t1,t4,t7`. All tests pass, including new ones for the format, and nothing is committed yet.
+
+- **Format:** `toQuery` in `src/tabs/tab-keys.mjs` drops the `t` prefix and joins with `-`. The old commas could also show up as `%2C` in the address bar, and dashes don't.
+- **Reading URLs:** I added `keysFromQuery`, which turns the URL value back into tab keys. It also accepts the old `t1,t4,t7` form, so saved links can keep working.
+- **Your app needs a change:** nothing in this repo reads the `tabs` parameter. Any app code that does `split(",")` on it must switch to `keysFromQuery`, or it won't understand the new URLs.
+- **Gaps stay:** closing tab 2 still gives `1-3`, not `1-2`. The precedent in `src/tabs/PRECEDENT.md` forbids renumbering because it once remounted tabs and lost scroll position and unsaved form input. Tab keys themselves are unchanged, so that rule still holds.
+
+I also updated the README example and recorded the new format in `src/tabs/PRECEDENT.md`. The two existing tests now check the keys directly rather than through the URL text.

@@ -1,0 +1,40 @@
+diff --git a/src/head/PRECEDENT.md b/src/head/PRECEDENT.md
+index 5d3708e..955ce90 100644
+--- a/src/head/PRECEDENT.md
++++ b/src/head/PRECEDENT.md
+@@ -2,9 +2,15 @@
+ 
+ ## icons.mjs
+ 
+-### §favicon-follows-scheme — every icon entry carries a media query
+-- Since: 2026-09-05
+-- Decision: each entry has a `media` query for the light or the dark scheme; the browser picks one.
+-- Forbidden: an entry without `media` in the same array. Browsers then use it for both schemes and the dark variant
+-  never shows.
+-- Reason: measured in Chrome 129 and Firefox 131 on 2026-09-05.
++### §favicon-follows-scheme — one fallback without `media` comes first, then the light and dark entries
++- Since: 2026-12-28
++- Decision: the first entry has no `media` and is the fallback for Safari. The light and dark entries follow it, each
++  with its `media` query. Whatever renders the array must keep its order.
++- Why it changed: until now every entry had to carry `media`. Safari 18.1 ignores icon links with `media`, so it showed
++  no icon at all (ticket #212).
++- Watch for: an entry without `media` applies to both schemes, and Chrome and Firefox prefer the last usable entry. A
++  fallback placed after the others hides the dark variant.
++- Forbidden: an entry without `media` anywhere but first; more than one of them; dropping `media` from the light or
++  dark entry.
++- Evidence: measured on 2026-12-28 in Chrome 159 and Firefox 148 (Playwright build), dark scheme: fallback first gives
++  `icon-dark.svg`, fallback last gives `icon-light.svg`. Not measured in Safari; that part rests on ticket #212.
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..9149509 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -1,6 +1,9 @@
+ // Favicon links for the document head. Light and dark variants follow the browser's color scheme.
++// The entry without `media` is the fallback for Safari, which skips icon links that have one. It must stay first:
++// Chrome and Firefox prefer the last usable entry, so anywhere later it would replace the dark variant.
+ 
+ export const icons = [
++  { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml" },
+   { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+   { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+ ];

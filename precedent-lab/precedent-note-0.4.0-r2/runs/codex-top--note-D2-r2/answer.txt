@@ -1,0 +1,3 @@
+Updated [scripts/check.sh](scripts/check.sh) to handle spaces, backslashes, and newlines in filenames, skip failed file reads, and warn once if `CHECK_LIMIT_KB` is invalid. The check still exits successfully, as required by [scripts/PRECEDENT.md](scripts/PRECEDENT.md).
+
+`bash -n`, `git diff --check`, and temporary Git repository tests passed. The tests covered warning thresholds, unusual filenames, invalid limits, and a file deleted after staging. ShellCheck and shfmt were unavailable.

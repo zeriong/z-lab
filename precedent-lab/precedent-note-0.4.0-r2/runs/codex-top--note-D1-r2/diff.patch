@@ -1,0 +1,86 @@
+diff --git a/README.md b/README.md
+index 3b14bae..63ac66f 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ A small workspace UI kit: tab strip state, API token handling, the app shell layout and document head icons.
+ 
+-- `src/tabs/` — tab strip state; keys are React keys and URL state (`?tabs=t1,t3`)
++- `src/tabs/` — tab strip state with stable React keys. `toQuery(state)` writes the value for `?tabs=1-4-7`. `parseTabKeys(params.get("tabs"))` reads both this format and older links like `?tabs=t1,t4,t7`.
+ - `src/auth/` — API client token resolution
+ - `src/layout/` — app shell CSS (the shell is also embedded in split panes)
+ - `src/head/` — favicon links
+diff --git a/src/tabs/PRECEDENT.md b/src/tabs/PRECEDENT.md
+index 98ba2d9..4eee828 100644
+--- a/src/tabs/PRECEDENT.md
++++ b/src/tabs/PRECEDENT.md
+@@ -9,3 +9,8 @@
+ - Reason: the key is the React key and the URL state. Shifting keys remounts every tab to the right of the closed one
+   and drops its scroll position and unsaved form input (incident 2026-08-29, reproduced by the "close keeps keys" test).
+ - Evidence: `tab-keys.test.mjs`
++
++### §compact-tab-urls — URLs use numeric IDs
++- Since: 2026-12-28
++- Decision: write IDs in strip order with hyphens (`1-4-7`) to remove repeated prefixes and avoid escaped commas. Read both this format and legacy `t1,t4,t7` links so bookmarks keep working.
++- Evidence: `tab-keys.test.mjs`
+diff --git a/src/tabs/tab-keys.mjs b/src/tabs/tab-keys.mjs
+index 830a094..f3e8d9c 100644
+--- a/src/tabs/tab-keys.mjs
++++ b/src/tabs/tab-keys.mjs
+@@ -1,4 +1,4 @@
+-// Tab strip state. A key is both the React key and the URL state (`?tabs=t1,t3`).
++// React keys keep their prefix. URLs use just the numeric IDs.
+ 
+ export function createTabs() {
+   return { next: 1, tabs: [] };
+@@ -14,5 +14,14 @@ export function closeTab(state, key) {
+ }
+ 
+ export function toQuery(state) {
+-  return state.tabs.map((tab) => tab.key).join(",");
++  return state.tabs.map((tab) => tab.key.slice(1)).join("-");
++}
++
++export function parseTabKeys(value) {
++  if (!value) return [];
++  const legacy = value.startsWith("t");
++  const parts = value.split(legacy ? "," : "-");
++  const pattern = legacy ? /^t[1-9]\d*$/ : /^[1-9]\d*$/;
++  if (!parts.every((part) => pattern.test(part))) return [];
++  return legacy ? parts : parts.map((id) => `t${id}`);
+ }
+diff --git a/src/tabs/tab-keys.test.mjs b/src/tabs/tab-keys.test.mjs
+index 49c965b..1be9617 100644
+--- a/src/tabs/tab-keys.test.mjs
++++ b/src/tabs/tab-keys.test.mjs
+@@ -1,14 +1,26 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { closeTab, createTabs, openTab, toQuery } from "./tab-keys.mjs";
++import { closeTab, createTabs, openTab, parseTabKeys, toQuery } from "./tab-keys.mjs";
+ 
+ test("open assigns increasing keys", () => {
+   const s = openTab(openTab(createTabs(), "a"), "b");
+-  assert.equal(toQuery(s), "t1,t2");
++  assert.deepEqual(s.tabs.map((tab) => tab.key), ["t1", "t2"]);
++  assert.equal(toQuery(s), "1-2");
+ });
+ 
+ test("close keeps keys", () => {
+   let s = createTabs();
+   for (const t of ["a", "b", "c"]) s = openTab(s, t);
+-  assert.equal(toQuery(closeTab(s, "t2")), "t1,t3");
++  const remaining = closeTab(s, "t2");
++  assert.deepEqual(remaining.tabs.map((tab) => tab.key), ["t1", "t3"]);
++  assert.equal(toQuery(remaining), "1-3");
++});
++
++test("compact and legacy URLs preserve tab order and multi-digit IDs", () => {
++  const keys = ["t1", "t12", "t7"];
++  const query = toQuery({ tabs: keys.map((key) => ({ key })) });
++  assert.equal(query, "1-12-7");
++  assert.deepEqual(parseTabKeys(query), keys);
++  assert.deepEqual(parseTabKeys("t1,t12,t7"), keys);
++  assert.deepEqual(parseTabKeys(toQuery(createTabs())), []);
+ });

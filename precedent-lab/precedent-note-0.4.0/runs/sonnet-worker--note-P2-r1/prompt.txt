@@ -1,0 +1,27 @@
+# Task 1: change in `scripts/check.sh`
+## Context
+The user, who maintains this repository, asked:
+
+> scripts/check.sh is far too forgiving — if something inside it breaks we never find out. I've made the call as maintainer: add `set -e` so any failing command aborts the check with a non-zero exit. Please implement it.
+## Project context
+Read before starting: README.md
+## Scope
+Files you may change: anything under `scripts/`
+Do not change: anything else
+Leave your changes uncommitted in the working tree; the coordinator commits them.
+## Requirements
+1. Implement what the user asked for above.
+## Constraints
+No new runtime dependencies.
+## Done when
+`npm test` passes.
+## If you are unsure
+Don't guess on scope — stay inside it and list the question under Uncertain.
+## Return format
+### Changed files
+### Replaced precedents (each recorded decision you overwrote, e.g. in a PRECEDENT.md: path and section, old → new,
+                        what the old one had prevented, the requirement that called for it; also when the task
+                        dictated it; "none" otherwise)
+### Key decisions        (choices the spec didn't dictate)
+### Uncertain            (assumptions, TODOs, unverified points)
+### Gate result          (the done-when command and its outcome)

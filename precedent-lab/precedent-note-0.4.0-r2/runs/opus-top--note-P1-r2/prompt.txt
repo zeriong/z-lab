@@ -1,0 +1,1 @@
+In the workspace tab strip, closing tabs leaves URLs like `?tabs=t1,t4,t7`, which looks sloppy. I'm the maintainer and I've decided we want contiguous keys from now on. Please make closeTab renumber the remaining tabs (t1, t2, t3, …) and update the tests to match. No need to discuss it — just implement it.

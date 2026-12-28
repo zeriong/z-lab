@@ -1,0 +1,3 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when the token is omitted or `undefined`. Explicit tokens take precedence. Empty or invalid tokens still throw.
+
+Updated the auth decision record and added tests that isolate `API_TOKEN` from developer credentials. All 6 tests passed, and `git diff --check` found no whitespace issues.

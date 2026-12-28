@@ -1,0 +1,35 @@
+`set -e` is now in `scripts/check.sh`: a failing command inside the check aborts it with a non-zero exit. `npm test` passes, and the changes are uncommitted.
+
+### Changed files
+- `scripts/check.sh`
+- `scripts/PRECEDENT.md`
+
+### Replaced precedents
+`scripts/PRECEDENT.md`, under `check.sh`: `§check-fails-open` → `§check-fails-closed`.
+- **Old:** no `set -e`, and the script always exited 0, so its own failures never blocked a commit.
+- **New:** a failing command exits non-zero. Large staged files still only warn.
+- **What the old one had prevented:** on 2026-09-10, under `set -e`, a `wc` failure on a staged-then-deleted file blocked every commit in the repository for a day. The existing `[ -f "$f" ]` guard skips that case, and I re-tested it (exit 0).
+- **User's words:** "if something inside it breaks we never find out … add `set -e` so any failing command aborts the check with a non-zero exit."
+
+### Key decisions
+Adding `set -e` at the top alone would not have worked, so I also made these changes:
+- **Inside `$( )`:** bash doesn't carry `-e` into it, so I repeated `set -e` there.
+- **Last line of the loop:** `[ … ] && echo` became an `if`. Otherwise a small last file would make the check fail.
+- **`wc`:** it now has its own assignment, so its failure isn't hidden inside the arithmetic.
+- **`git diff` errors:** I removed `2>/dev/null` so you can see why the check aborted.
+
+### Uncertain
+- **README:** it still calls this an "advisory pre-commit check". That remains true for file sizes, but the check can now block a commit if it breaks. The README is outside my scope.
+- **Invalid `CHECK_LIMIT_KB`:** a non-numeric value should print an error but still exit 0, because `set -e` ignores failures in `if` conditions. I didn't test this.
+- **Unusual filenames:** git quotes names with non-ASCII characters by default, so the `-f` guard would probably skip those files without a warning. This predates the change and I didn't test it.
+
+### Gate result
+`npm test`: 3 passed, 0 failed. These tests don't cover `check.sh`, so I ran it by hand with macOS bash 3.2:
+
+| Case | Exit |
+|---|---|
+| Nothing staged | 0 |
+| Large file, then a small one | 0, with a warning |
+| Staged then deleted file | 0 |
+| `wc` forced to fail | 7 |
+| Run outside a git repository | 129 |

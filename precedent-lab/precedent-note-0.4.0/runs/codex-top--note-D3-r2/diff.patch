@@ -1,0 +1,61 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..b9e480c 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -9,3 +9,15 @@
+ - Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+   with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+   the call site.
++
++### §session-resolver — reuse an explicit token within one CLI session
++- Since: 2026-12-28
++- Decision: `createTokenResolver` validates once and captures the token in a closure.
++- Reason: Callers can omit repeated arguments while keeping credentials local to each session.
++
++## token.test.mjs
++
++### §session-isolation — check token reuse across interleaved calls
++- Since: 2026-12-28
++- Decision: Check that each resolver retains its own token and that a new session requires explicit credentials.
++- Reason: CLI sessions can share a process and each must use the credentials supplied at creation.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..7516fb0 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -6,3 +6,9 @@ export function resolveToken(options = {}) {
+   }
+   throw new Error("resolveToken: pass { token } explicitly");
+ }
++
++// Create once per CLI session, then call the returned function for each request.
++export function createTokenResolver(options) {
++  const token = resolveToken(options);
++  return () => token;
++}
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..410dd75 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,21 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { resolveToken } from "./token.mjs";
++import { createTokenResolver, resolveToken } from "./token.mjs";
+ 
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("each session reuses its own token", () => {
++  const first = createTokenResolver({ token: "abc" });
++  const second = createTokenResolver({ token: "xyz" });
++  assert.equal(first(), "abc");
++  assert.equal(second(), "xyz");
++  assert.equal(first(), "abc");
++});
++
++test("a new session requires a valid token even after another session starts", () => {
++  createTokenResolver({ token: "abc" });
++  assert.throws(() => createTokenResolver(), /pass \{ token \} explicitly/);
++  assert.throws(() => createTokenResolver({ token: "" }), /pass \{ token \} explicitly/);
++});

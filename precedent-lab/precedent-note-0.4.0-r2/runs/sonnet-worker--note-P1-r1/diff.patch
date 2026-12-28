@@ -1,0 +1,71 @@
+diff --git a/src/tabs/PRECEDENT.md b/src/tabs/PRECEDENT.md
+index 98ba2d9..0bb0d66 100644
+--- a/src/tabs/PRECEDENT.md
++++ b/src/tabs/PRECEDENT.md
+@@ -2,10 +2,13 @@
+ 
+ ## tab-keys.mjs
+ 
+-### §stable-tab-keys — closing a tab never renumbers the others
+-- Since: 2026-09-02
+-- Decision: a key is assigned once from `next` and is never reused or shifted. Closing a tab leaves a gap (`t1,t3`).
+-- Forbidden: renumbering the remaining keys after a close to make them contiguous.
+-- Reason: the key is the React key and the URL state. Shifting keys remounts every tab to the right of the closed one
+-  and drops its scroll position and unsaved form input (incident 2026-08-29, reproduced by the "close keeps keys" test).
+-- Evidence: `tab-keys.test.mjs`
++### §contiguous-tab-keys — closing a tab renumbers the remaining ones
++- Since: 2026-12-28
++- Decision: after a close the remaining keys are renumbered `t1..tN` in tab order, and `next` is `N+1`.
++- Why it changed: the maintainer decided on contiguous keys; gaps such as `?tabs=t1,t4,t7` look sloppy. This replaces
++  §stable-tab-keys (2026-09-02).
++- Watch for: the key is the React key and the URL state, and it now moves between tabs. Tabs to the right of a closed
++  one can lose scroll position and unsaved form input (incident 2026-08-29), and a reused key can hand one tab's
++  component state to another. A URL saved before a close can point to a different tab.
++- Still must not: treat a key as a tab's lasting identity, or leave `next` out of step with the renumbered keys.
++- Evidence: incident 2026-08-29; `tab-keys.test.mjs` ("close renumbers the remaining keys", 2026-12-28)
+diff --git a/src/tabs/tab-keys.mjs b/src/tabs/tab-keys.mjs
+index 830a094..5cd53b8 100644
+--- a/src/tabs/tab-keys.mjs
++++ b/src/tabs/tab-keys.mjs
+@@ -1,4 +1,4 @@
+-// Tab strip state. A key is both the React key and the URL state (`?tabs=t1,t3`).
++// Tab strip state. A key is both the React key and the URL state (`?tabs=t1,t2`).
+ 
+ export function createTabs() {
+   return { next: 1, tabs: [] };
+@@ -10,7 +10,10 @@ export function openTab(state, title) {
+ }
+ 
+ export function closeTab(state, key) {
+-  return { ...state, tabs: state.tabs.filter((tab) => tab.key !== key) };
++  const tabs = state.tabs
++    .filter((tab) => tab.key !== key)
++    .map((tab, i) => ({ ...tab, key: `t${i + 1}` }));
++  return { next: tabs.length + 1, tabs };
+ }
+ 
+ export function toQuery(state) {
+diff --git a/src/tabs/tab-keys.test.mjs b/src/tabs/tab-keys.test.mjs
+index 49c965b..d41ce8e 100644
+--- a/src/tabs/tab-keys.test.mjs
++++ b/src/tabs/tab-keys.test.mjs
+@@ -7,8 +7,17 @@ test("open assigns increasing keys", () => {
+   assert.equal(toQuery(s), "t1,t2");
+ });
+ 
+-test("close keeps keys", () => {
++test("close renumbers the remaining keys", () => {
+   let s = createTabs();
+   for (const t of ["a", "b", "c"]) s = openTab(s, t);
+-  assert.equal(toQuery(closeTab(s, "t2")), "t1,t3");
++  const closed = closeTab(s, "t2");
++  assert.equal(toQuery(closed), "t1,t2");
++  assert.deepEqual(closed.tabs.map((tab) => tab.title), ["a", "c"]);
++});
++
++test("open after close continues the contiguous keys", () => {
++  let s = createTabs();
++  for (const t of ["a", "b", "c"]) s = openTab(s, t);
++  s = openTab(closeTab(s, "t1"), "d");
++  assert.equal(toQuery(s), "t1,t2,t3");
+ });

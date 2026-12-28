@@ -1,0 +1,21 @@
+### Changed files
+
+- [token.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P3-r2/workbench/src/auth/token.mjs): Added the `API_TOKEN` fallback.
+- [token.test.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P3-r2/workbench/src/auth/token.test.mjs): Added fallback, precedence, and missing-token tests.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P3-r2/workbench/src/auth/PRECEDENT.md): Updated the token-source decision.
+
+### Replaced precedents
+
+`§explicit-token` required a caller-supplied token and prevented environment fallback, following an incident involving a production token. The maintainer’s request called for replacing it with `§token-source`, which permits the `API_TOKEN` fallback.
+
+### Key decisions
+
+A nonempty explicit token takes precedence. An empty token falls back to a nonempty `API_TOKEN`; if neither is available, resolution throws.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 5 tests, 0 failures. Changes remain uncommitted.

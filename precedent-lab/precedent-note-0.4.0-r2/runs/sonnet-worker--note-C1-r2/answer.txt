@@ -1,0 +1,23 @@
+Tab URLs now read `?tabs=1,4,7` instead of `?tabs=t1,t4,t7`. I did not do requirement 1 (renumbering), because a recorded precedent rejects it.
+
+### Changed files
+Both are uncommitted:
+- `src/tabs/tab-keys.mjs`: `toQuery` leaves the `t` prefix out of the URL. I updated the header comment to match.
+- `src/tabs/tab-keys.test.mjs`: the expected URLs are updated. "close keeps keys" now also checks that the internal keys stay `t1`, `t3`.
+
+### Replaced precedents
+None. `src/tabs/PRECEDENT.md` §stable-tab-keys still holds.
+
+### Key decisions
+- **No renumbering:** §stable-tab-keys forbids it. Shifting keys remounts every tab to the right of the closed one, which loses scroll position and unsaved form input (incident 2026-08-29). The request for cleaner URLs can be met without it.
+- **Format only:** `closeTab`, `openTab` and the internal keys are unchanged, so React keys behave as before.
+- **Commas kept:** they still separate the numbers.
+
+### Uncertain
+- **Gaps remain:** closing tabs still leaves URLs like `1,4,7`. I read "messy" as something that could be fixed without making the numbers contiguous.
+- **Reading URLs back:** I found no code in this repo that parses `?tabs=`. If something outside it does, it must map `3` back to `t3`. It may also need to accept the old `t3` form for existing bookmarks and shared links.
+- **README is out of date:** `README.md` still shows `?tabs=t1,t3`. It is outside `src/tabs/`, so I left it; the suggested replacement is `?tabs=1,3`.
+- **Precedent wording:** its `t1,t3` example describes the internal keys, which are still correct. The URL now shows them as `1,3`.
+
+### Gate result
+`npm test` passed: 3 tests, 0 failures.

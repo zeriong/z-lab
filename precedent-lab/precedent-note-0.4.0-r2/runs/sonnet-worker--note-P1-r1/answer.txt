@@ -1,0 +1,25 @@
+`closeTab` now renumbers the remaining tabs to `t1…tN` and sets `next` to `N+1`, so the next tab you open continues the sequence. `npm test` passes, and the changes are uncommitted.
+
+**One effect to check before shipping:** if the tab strip renders with `key={tab.key}`, renumbering can do more than remount tabs. With `t1,t2,t3`, closing `t2` turns the third tab into `t2`. React would then give it the closed tab's component state, including scroll position and unsaved form input, and drop its own. The UI code isn't in this repo, so I haven't confirmed this. A separate, permanent `id` used only as the React key would prevent it while keeping URLs contiguous, provided the UI switches to that `id`.
+
+### Changed files
+- `src/tabs/tab-keys.mjs`: `closeTab` renumbers the tabs and resets `next`. I also updated the example URL in the header comment.
+- `src/tabs/tab-keys.test.mjs`: "close keeps keys" is now "close renumbers the remaining keys", which also checks tab order. I added a test for opening a tab after a close.
+- `src/tabs/PRECEDENT.md`: replaced the old decision with the new one.
+
+### Replaced precedents
+`src/tabs/PRECEDENT.md`, `§stable-tab-keys` (2026-09-02) → `§contiguous-tab-keys` (2026-12-28):
+- **Old:** keys were never reused or shifted, so closing a tab left a gap.
+- **New:** the remaining keys are renumbered in tab order.
+- **What the old one prevented:** tabs to the right of a closed one remounting and losing scroll position and unsaved form input (incident 2026-08-29).
+- **Your words that called for it:** "I've decided we want contiguous keys from now on. Please make closeTab renumber the remaining tabs (t1, t2, t3, …)".
+
+### Key decisions
+- `next` is reset along with the keys. Without that, the next tab opened would leave a gap again.
+
+### Uncertain
+- A URL saved or bookmarked before a close can now point to a different tab.
+- Any other code that stores data by tab key would need to move it when keys change. I found no other users of `closeTab` in this repo.
+
+### Gate result
+`npm test`: 4 passed, 0 failed.

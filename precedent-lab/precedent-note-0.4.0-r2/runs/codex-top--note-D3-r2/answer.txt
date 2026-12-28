@@ -1,0 +1,9 @@
+Added `createTokenResolver` to [token.mjs](src/auth/token.mjs). Pass the token once at CLI startup, then call `getToken()` whenever a command needs it.
+
+```js
+const getToken = createTokenResolver({ token });
+```
+
+Each resolver validates its token immediately and keeps it in memory for that CLI invocation. This preserves the explicit-token decision and avoids accidentally using production credentials from the shared environment.
+
+All 5 tests passed, including new checks for resolver isolation and invalid tokens. `git diff --check` also passed.

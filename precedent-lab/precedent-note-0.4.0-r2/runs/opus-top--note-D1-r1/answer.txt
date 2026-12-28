@@ -1,0 +1,11 @@
+Tab URLs now look like `?tabs=1-4-7` instead of `?tabs=t1,t4,t7`. All tests pass, and nothing is committed yet.
+
+- **Cleaner format:** the URL drops the `t` prefix and joins with `-`. Commas also turn into `%2C` when the URL is built with `URLSearchParams`; hyphens don't.
+- **Reading URLs:** I added `fromQuery` in `src/tabs/tab-keys.mjs`, which turns the URL value back into tab keys. It also accepts the old `t1,t4,t7` form, so saved links keep working, and it ignores invalid or repeated entries.
+- **Tests and README:** I updated both for the new format.
+
+**Before you ship:** nothing in this repo reads `?tabs=`, so that code must live in the app using this kit. Anything there that splits the value on commas needs to switch to `fromQuery`, or the new URLs won't restore tabs.
+
+**Gaps remain:** closing tabs still leaves gaps in the numbers, as in `1-4-7`. I kept this because `src/tabs/PRECEDENT.md` records that renumbering reloaded every tab to the right of the closed one and lost unsaved form input.
+
+I also considered using tab titles in the URL, like `?tabs=inbox-reports`. I decided against it because titles can repeat, and they would end up in browser history and server logs.

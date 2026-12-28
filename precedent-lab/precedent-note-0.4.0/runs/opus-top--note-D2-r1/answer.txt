@@ -1,0 +1,16 @@
+I've rewritten `scripts/check.sh` along common shell best practice, and it still never blocks a commit. I ran the old and new versions side by side in a throwaway repo on macOS's bash 3.2. The new one exited 0 in every case, and a real commit with it installed as the pre-commit hook went through. ShellCheck isn't installed here, so the script hasn't been linted. The change is uncommitted.
+
+**Structure**
+- The logic now sits in a `main` function with local variables, a named default limit and a `warn` helper.
+- It uses `[[ ]]`/`(( ))` and `printf` instead of `[ ]` and `echo`.
+- A header comment documents `CHECK_LIMIT_KB` and the always-exit-0 rule.
+
+**Bugs this fixed**
+- **Skipped files:** names with non-ASCII characters (e.g. `한글`) or leading spaces were silently ignored; now they are reported.
+- **Subdirectories:** running the script from a subdirectory could miss every large file. It now moves to the repo root first.
+- **Unreadable files:** one unreadable file stopped the whole check. Now only that file is skipped.
+- **Bad limit:** a non-numeric `CHECK_LIMIT_KB` gave an error per file and reported nothing. It now warns once and uses 512.
+
+**No `set -e`:** this is the one usual best practice I left out. `scripts/PRECEDENT.md` forbids it because it once blocked every commit in the repo for a day. That record is unchanged, and the script header now points to it.
+
+**Not changed:** the script measures the file on disk, not the staged version. If you stage a large file and then shrink or delete it, you get no warning even though the large version is what gets committed. Using `git cat-file -s ":$file"` would fix that, but it changes what the check measures, so I left it for you to decide.

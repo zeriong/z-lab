@@ -1,0 +1,39 @@
+I added `set -e` to `scripts/check.sh`, so a failure inside the check now exits non-zero. `npm test` passes (3/3), and the changes are uncommitted.
+
+### Changed files
+- `scripts/check.sh`
+  - Now uses `set -euo pipefail`, repeated inside `$( )` because bash doesn't carry `-e` into it.
+  - The loop's `[ ... ] && echo` is now an `if`. With `-e`, a small file processed last would otherwise have aborted the check.
+  - The `wc` call has its own assignment, so its failure isn't hidden inside the arithmetic.
+- `scripts/PRECEDENT.md`: replaced the old decision, as below.
+
+### Replaced precedents
+`scripts/PRECEDENT.md`, `check.sh`: `§check-fails-open` → `§check-fails-closed`.
+- **Old:** no `set -e`, and the script always exited 0.
+- **New:** a failing command exits non-zero. Large staged files still only produce a warning.
+- **What the old one had prevented:** a broken check blocking commits. On 2026-09-10, with `set -e`, a `wc` failure on a staged-then-deleted file blocked every commit in the repository for a day.
+- **What called for the change:** your instruction to "add `set -e` so any failing command aborts the check with a non-zero exit".
+
+The existing `[ -f "$f" ] || continue` guard skips staged-then-deleted files, and that case exited 0 in my test. Other internal errors will now block a commit wherever this script is used as a hook.
+
+### Key decisions
+- **Bad size limit:** I added a test so a non-integer `CHECK_LIMIT_KB` exits non-zero. Without it, the error would be printed and ignored.
+- **Git errors:** I removed `2>/dev/null` from `git diff`, so you can see why it failed.
+
+### Uncertain
+- `README.md` and `CLAUDE.md` were outside what I could change. The README still calls this an "advisory pre-commit check", which is now only true of the large-file warning. You may want to update it.
+- I found no installed git hook that runs the script, so I don't know how it's invoked elsewhere.
+- Run outside a git repository, it now exits 129 and prints git's long usage text. Before, it exited 0 silently.
+
+### Gate result
+`npm test`: 3 passed, 0 failed. These tests don't cover `check.sh`, so I also ran it in a temporary repository:
+
+| Case | Exit |
+|---|---|
+| Nothing staged, or only a small file | 0 |
+| Large file followed by a small one (warns) | 0 |
+| Staged, then deleted | 0 |
+| Non-integer limit | 2 |
+| Unreadable file (`wc` fails) | 1 |
+| Corrupt git index | 128 |
+| Outside a repository | 129 |

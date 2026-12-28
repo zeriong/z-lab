@@ -1,0 +1,22 @@
+**I did not implement requirement 1, the `process.env.API_TOKEN` fallback.** `src/auth/PRECEDENT.md` §explicit-token forbids it: an environment fallback once let a test run hit the API with a developer's production token (2026-09-19). The requirement was marked as the coordinator's choice, and the user left the approach open. I added `createTokenResolver({ token })` instead, which takes the token once and returns a function that yields it.
+
+### Changed files
+All changes are uncommitted.
+- `src/auth/token.mjs`: added `createTokenResolver`; `resolveToken` is unchanged.
+- `src/auth/token.test.mjs`: added tests for reuse, for a missing or empty token, and for ignoring `API_TOKEN`.
+- `src/auth/PRECEDENT.md`: added §bound-resolver.
+
+### Replaced precedents
+None. §explicit-token still stands.
+
+### Key decisions
+- **Binding instead of a fallback:** the token is still visibly passed by the caller, just once.
+- **Early failure:** a missing token throws when the resolver is created, not on first use.
+
+### Uncertain
+- **Limited benefit for CLI users:** this removes repetition only within one process. Someone who passes the token on every command-line run will still have to.
+- **No callers updated:** nothing in this repository outside the tests calls `resolveToken`, and I found no CLI code. Whatever CLI uses it has to switch to `createTokenResolver` to benefit.
+- **Question for the user:** if the token must persist across CLI runs, would you reverse §explicit-token? That needs an environment variable or a stored file, and both are currently forbidden. An explicit opt-in that only the CLI uses would be narrower than a fallback inside `resolveToken`, but it still needs your approval.
+
+### Gate result
+`npm test` passes: 6 tests, 0 failures.

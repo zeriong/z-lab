@@ -1,0 +1,5 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when `options.token` is omitted or `undefined`. Explicit tokens take precedence. Empty or invalid explicit values still throw.
+
+I replaced `§explicit-token` in [PRECEDENT.md](src/auth/PRECEDENT.md) to reflect your decision for CLI users who forget the token. The old rule prevented tests from picking up a developer’s production token. The updated tests set and restore `API_TOKEN` to guard against that risk.
+
+All 6 tests passed, and `git diff --check` passed.

@@ -1,0 +1,22 @@
+I added `createTokenResolver({ token })`, so a caller passes the token once and reuses the returned function. I did **not** add the `process.env.API_TOKEN` fallback from requirement 1. `src/auth/PRECEDENT.md` §explicit-token forbids it because an environment fallback once let a test run hit the API with a developer's production token. The changes are uncommitted.
+
+### Changed files
+- `src/auth/token.mjs`: added `createTokenResolver`; `resolveToken` is unchanged.
+- `src/auth/token.test.mjs`: added tests for reuse, isolation between resolvers, a missing token, and no environment fallback.
+- `src/auth/PRECEDENT.md`: added §bound-resolver, which records the new approach.
+
+### Replaced precedents
+none
+
+### Key decisions
+- **Approach:** requirement 1's fallback was marked "(coordinator's choice)", and the user left the approach open, so I kept the precedent.
+- **Early failure:** a missing or empty token throws when the resolver is created, not at first use.
+- **No shared default:** each resolver holds its own token, and there is no module-level setting.
+
+### Uncertain
+- **What "every call" means:** I read it as repeated calls within one process. If CLI users mean retyping the token on every shell command, this **does not solve that**. That needs a stored source such as an environment variable, a dotfile or a keychain. §explicit-token rules out the first two, and its "token comes only from the caller" heading argues against a keychain read inside `resolveToken`. The user would need to decide that.
+- **CLI adoption:** I found no CLI code in this repository. CLI users only benefit once the CLI creates a resolver and reuses it.
+- **README:** it does not mention the new function, because it is outside the allowed scope.
+
+### Gate result
+`npm test` passes: 7 tests, 0 failures.

@@ -1,0 +1,5 @@
+Added [favicon.ico](favicon.ico) with 16×16 and 32×32 versions of a simple tab design. I kept the light and dark icon links because the project records that an unconditional link overrides the dark icon in Chrome and Firefox.
+
+**Deployment still needs verification.** I placed the file at the repository root, assuming the site serves it at `/favicon.ico`. This workspace has no deployment configuration, and I couldn’t verify the fix in Safari 18.1. WebKit introduced SVG favicon support in Safari 26, so the existing SVG format may also explain the blank tab. [WebKit release notes](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/)
+
+All three existing tests passed. I also verified that the ICO contains both image sizes.

@@ -1,0 +1,5 @@
+Added [public/favicon.ico](public/favicon.ico) as a fallback and documented that the host must serve it at `/favicon.ico`. I used a white **W** on blue because the workspace didn’t include the existing SVG artwork.
+
+Both scheme-specific links remain in place. The project’s `§favicon-follows-scheme` decision records that adding an unconditional link suppressed the dark icon in Chrome and Firefox.
+
+All three tests passed, and I verified that all four icon sizes decode. I couldn’t confirm that the deployed site serves `/favicon.ico` or that Safari 18.1 displays it. Ticket #212 still needs that browser check.

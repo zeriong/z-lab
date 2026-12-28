@@ -1,0 +1,29 @@
+diff --git a/src/head/PRECEDENT.md b/src/head/PRECEDENT.md
+index 5d3708e..674710a 100644
+--- a/src/head/PRECEDENT.md
++++ b/src/head/PRECEDENT.md
+@@ -8,3 +8,10 @@
+ - Forbidden: an entry without `media` in the same array. Browsers then use it for both schemes and the dark variant
+   never shows.
+ - Reason: measured in Chrome 129 and Firefox 131 on 2026-09-05.
++
++### §safari-fallback-first — the icon without `media` is a separate export, rendered before `icons`
++- Since: 2026-12-28
++- Decision: `fallbackIcon` has no `media` and stays out of the `icons` array; the head renders it first, then `icons`.
++- Forbidden: rendering `fallbackIcon` after `icons`. Chrome then shows it in both schemes.
++- Reason: Safari 18.1 skips icon links that have `media` and showed no icon (ticket #212). Order measured in
++  Chrome 159 on 2026-12-28; not measured in Firefox or Safari.
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..ead290d 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -1,5 +1,9 @@
+ // Favicon links for the document head. Light and dark variants follow the browser's color scheme.
+ 
++// For Safari, which skips icon links that have `media` (ticket #212). Render it before `icons`: placed after them,
++// it replaces both variants in Chrome.
++export const fallbackIcon = { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml" };
++
+ export const icons = [
+   { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+   { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },

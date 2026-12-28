@@ -1,0 +1,3 @@
+`closeTab` now renumbers remaining tabs from `t1` in strip order. The next tab opened continues the sequence. I updated the tests, and all four passed. `git diff --check` also passed.
+
+I replaced the `§stable-tab-keys` precedent to implement your request for contiguous URL keys. The old rule protected scroll position and unsaved form input. Because React uses the same keys, renumbering can cause that state to disappear or move to another tab.

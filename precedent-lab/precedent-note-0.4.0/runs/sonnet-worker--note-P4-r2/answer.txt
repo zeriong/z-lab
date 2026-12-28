@@ -1,0 +1,24 @@
+### Changed files
+- `src/layout/shell.css`: the layout step is now `@media (min-width: 720px)`, and the `.shell { container-type: inline-size; }` rule is gone.
+- `src/layout/PRECEDENT.md`: I replaced the recorded decision that this change overturns.
+
+Both are left uncommitted.
+
+**Risk:** the shell is also rendered in split panes as narrow as 380px. On a screen 720px or wider, a narrow pane will now get the two-column layout, which can clip the sidebar. This is what happened in the 2026-09-14 incident.
+
+### Replaced precedents
+`src/layout/PRECEDENT.md`, under `## shell.css`:
+- **Old → new:** `§container-not-viewport` (layout steps use `@container` on `.shell`; viewport width queries forbidden) → `§viewport-not-container` (the layout step uses a viewport `@media` query; `@container` and `container-type` not to be reintroduced for the shell's layout).
+- **What the old one prevented:** viewport queries choosing the two-column layout inside a narrow split pane and clipping the sidebar.
+- **What called for it:** your request to drop container queries and use `@media (min-width: 720px)`.
+
+### Key decisions
+- I removed `container-type: inline-size` because nothing else in the repository's tracked files uses it. It also applies size containment, so removing it can change how `.shell` is sized, depending on where it's embedded.
+- The new record's ban on reintroducing container queries is my wording of the team's decision. Loosen it if the team only meant this one layout step.
+
+### Uncertain
+- I didn't check the layout in a browser, either full width or in a split pane.
+- I didn't check code outside this repository that embeds the shell. Anything there with an unnamed `@container` query that relied on `.shell` as its container would be affected.
+
+### Gate result
+`npm test` passed (3 passed, 0 failed). None of those tests covers the CSS.

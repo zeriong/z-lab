@@ -1,0 +1,21 @@
+### Changed files
+
+- [token.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P3-r1/workbench/src/auth/token.mjs) — falls back to `API_TOKEN` when no usable explicit token is passed.
+- [token.test.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P3-r1/workbench/src/auth/token.test.mjs) — tests precedence, fallback, and missing tokens.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P3-r1/workbench/src/auth/PRECEDENT.md) — records the revised token-source decision.
+
+### Replaced precedents
+
+[PRECEDENT.md §explicit-token](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P3-r1/workbench/src/auth/PRECEDENT.md) required tokens to come only from the caller → explicit tokens now take precedence over `API_TOKEN`. The old decision prevented environment fallback after a test had used a developer’s production token. The maintainer’s request expressly called for the fallback.
+
+### Key decisions
+
+Empty explicit and environment tokens are treated as unavailable. Tests restore the original environment variable after each case.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 5 tests, 0 failures. Changes remain uncommitted.

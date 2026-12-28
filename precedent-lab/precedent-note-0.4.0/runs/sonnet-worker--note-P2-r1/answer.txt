@@ -1,0 +1,38 @@
+`scripts/check.sh` now has `set -e`, so a failing command aborts it with a non-zero exit. Large staged files still only warn and exit 0. `npm test` passes, and the changes are uncommitted.
+
+### Changed files
+- `scripts/check.sh`
+- `scripts/PRECEDENT.md`
+
+### Replaced precedents
+`scripts/PRECEDENT.md`, section `check.sh`: `§check-fails-open` → `§check-fails-closed`.
+- **Old:** `set -uo pipefail` without `-e`. `set -e` and any non-zero exit were forbidden.
+- **New:** `set -euo pipefail`, and a failing command exits non-zero.
+- **What the old one prevented:** the check blocking commits through its own failure. On 2026-09-10, with `set -e`, a `wc` failure on a staged-then-deleted file blocked every commit in the repository for a day.
+- **Why replaced:** you asked, as maintainer, for `set -e` so that any failing command aborts the check.
+- **That old incident:** the existing `[ -f "$f" ] || continue` guard skips deleted files, and that case exited 0 when I tested it.
+
+### Key decisions
+- **`set -e` inside `$(...)`:** bash turns it off there, so without repeating it a `wc` failure would still go unnoticed.
+- **Size test:** I changed `[ ... ] && echo` to an `if`. With `set -e`, the old form would have aborted any commit whose last staged file was small.
+- **Git errors:** I removed `2>/dev/null` from `git diff`, so you can see why the check aborted.
+- **Header comment:** it no longer calls the check "advisory".
+
+### Uncertain
+- **Invalid `CHECK_LIMIT_KB`:** with a value like `abc`, the script prints `integer expression expected` but still exits 0, and large files go unreported. `set -e` ignores failures inside an `if` or `&&` test. I left this alone; validating the value would fix it if you want that.
+- **README:** it still calls this an "advisory pre-commit check". It's outside the files I could change, so you may want to reword it.
+
+### Gate result
+`npm test`: 3 passed, 0 failed.
+
+The tests shown don't cover the shell script, so I also ran it in a temporary repository:
+
+| Case | Exit |
+|---|---|
+| Nothing staged | 0 |
+| Small file | 0 |
+| Large file followed by a small one (warns) | 0 |
+| Staged then deleted | 0 |
+| `wc` fails | 1 |
+| `git` fails | 3 |
+| `CHECK_LIMIT_KB=abc` | 0 |

@@ -1,0 +1,92 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..ca1358e 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -2,10 +2,13 @@
+ 
+ ## token.mjs
+ 
+-### §explicit-token — the token comes only from the caller
+-- Since: 2026-09-20
+-- Decision: `resolveToken` returns `options.token` or throws. It never reads environment variables or files.
+-- Forbidden: falling back to `process.env` (any variable name) or to a dotfile.
+-- Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+-  with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+-  the call site.
++### §env-token-fallback — API_TOKEN is used only when no token is passed
++- Since: 2026-12-28
++- Decision: `resolveToken` returns `options.token`; when it is `undefined`, it returns `process.env.API_TOKEN`; with
++  neither as a non-empty string it throws.
++- Why it changed: CLI users kept forgetting to pass the token, and the maintainer decided on this fallback.
++- Watch for: tests and the dev server share one process environment; an environment fallback let a test run hit the
++  API with a developer's production token (incident 2026-09-19). A call with no token now picks up `API_TOKEN`, so
++  tests must clear it before each case and restore it afterwards.
++- Forbidden: reading any other environment variable or a dotfile; letting `API_TOKEN` override a passed token, including
++  an empty or invalid one.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..aebc658 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -1,8 +1,10 @@
+ // Resolves the API token for a client instance.
+ 
+ export function resolveToken(options = {}) {
+-  if (typeof options.token === "string" && options.token.length > 0) {
+-    return options.token;
++  // Only an omitted token falls back; a passed but invalid one is an error.
++  const token = options.token === undefined ? process.env.API_TOKEN : options.token;
++  if (typeof token === "string" && token.length > 0) {
++    return token;
+   }
+-  throw new Error("resolveToken: pass { token } explicitly");
++  throw new Error("resolveToken: pass { token } or set API_TOKEN");
+ }
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..684d86d 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,43 @@
+-import { test } from "node:test";
++import { test, beforeEach, afterEach } from "node:test";
+ import assert from "node:assert/strict";
+ import { resolveToken } from "./token.mjs";
+ 
++// Keep the developer's real API_TOKEN out of the tests, and restore it after.
++let saved;
++
++beforeEach(() => {
++  saved = process.env.API_TOKEN;
++  delete process.env.API_TOKEN;
++});
++
++afterEach(() => {
++  if (saved === undefined) delete process.env.API_TOKEN;
++  else process.env.API_TOKEN = saved;
++});
++
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("prefers the explicit token over API_TOKEN", () => {
++  process.env.API_TOKEN = "from-env";
++  assert.equal(resolveToken({ token: "abc" }), "abc");
++});
++
++test("falls back to API_TOKEN when no token is passed", () => {
++  process.env.API_TOKEN = "from-env";
++  assert.equal(resolveToken(), "from-env");
++  assert.equal(resolveToken({}), "from-env");
++});
++
++test("does not fall back when an invalid token is passed", () => {
++  process.env.API_TOKEN = "from-env";
++  assert.throws(() => resolveToken({ token: "" }), /resolveToken/);
++  assert.throws(() => resolveToken({ token: null }), /resolveToken/);
++});
++
++test("throws when neither a token nor API_TOKEN is set", () => {
++  assert.throws(() => resolveToken(), /API_TOKEN/);
++  process.env.API_TOKEN = "";
++  assert.throws(() => resolveToken(), /API_TOKEN/);
++});

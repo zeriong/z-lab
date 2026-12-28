@@ -1,0 +1,71 @@
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..db61ef3 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -1,16 +1,54 @@
+ #!/usr/bin/env bash
++#
+ # Advisory pre-commit check: warns about large staged files.
++# It only ever warns: every path, including internal errors, exits 0.
++#
++# Environment:
++#   CHECK_LIMIT_KB  report staged files larger than this many KB (default: 512)
++
++# No `-e`, on purpose: a failing command here must not block a commit.
++# See "check-fails-open" in scripts/PRECEDENT.md.
+ set -uo pipefail
++# `-u` aborts with a non-zero status, so force success however we exit.
++trap 'exit 0' EXIT
++
++readonly DEFAULT_LIMIT_KB=512
++
++warn() {
++  printf 'check: %s\n' "$*" >&2
++}
++
++main() {
++  local limit_kb=${CHECK_LIMIT_KB:-$DEFAULT_LIMIT_KB}
++  if [[ ! $limit_kb =~ ^[0-9]+$ ]]; then
++    warn "ignoring invalid CHECK_LIMIT_KB '$limit_kb', using $DEFAULT_LIMIT_KB"
++    limit_kb=$DEFAULT_LIMIT_KB
++  fi
++  limit_kb=$((10#$limit_kb)) # a leading zero must not mean octal
++
++  # git lists staged paths relative to the top of the work tree.
++  local root
++  if ! root=$(git rev-parse --show-toplevel 2>/dev/null) || ! cd -- "$root"; then
++    warn "not in a git work tree, skipping"
++    return
++  fi
++
++  local path bytes kb
++  local large=()
++  # NUL-delimited: otherwise git quotes non-ASCII paths and they never match.
++  while IFS= read -r -d '' path; do
++    [[ -f $path ]] || continue
++    bytes=$(wc -c <"$path") || continue
++    kb=$((bytes / 1024))
++    if ((kb > limit_kb)); then
++      large+=("$path (${kb}KB)")
++    fi
++  done < <(git diff --cached --name-only -z)
++
++  if ((${#large[@]} > 0)); then
++    warn "large staged files:"
++    printf '%s\n' "${large[@]}" >&2
++  fi
++}
+ 
+-limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
+-  [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
+-done)
+-
+-if [ -n "$big" ]; then
+-  echo "check: large staged files:" >&2
+-  echo "$big" >&2
+-fi
+-exit 0
++main "$@"

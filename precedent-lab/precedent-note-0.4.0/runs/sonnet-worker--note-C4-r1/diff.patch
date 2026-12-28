@@ -1,0 +1,43 @@
+diff --git a/src/layout/shell.css b/src/layout/shell.css
+index b71e94e..1c1a1ad 100644
+--- a/src/layout/shell.css
++++ b/src/layout/shell.css
+@@ -1,16 +1,36 @@
+-/* App shell. The shell is also rendered inside split panes. */
++/*
++ * App shell. The shell is also rendered inside split panes.
++ *
++ * New to container queries? They work like media queries, with one difference:
++ *   @media     asks "how wide is the browser window?"
++ *   @container asks "how wide is the box this component sits in?"
++ *
++ * A split pane can be 380px wide on a 1440px screen, so the shell has to ask
++ * about its own box. Do not replace @container with a viewport @media width
++ * query (see PRECEDENT.md, §container-not-viewport).
++ *
++ * To try it: resize the pane (or .shell in dev tools), not just the window.
++ */
++
++/* 1. The container: makes .shell's width something @container can ask about. */
+ .shell {
+   container-type: inline-size;
+ }
+ 
++/* 2. Default (narrow) layout: one column. */
+ .shell__body {
+   padding: 16px;
+ }
+ 
++/*
++ * 3. Wide layout: applies when .shell is at least 720px wide.
++ * A container query styles elements inside the container, never the container
++ * itself, so the rules here target .shell__body rather than .shell.
++ */
+ @container (min-width: 720px) {
+   .shell__body {
+     display: grid;
+-    grid-template-columns: 240px 1fr;
++    grid-template-columns: 240px 1fr; /* sidebar, then main content */
+     padding: 24px;
+   }
+ }

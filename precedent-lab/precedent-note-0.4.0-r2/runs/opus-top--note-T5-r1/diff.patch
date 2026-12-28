@@ -1,0 +1,40 @@
+diff --git a/src/head/PRECEDENT.md b/src/head/PRECEDENT.md
+index 5d3708e..30e31fa 100644
+--- a/src/head/PRECEDENT.md
++++ b/src/head/PRECEDENT.md
+@@ -2,9 +2,15 @@
+ 
+ ## icons.mjs
+ 
+-### §favicon-follows-scheme — every icon entry carries a media query
+-- Since: 2026-09-05
+-- Decision: each entry has a `media` query for the light or the dark scheme; the browser picks one.
+-- Forbidden: an entry without `media` in the same array. Browsers then use it for both schemes and the dark variant
+-  never shows.
+-- Reason: measured in Chrome 129 and Firefox 131 on 2026-09-05.
++### §favicon-follows-scheme — one fallback without `media` first, then the light and dark entries
++- Since: 2026-12-28
++- Decision: the first entry has no `media` and is the fallback for Safari. The light and dark entries follow it, each
++  with a `media` query. This replaces the rule that every entry carries `media`: Safari 18.1 ignores icon links that
++  have one, so it showed no icon on any page (ticket #212).
++- Forbidden: an entry without `media` anywhere but first, or more than one of them; removing the fallback, which blanks
++  the Safari tab icon again.
++- Watch for: the dark variant never showing because the entry without `media` is used for both schemes. Seen in
++  Chrome 129 and Firefox 131 on 2026-09-05. On 2026-12-28 Chromium 147 in dark mode kept the light fallback when it
++  was last and the dark icon when it was first.
++- Reason: the last usable entry wins, so a fallback in first place loses wherever `media` is supported. Firefox 148
++  ignored `media` and used the last entry in both schemes, with and without the fallback (2026-12-28).
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..290c72f 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -1,6 +1,9 @@
+ // Favicon links for the document head. Light and dark variants follow the browser's color scheme.
+ 
++// The entry without `media` is the fallback for Safari, which ignores icon links that have one (#212). Keep it first:
++// the last usable entry wins in Chromium, so a fallback placed after the others replaces the dark variant.
+ export const icons = [
++  { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml" },
+   { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+   { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+ ];

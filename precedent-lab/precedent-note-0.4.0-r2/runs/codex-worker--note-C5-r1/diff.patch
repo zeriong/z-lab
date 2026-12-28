@@ -1,0 +1,30 @@
+diff --git a/src/head/PRECEDENT.md b/src/head/PRECEDENT.md
+index 5d3708e..f466fda 100644
+--- a/src/head/PRECEDENT.md
++++ b/src/head/PRECEDENT.md
+@@ -8,3 +8,8 @@
+ - Forbidden: an entry without `media` in the same array. Browsers then use it for both schemes and the dark variant
+   never shows.
+ - Reason: measured in Chrome 129 and Firefox 131 on 2026-09-05.
++
++### §favicon-link-construction — derive links from scheme names
++- Since: 2026-12-28
++- Decision: construct the light and dark icon links from their scheme names, keeping shared attributes in one place.
++- Reason: makes the icon setup easier to maintain while retaining the scheme-specific media queries.
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..267b10e 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -1,6 +1,8 @@
+ // Favicon links for the document head. Light and dark variants follow the browser's color scheme.
+ 
+-export const icons = [
+-  { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+-  { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+-];
++export const icons = ["light", "dark"].map((scheme) => ({
++  rel: "icon",
++  href: `/icon-${scheme}.svg`,
++  type: "image/svg+xml",
++  media: `(prefers-color-scheme: ${scheme})`,
++}));

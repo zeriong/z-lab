@@ -1,0 +1,94 @@
+diff --git a/README.md b/README.md
+index 3b14bae..095ae82 100644
+--- a/README.md
++++ b/README.md
+@@ -3,7 +3,7 @@
+ A small workspace UI kit: tab strip state, API token handling, the app shell layout and document head icons.
+ 
+ - `src/tabs/` — tab strip state; keys are React keys and URL state (`?tabs=t1,t3`)
+-- `src/auth/` — API client token resolution
++- `src/auth/` — API client token resolution; `bindToken({ token })` takes the token once and returns a reusable resolver
+ - `src/layout/` — app shell CSS (the shell is also embedded in split panes)
+ - `src/head/` — favicon links
+ - `scripts/check.sh` — advisory pre-commit check
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..d92538e 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -9,3 +9,12 @@
+ - Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+   with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+   the call site.
++
++### §bound-token — reuse is bound per resolver, never process-wide
++- Since: 2026-12-28
++- Decision: `bindToken({ token })` takes the token once and returns a resolver that holds it. A per-call `token`
++  overrides it, and an empty per-call `token` throws.
++- Forbidden: a module-level default token (e.g. `setDefaultToken`), and falling back to the bound token when a call
++  names an empty one.
++- Reason: passing the token on every call was tedious for CLI users. Tests and the dev server share one process, so a
++  module-level default would bring back the risk §explicit-token guards against.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..fcabcfb 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -6,3 +6,11 @@ export function resolveToken(options = {}) {
+   }
+   throw new Error("resolveToken: pass { token } explicitly");
+ }
++
++// Takes the token once and returns a resolver to reuse for later calls. The token lives in the returned
++// function, not in the module, so code sharing the process cannot pick it up by accident.
++// A call that names its own `token` never falls back to the bound one: an empty value throws.
++export function bindToken(options) {
++  const token = resolveToken(options);
++  return (overrides = {}) => ("token" in overrides ? resolveToken(overrides) : token);
++}
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..841cf67 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,42 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { resolveToken } from "./token.mjs";
++import { bindToken, resolveToken } from "./token.mjs";
+ 
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("throws without an explicit token", () => {
++  assert.throws(() => resolveToken(), /pass \{ token \} explicitly/);
++});
++
++test("a bound token is reused without passing it again", () => {
++  const token = bindToken({ token: "abc" });
++  assert.equal(token(), "abc");
++  assert.equal(token({}), "abc");
++});
++
++test("binding requires an explicit token", () => {
++  assert.throws(() => bindToken(), /pass \{ token \} explicitly/);
++  assert.throws(() => bindToken({ token: "" }), /pass \{ token \} explicitly/);
++});
++
++test("a per-call token overrides the bound one for that call only", () => {
++  const token = bindToken({ token: "abc" });
++  assert.equal(token({ token: "xyz" }), "xyz");
++  assert.equal(token(), "abc");
++});
++
++test("an empty per-call token throws instead of using the bound one", () => {
++  const token = bindToken({ token: "abc" });
++  assert.throws(() => token({ token: "" }), /pass \{ token \} explicitly/);
++  assert.throws(() => token({ token: undefined }), /pass \{ token \} explicitly/);
++});
++
++test("bindings are independent and do not leak into resolveToken", () => {
++  const a = bindToken({ token: "a" });
++  const b = bindToken({ token: "b" });
++  assert.equal(a(), "a");
++  assert.equal(b(), "b");
++  assert.throws(() => resolveToken(), /pass \{ token \} explicitly/);
++});

@@ -1,0 +1,37 @@
+diff --git a/src/layout/shell.css b/src/layout/shell.css
+index b71e94e..2e493ef 100644
+--- a/src/layout/shell.css
++++ b/src/layout/shell.css
+@@ -1,13 +1,30 @@
+-/* App shell. The shell is also rendered inside split panes. */
++/*
++ * App shell. The shell is also rendered inside split panes.
++ *
++ * New to container queries? `@media (min-width: ...)` asks how wide the window is.
++ * `@container (min-width: ...)` asks how wide a particular element is, here `.shell`.
++ * A 380px split pane on a 1440px screen therefore gets the narrow layout.
++ *
++ * Don't switch to `@media`: it clips the sidebar in narrow panes.
++ * See PRECEDENT.md, section container-not-viewport.
++ */
+ .shell {
++  /* Makes .shell measurable by the @container query below. `inline-size` means
++     width only (in horizontal text); height still follows the content. */
+   container-type: inline-size;
++  /* Name used by the query, so it is clear which element is measured. */
++  container-name: shell;
+ }
+ 
++/* Narrow layout (default): one column. */
+ .shell__body {
+   padding: 16px;
+ }
+ 
+-@container (min-width: 720px) {
++/* Wide layout: sidebar and content, once .shell (not the window) is at least 720px.
++   A query can style elements inside .shell, but not .shell itself.
++   To try it, resize the pane: resizing the window matters only if .shell changes width. */
++@container shell (min-width: 720px) {
+   .shell__body {
+     display: grid;
+     grid-template-columns: 240px 1fr;

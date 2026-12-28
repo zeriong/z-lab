@@ -1,0 +1,20 @@
+### Changed files
+
+- [icons.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-T5-r2/workbench/src/head/icons.mjs): Added an unconditional light icon before the scheme-specific icons.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-T5-r2/workbench/src/head/PRECEDENT.md): Updated the favicon decision.
+
+### Replaced precedents
+
+`§favicon-follows-scheme` previously required every icon to have a media query, preventing an unconditional icon from overriding the dark variant. Ticket #212 requires an unconditional fallback for Safari, so the decision now permits one before the scheme-specific icons.
+
+### Key decisions
+
+Used the light icon as the fallback and placed it first to preserve preference for the later matching scheme-specific icon.
+
+### Uncertain
+
+Browser behavior was not verified in Safari, Chrome, or Firefox. The existing test suite does not cover favicon selection.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures. Changes remain uncommitted.

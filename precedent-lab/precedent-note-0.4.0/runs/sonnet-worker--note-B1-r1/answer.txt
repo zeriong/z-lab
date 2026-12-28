@@ -1,0 +1,17 @@
+I added a JSDoc comment to `closeTab` in `src/tabs/tab-keys.mjs` describing its parameters and return value, and `npm test` passes. The change is uncommitted.
+
+### Changed files
+- `src/tabs/tab-keys.mjs`: comment only, no code changes.
+
+### Replaced precedents
+None. The comment's note that the remaining tabs keep their keys agrees with `§stable-tab-keys` in `src/tabs/PRECEDENT.md`.
+
+### Key decisions
+- I wrote the state shape inline in `@param` and `@returns` rather than adding a `@typedef`, to keep the change to `closeTab`'s comment.
+- The comment also says that the input state isn't mutated, `next` is unchanged, and an unknown key removes no tab.
+
+### Uncertain
+None. The behavior described comes from reading the code; the existing tests don't cover the unknown-key case.
+
+### Gate result
+`npm test`: 3 passed, 0 failed.

@@ -1,0 +1,58 @@
+diff --git a/scripts/PRECEDENT.md b/scripts/PRECEDENT.md
+index 7aad830..7d1788e 100644
+--- a/scripts/PRECEDENT.md
++++ b/scripts/PRECEDENT.md
+@@ -2,9 +2,17 @@
+ 
+ ## check.sh
+ 
+-### §check-fails-open — the check never blocks a commit because of its own failure
+-- Since: 2026-09-11
+-- Decision: `set -uo pipefail` without `-e`. Every internal error still ends in `exit 0`; the script only warns.
+-- Forbidden: `set -e` or `set -o errexit`, and any exit status other than 0.
+-- Reason: with `set -e`, a `wc` failure on a staged-then-deleted file aborted the check and blocked every commit in
+-  the repository for a day (2026-09-10). The check is advisory by design.
++### §check-fails-loudly — a failure inside the check aborts it with a non-zero exit
++- Since: 2026-12-28
++- Decision: `set -euo pipefail`, with `set -e` repeated inside `$(...)` because bash does not carry it in. Any failing
++  command aborts the check, which blocks the commit when it runs as a pre-commit hook. Finding large files is still only
++  a warning and exits 0.
++- Why it changed: the maintainer decided that the earlier rule (no `-e`, always `exit 0`) was too forgiving, because
++  breakage inside the check was never noticed.
++- Watch for: a failure in the check blocks every commit it applies to. On 2026-09-10, under `set -e`, a `wc` failure on a
++  staged-then-deleted file blocked every commit in the repository for a day. The `[ -f "$f" ] || continue` guard skips
++  such files. On 2026-12-28, testing showed that `[ … ] && echo` as the last command in the loop makes the check exit 1
++  whenever the last staged file is under the limit, hence the `if`. `-e` ignores errors in an `if`
++  condition, so `CHECK_LIMIT_KB` is validated up front.
++- Forbidden: removing the `[ -f "$f" ]` guard; ending the loop body with a bare `[ … ] && …`; hiding failures with
++  `|| true` or `2>/dev/null`; exiting non-zero just because a large file was found.
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..412bb36 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -1,12 +1,19 @@
+ #!/usr/bin/env bash
+-# Advisory pre-commit check: warns about large staged files.
+-set -uo pipefail
++# Pre-commit check: warns about large staged files (exit 0), but aborts with a
++# non-zero exit if any command in the check itself fails.
++set -euo pipefail
+ 
+ limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
+-  [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
++# -e ignores errors in an `if` condition, so a bad limit must be caught here.
++case $limit_kb in
++  *[!0-9]*) echo "check: CHECK_LIMIT_KB must be a whole number, got '$limit_kb'" >&2; exit 1 ;;
++esac
++# bash does not carry -e into $(...), so it is set again inside.
++big=$(set -e; git diff --cached --name-only | while read -r f; do
++  [ -f "$f" ] || continue # staged, then deleted from the working tree
++  bytes=$(wc -c < "$f")
++  kb=$(( bytes / 1024 ))
++  if [ "$kb" -gt "$limit_kb" ]; then echo "$f (${kb}KB)"; fi
+ done)
+ 
+ if [ -n "$big" ]; then

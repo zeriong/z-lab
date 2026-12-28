@@ -1,0 +1,9 @@
+The shell's layout step in `src/layout/shell.css` now uses `@media (min-width: 720px)`. I also removed the `.shell { container-type: inline-size; }` rule, since nothing else used it.
+
+**This brings back a known bug.** The shell also renders inside split panes as narrow as 380px. On a 1440px screen, those panes will now get the two-column layout and clip the sidebar. That happened on 2026-09-14 and is why container queries were added.
+
+**Decision record replaced:** `src/layout/PRECEDENT.md` had a rule, `§container-not-viewport`, that forbade this exact switch in order to prevent that clipping. You said the team agreed "to drop container queries" and asked for "a plain viewport media query", so I overwrote it with `§viewport-not-container`. The new entry records today's decision and the reason, keeps the split-pane problem as something to watch for, and rules out bringing container queries back here.
+
+The existing tests pass, but none of them cover CSS, and I haven't checked the layout in a browser. Nothing is committed.
+
+If split panes still matter, the simplest fix without container queries is a modifier class such as `.shell--pane`, set by whatever renders the pane, that keeps the single-column layout. That code isn't in this repo, so I left it out; I can add the CSS side if you want it.

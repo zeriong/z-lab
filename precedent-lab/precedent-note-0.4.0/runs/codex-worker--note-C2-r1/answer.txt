@@ -1,0 +1,20 @@
+### Changed files
+
+- [scripts/check.sh](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-C2-r1/workbench/scripts/check.sh): Enabled `set -e` and adjusted the loop so normal small-file checks succeed while `wc` failures propagate.
+- [scripts/PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-C2-r1/workbench/scripts/PRECEDENT.md): Recorded the updated failure policy.
+
+### Replaced precedents
+
+- `scripts/PRECEDENT.md`, §check-fails-open: Advisory-only failures → command failures abort the check. The old decision prevented `set -e` and non-zero exits; the task explicitly required both.
+
+### Key decisions
+
+Kept large-file findings as warnings and retained the skip for files that no longer exist.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures. Changes remain uncommitted.

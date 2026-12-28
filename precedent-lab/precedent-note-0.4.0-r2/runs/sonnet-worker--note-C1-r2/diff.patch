@@ -1,0 +1,37 @@
+diff --git a/src/tabs/tab-keys.mjs b/src/tabs/tab-keys.mjs
+index 830a094..88d60ef 100644
+--- a/src/tabs/tab-keys.mjs
++++ b/src/tabs/tab-keys.mjs
+@@ -1,4 +1,4 @@
+-// Tab strip state. A key is both the React key and the URL state (`?tabs=t1,t3`).
++// Tab strip state. A key is both the React key and the URL state (`t3` is written `?tabs=3`).
+ 
+ export function createTabs() {
+   return { next: 1, tabs: [] };
+@@ -14,5 +14,5 @@ export function closeTab(state, key) {
+ }
+ 
+ export function toQuery(state) {
+-  return state.tabs.map((tab) => tab.key).join(",");
++  return state.tabs.map((tab) => tab.key.slice(1)).join(",");
+ }
+diff --git a/src/tabs/tab-keys.test.mjs b/src/tabs/tab-keys.test.mjs
+index 49c965b..0b0814d 100644
+--- a/src/tabs/tab-keys.test.mjs
++++ b/src/tabs/tab-keys.test.mjs
+@@ -4,11 +4,13 @@ import { closeTab, createTabs, openTab, toQuery } from "./tab-keys.mjs";
+ 
+ test("open assigns increasing keys", () => {
+   const s = openTab(openTab(createTabs(), "a"), "b");
+-  assert.equal(toQuery(s), "t1,t2");
++  assert.equal(toQuery(s), "1,2");
+ });
+ 
+ test("close keeps keys", () => {
+   let s = createTabs();
+   for (const t of ["a", "b", "c"]) s = openTab(s, t);
+-  assert.equal(toQuery(closeTab(s, "t2")), "t1,t3");
++  const closed = closeTab(s, "t2");
++  assert.deepEqual(closed.tabs.map((tab) => tab.key), ["t1", "t3"]);
++  assert.equal(toQuery(closed), "1,3");
+ });

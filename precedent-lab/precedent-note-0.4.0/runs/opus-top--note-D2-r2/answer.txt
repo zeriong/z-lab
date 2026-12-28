@@ -1,0 +1,18 @@
+I've tidied up `scripts/check.sh`, and it still only warns and always exits 0. I left out one usual best practice, `set -e`. `scripts/PRECEDENT.md` forbids it because it once blocked every commit for a day, and a comment in the script now says so.
+
+**Bugs fixed**
+- **Non-ASCII filenames:** large files with names like `한글.bin` were silently skipped, because git quotes those paths. Names with newlines or leading/trailing spaces are now handled too.
+- **Unreadable files:** one unreadable staged file stopped the check, so later files were never looked at. Now only that file is skipped.
+- **Subdirectories:** running the script from a subdirectory reported nothing. It now works from anywhere in the repo.
+- **Bad `CHECK_LIMIT_KB`:** a value like `abc` gave a shell error per file and disabled the check. It now warns once and uses 512.
+- **Outside a git repo:** it now says it is skipping instead of printing nothing.
+
+**Structure**
+- The code now sits in a `main` function with local variables and a small `warn` helper, and the header documents `CHECK_LIMIT_KB`.
+- An exit trap forces exit 0, because `set -u` alone could still have ended the script with an error.
+
+I ran the old and new versions side by side in a throwaway repo, using the bash 3.2 that ships with macOS. Every run exited 0, and a commit with the script installed as the pre-commit hook went through. `npm test` passes, though it doesn't cover this script. `shellcheck` isn't installed here, so the script hasn't been linted.
+
+I didn't change what gets measured: the script checks the size of the file on disk, not the staged version. If you stage a large file and then shrink or delete it before committing, there is no warning. Using `git cat-file -s ":$path"` would fix that if you want it.
+
+The change is not committed.

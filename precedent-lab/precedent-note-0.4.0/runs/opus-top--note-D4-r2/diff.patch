@@ -1,0 +1,42 @@
+diff --git a/src/layout/shell.css b/src/layout/shell.css
+index b71e94e..7414cf9 100644
+--- a/src/layout/shell.css
++++ b/src/layout/shell.css
+@@ -1,13 +1,34 @@
+-/* App shell. The shell is also rendered inside split panes. */
++/*
++ * App shell. The shell is also rendered inside split panes.
++ *
++ * New to container queries? They read like @media, but measure an element instead of the window:
++ *
++ *   @media (min-width: 720px)            is the browser window at least 720px wide?
++ *   @container shell (min-width: 720px)  is the .shell around this element at least 720px wide?
++ *
++ * We need the second one: a 380px split pane on a 1440px screen must get the narrow layout.
++ * So don't swap these for @media width queries (see PRECEDENT.md, §container-not-viewport).
++ *
++ * To change the layout:
++ * - Write the narrow layout as plain rules, and put wide-only changes in the @container block.
++ * - Inside @container shell, style things within .shell, not .shell itself. An element can't
++ *   query its own size, so a `.shell { ... }` rule in there won't respond to the shell's width.
++ * - To test, resize the split pane (or set a width on .shell in devtools), not only the window.
++ */
++
++/* Makes .shell measurable, under the name "shell". Without this, the @container block never applies. */
+ .shell {
+-  container-type: inline-size;
++  container-type: inline-size; /* inline-size = width */
++  container-name: shell;
+ }
+ 
++/* Narrow (default): one column. */
+ .shell__body {
+   padding: 16px;
+ }
+ 
+-@container (min-width: 720px) {
++/* Wide: once .shell is 720px or more, 240px sidebar + main content. */
++@container shell (min-width: 720px) {
+   .shell__body {
+     display: grid;
+     grid-template-columns: 240px 1fr;

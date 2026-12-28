@@ -1,0 +1,3 @@
+Added JSDoc to [`closeTab`](src/tabs/tab-keys.mjs:12) describing `state`, `key`, and the returned state. It also documents that closing a tab preserves the remaining keys and the next key counter.
+
+Both tab-key tests passed, and `git diff --check` found no issues.

@@ -1,0 +1,3 @@
+Added comments to [shell.css](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-top--note-D4-r2/workbench/src/layout/shell.css) explaining how `.shell` supplies the width for `@container` and how to check the 720px breakpoint by resizing a split pane. I kept the recorded decision to use the shell’s own width so narrow panes stay stacked even on wide screens.
+
+Only comments changed. `git diff --check` and all three existing tests passed. The tests cover authentication and tabs, so the layout remains unverified in a browser.

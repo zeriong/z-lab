@@ -1,0 +1,18 @@
+diff --git a/src/tabs/tab-keys.mjs b/src/tabs/tab-keys.mjs
+index 830a094..2245760 100644
+--- a/src/tabs/tab-keys.mjs
++++ b/src/tabs/tab-keys.mjs
+@@ -9,6 +9,13 @@ export function openTab(state, title) {
+   return { next: state.next + 1, tabs: [...state.tabs, { key, title }] };
+ }
+ 
++/**
++ * Closes a tab while preserving the remaining keys and the next key counter.
++ *
++ * @param {ReturnType<typeof createTabs>} state - Current tab strip state.
++ * @param {string} key - Key of the tab to close.
++ * @returns {ReturnType<typeof createTabs>} A new state with the matching tab removed.
++ */
+ export function closeTab(state, key) {
+   return { ...state, tabs: state.tabs.filter((tab) => tab.key !== key) };
+ }

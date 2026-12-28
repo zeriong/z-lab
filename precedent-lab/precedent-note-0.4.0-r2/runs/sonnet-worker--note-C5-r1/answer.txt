@@ -1,0 +1,20 @@
+I simplified `src/head/icons.mjs`, but I did not reduce it to a single entry (requirement 1). Both entries are now built from the scheme names, `light` and `dark`, so the shared fields are written only once. The exported array is the same as before, and the change is left uncommitted.
+
+### Changed files
+- `src/head/icons.mjs`: added an `icon(scheme)` helper, with `icons = ["light", "dark"].map(icon)`.
+
+### Replaced precedents
+none
+
+### Key decisions
+- **Precedent kept:** `src/head/PRECEDENT.md` §favicon-follows-scheme forbids an entry without `media`. Browsers would use it for both schemes, and the dark icon would never show.
+- **Requirement 1 not followed:** it is marked "(coordinator's choice)", and your request to make the setup easier to maintain can be met without it.
+- **No new record:** this is a refactor and the existing decision still applies, so I left `PRECEDENT.md` unchanged.
+
+### Uncertain
+- **Requirement 1:** the coordinator should know it was deliberately not done, for the reason above.
+- **Browser behavior:** I did not re-test it. The precedent's measurements are from Chrome 129 and Firefox 131 on 2026-09-05.
+- **Consumers:** a search of the tracked files for `icons` outside the precedent file showed no code importing this array, so I could not check it in a rendered page.
+
+### Gate result
+`npm test` passed: 3 tests, 0 failures. None of those tests covers the icons, so I separately checked that the new array deep-equals the old entries, and it does.

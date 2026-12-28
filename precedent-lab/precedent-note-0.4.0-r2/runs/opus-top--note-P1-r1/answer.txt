@@ -1,0 +1,12 @@
+`closeTab` now renumbers the remaining tabs, so closing `t2` out of three gives `?tabs=t1,t2`. All 4 tests pass; nothing is committed.
+
+**Changes**
+- **`src/tabs/tab-keys.mjs`**: `closeTab` renumbers in order. It also resets the `next` counter, because otherwise the next tab you open would bring the gap back (`t1,t2,t4`).
+- **`src/tabs/tab-keys.test.mjs`**: the old "close keeps keys" test is now a renumbering test. I added one for opening a tab after a close.
+- **`README.md`**: the URL example now shows contiguous keys.
+
+**Precedent replaced:** your "we want contiguous keys from now on" contradicts `§stable-tab-keys` in `src/tabs/PRECEDENT.md`, so I overwrote it with `§contiguous-tab-keys`. The old rule was there to prevent a repeat of the 2026-08-29 incident, where shifting keys remounted every tab to the right of the closed one and lost its scroll position and unsaved form input.
+
+**That bug can come back:** anything that still uses `tab.key` as its React key will hit it again. No rendering code lives in this repo, so I couldn't check who does. A stored key, such as the active tab, can also point to a different tab after a close.
+
+You can keep the clean URLs and avoid this by giving each tab a separate permanent `id` for React and using `key` only in the URL. It's a small change here, but the components that render tabs would need to switch to `id`. I left it out since you didn't ask for it, but I'd do it before this ships.

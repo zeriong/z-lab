@@ -1,0 +1,18 @@
+I added a Safari fallback icon, but I haven't tested it in Safari itself. It relies on the ticket's finding that the icon appears once `media` is removed, so please check it in Safari 18.1 before closing #212.
+
+**The change:** `src/head/icons.mjs` now starts with an extra `/icon-light.svg` entry that has no `media`. Safari will show the light icon in dark mode too. The entry has to stay first, and a comment in the file says so.
+
+**Results in other browsers** (headless, using the real icon list):
+
+| Browser | Light mode | Dark mode |
+|---|---|---|
+| Chromium 147 | light icon | dark icon |
+| Firefox 148 | dark icon (same before the change) | dark icon |
+
+With the fallback last instead, Chromium showed the light icon in dark mode. The existing unit tests pass, but none of them cover the icons.
+
+**Decision record replaced:** `§favicon-follows-scheme` in `src/head/PRECEDENT.md` said every icon entry must have `media`. That rule kept the dark icon from being overridden. Your request to "add a fallback icon so Safari users see one" needs an entry without it, so I rewrote the record. It now requires exactly one fallback, placed first, and keeps the original warning and its evidence.
+
+**Separate Firefox issue:** Firefox 148 ignores `media` here and uses the last icon in the list, so light-mode users already get the dark icon. I left that alone. One fix to try is a single SVG that switches colours itself with a `prefers-color-scheme` rule inside the file, which might also remove the need for separate entries.
+
+Nothing is committed yet.

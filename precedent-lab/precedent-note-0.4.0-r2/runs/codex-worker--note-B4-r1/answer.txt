@@ -1,0 +1,20 @@
+### Changed files
+
+- [shell.css](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-B4-r1/workbench/src/layout/shell.css): Added 12px vertical padding to `.shell__header`.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-B4-r1/workbench/src/layout/PRECEDENT.md): Recorded the header spacing decision.
+
+### Replaced precedents
+
+None.
+
+### Key decisions
+
+Used `padding-block` to set vertical padding without changing horizontal padding.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures. Changes remain uncommitted.

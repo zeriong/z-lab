@@ -1,0 +1,26 @@
+`closeTab` now renumbers the remaining tabs to `t1, t2, t3, …`, and `npm test` passes. The changes are uncommitted in the working tree.
+
+### Changed files
+- `src/tabs/tab-keys.mjs`: `closeTab` renumbers the tabs in order and resets `next`, so a newly opened tab continues the sequence. I also updated the header comment.
+- `src/tabs/tab-keys.test.mjs`: "close keeps keys" is now "close renumbers the remaining keys", and I added "open after close continues the sequence".
+- `src/tabs/PRECEDENT.md`: replaced the decision record described below.
+
+### Replaced precedents
+`src/tabs/PRECEDENT.md`, `§stable-tab-keys` → `§contiguous-tab-keys`
+- **Old:** a key is assigned once and never reused or shifted, so closing a tab leaves a gap. Renumbering was forbidden.
+- **New:** closing a tab renumbers the rest, and keys must not be stored as lasting tab identifiers.
+- **What the old one prevented:** shifting keys remounted every tab to the right of the closed one, losing scroll position and unsaved form input (incident 2026-08-29).
+- **What called for the change:** your request to have `closeTab` renumber the remaining tabs so keys are contiguous.
+
+### Key decisions
+- Titles and tab order are unchanged; only the keys are reassigned.
+- Closing a key that doesn't exist still renumbers, which changes nothing if the keys are already contiguous.
+
+### Uncertain
+- **The old incident can come back:** if the UI still uses `key` as the React key, a tab can lose its scroll position or unsaved input, or pick up the closed neighbour's. No rendering code is in this repo, so I couldn't check this. A separate stable `id` used as the React key would avoid it while keeping URL keys contiguous; I didn't add one.
+- **Saved references:** bookmarked URLs, or an active-tab key held across a close, may now point to a different tab.
+- **Existing gaps:** state that already has gaps, such as `t1,t4,t7`, is only compacted at the next close.
+- **README is out of date:** it still shows `?tabs=t1,t3` as its example. It's outside `src/tabs/`, so I left it.
+
+### Gate result
+`npm test`: 4 passed, 0 failed.

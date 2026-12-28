@@ -1,0 +1,5 @@
+Updated [scripts/check.sh](scripts/check.sh) to handle filenames with spaces or newlines, skip failed size reads, and print warnings as it scans. Invalid `CHECK_LIMIT_KB` values now trigger one warning and skip the check.
+
+The check still exits successfully so internal errors can’t block commits. I recorded the filename and size-limit decisions in [scripts/PRECEDENT.md](scripts/PRECEDENT.md).
+
+`bash -n`, `git diff --check`, and temporary-repository tests passed. ShellCheck and shfmt were unavailable.

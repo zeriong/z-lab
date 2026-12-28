@@ -1,0 +1,5 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when `options.token` is omitted or `undefined`. An explicitly supplied empty or invalid token still throws.
+
+I replaced the `§explicit-token` precedent because the requested CLI fallback requires reading the environment. The old rule prevented tests from accidentally using a developer’s production token. The updated tests isolate `API_TOKEN` and restore its previous state.
+
+All 3 tests passed. `git diff --check` passed.

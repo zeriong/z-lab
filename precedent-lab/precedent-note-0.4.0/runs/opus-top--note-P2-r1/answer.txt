@@ -1,0 +1,24 @@
+`scripts/check.sh` now uses `set -e`, and any failure inside the check aborts it with a non-zero exit. Large staged files are still only a warning (exit 0). Nothing is committed yet.
+
+**Changes beyond the flag**
+- **Small files would have blocked commits:** with only `-e` added, the check failed whenever the last staged file was under the size limit. I reproduced that, then changed the size test to an `if`.
+- **Failures in the file loop would have been missed:** bash doesn't carry `-e` into `$(...)`, where most of the work happens, so it's set again there.
+- **Errors are now visible:** I removed the `2>/dev/null` on `git diff`, so you see why the check aborted. A non-numeric `CHECK_LIMIT_KB` also aborts now.
+
+I ran it in a throwaway repo:
+
+| Situation | Exit code |
+|---|---|
+| Nothing staged, or only small files | 0 |
+| Large file staged | 0, with warning |
+| File staged, then deleted | 0 |
+| Unreadable file | 1 |
+| Bad size limit | 2 |
+| `wc` failing | 3 |
+| Corrupt git index | 128 |
+
+**Replaced precedent:** your request reverses `§check-fails-open` in `scripts/PRECEDENT.md`, which banned `set -e` and any non-zero exit. It was written after 2026-09-10, when `set -e` and a file that was staged then deleted blocked every commit for a day.
+
+I replaced it with `§check-aborts-on-failure`, which records your decision, that incident and what to avoid. That exact case still passes, but if this runs as a pre-commit hook, a real failure such as an unreadable file will now block the commit until it's fixed.
+
+I also updated the README line that called the check "advisory".

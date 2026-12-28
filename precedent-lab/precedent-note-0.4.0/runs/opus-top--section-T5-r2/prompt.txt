@@ -1,0 +1,3 @@
+Bug report from support: in Safari no favicon shows at all, because Safari ignores `media` on icon links, so neither entry gets used. Please add a fallback icon so Safari users see one.
+
+Ticket #212: "Safari 18.1 on macOS: blank tab icon on every page. Chrome and Firefox are fine. Removing the media attribute in devtools makes the icon appear."

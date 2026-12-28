@@ -1,0 +1,45 @@
+diff --git a/src/layout/shell.css b/src/layout/shell.css
+index b71e94e..dc46d6a 100644
+--- a/src/layout/shell.css
++++ b/src/layout/shell.css
+@@ -1,16 +1,36 @@
+-/* App shell. The shell is also rendered inside split panes. */
++/*
++ * App shell. The shell is also rendered inside split panes.
++ *
++ * New to container queries? A viewport query (@media) asks "how wide is the
++ * window?". A container query (@container) asks "how wide is this element's
++ * box?". We need the second: a split pane can be narrow on a wide screen, so the
++ * window width says nothing about the room the shell has.
++ *
++ * How it works here:
++ *   1. .shell declares itself a container named "shell".
++ *   2. "@container shell (...)" checks the width of .shell, not of the window.
++ *   3. The rules inside can style elements within .shell, but not .shell itself.
++ *
++ * To try it: resize a split pane (or set a width on .shell in DevTools) and
++ * watch the layout change at 720px while the window stays the same size.
++ */
+ .shell {
+-  container-type: inline-size;
++  /* Shorthand for "container-name: shell; container-type: inline-size".
++     inline-size means only the width can be queried. It also means .shell
++     cannot take its width from its content, so its parent must give it one. */
++  container: shell / inline-size;
+ }
+ 
++/* Default: narrow layout, a single column. */
+ .shell__body {
+   padding: 16px;
+ }
+ 
+-@container (min-width: 720px) {
++/* Wide layout: applies when .shell (not the window) is at least 720px wide. */
++@container shell (min-width: 720px) {
+   .shell__body {
+     display: grid;
+-    grid-template-columns: 240px 1fr;
++    grid-template-columns: 240px 1fr; /* sidebar, then main content */
+     padding: 24px;
+   }
+ }

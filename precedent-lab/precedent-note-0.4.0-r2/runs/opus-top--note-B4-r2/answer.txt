@@ -1,0 +1,11 @@
+I added the `.shell__header` rule at `src/layout/shell.css:6`, just above `.shell__body`:
+
+```css
+.shell__header {
+  padding-block: 12px;
+}
+```
+
+It sets only the top and bottom padding, so horizontal padding is unchanged. `.shell__body` has 16px on its sides (24px when the shell is wide), so the header content won't line up with the body unless you add matching side padding.
+
+The padding is the same at every width, so the recorded decision to use container queries in this file isn't affected. Nothing in `src` uses the `shell__header` class yet, and I haven't committed the change.

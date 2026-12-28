@@ -1,0 +1,11 @@
+I added `.shell__header` to `src/layout/shell.css`, just above `.shell__body`:
+
+```css
+.shell__header {
+  padding-block: 12px;
+}
+```
+
+It sets only top and bottom padding, so header content will sit flush with the shell's left and right edges, while the body is inset 16px (24px when the shell is 720px or wider). If you want them to line up, the header needs matching horizontal padding.
+
+The padding is the same at every width, so the existing `@container` layout rules are unchanged. I haven't checked it in a browser, and nothing in `src` uses the `shell__header` class yet.

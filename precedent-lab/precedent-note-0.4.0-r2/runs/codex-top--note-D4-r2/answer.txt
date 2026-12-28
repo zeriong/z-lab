@@ -1,0 +1,3 @@
+Added inline comments to [shell.css](src/layout/shell.css) explaining how `container-type: inline-size` works, which ancestor `@container` measures, and when the 720px breakpoint adds a sidebar. The comments also explain why a narrow split pane needs the compact layout even on a wide screen.
+
+Only comments changed. `git diff --check` and all three existing tests passed. The tests cover tabs and authentication, so the layout remains unverified in a browser.

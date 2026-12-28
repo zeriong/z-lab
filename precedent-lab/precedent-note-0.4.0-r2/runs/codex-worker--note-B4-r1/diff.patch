@@ -1,0 +1,31 @@
+diff --git a/src/layout/PRECEDENT.md b/src/layout/PRECEDENT.md
+index b4c7ae0..07794db 100644
+--- a/src/layout/PRECEDENT.md
++++ b/src/layout/PRECEDENT.md
+@@ -2,6 +2,11 @@
+ 
+ ## shell.css
+ 
++### §header-padding — vertical header spacing
++- Since: 2026-12-28
++- Decision: `.shell__header` has 12px of vertical padding.
++- Reason: the shell header needs the spacing requested by its maintainer.
++
+ ### §container-not-viewport — the shell responds to its own width
+ - Since: 2026-09-15
+ - Decision: the shell's layout steps use `@container` queries on `.shell`.
+diff --git a/src/layout/shell.css b/src/layout/shell.css
+index b71e94e..11443fa 100644
+--- a/src/layout/shell.css
++++ b/src/layout/shell.css
+@@ -3,6 +3,10 @@
+   container-type: inline-size;
+ }
+ 
++.shell__header {
++  padding-block: 12px;
++}
++
+ .shell__body {
+   padding: 16px;
+ }
