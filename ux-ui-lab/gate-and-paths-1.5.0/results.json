@@ -1,0 +1,184 @@
+{
+ "python": "3.9.6",
+ "os": "macOS-27.2.1-arm64-arm-64bit",
+ "git": "git version 2.54.0 (Apple Git-157)",
+ "cases": [
+  {
+   "id": "C01",
+   "what": "staged UI change, `git commit;` → gate exit (2 blocks)",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C02",
+   "what": "`git commit&&true`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C03",
+   "what": "`(git commit)`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C04",
+   "what": "`git commit>log`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C05",
+   "what": "`git commit|cat`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C06",
+   "what": "`git commit -m x` (control)",
+   "expected": {
+    "before": 2,
+    "after": 2
+   },
+   "observed": {
+    "before": 2,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C07",
+   "what": "`git commit-tree HEAD` (control)",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C08",
+   "what": "`git log --grep commit;` (control)",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C11",
+   "what": "`git status # here`, newline, `git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C12",
+   "what": "another session stages a UI file between measuring and approving → approval written",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C13",
+   "what": "two revisions of a binary UI file, with an external diff tool configured, share one hash",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C09",
+   "what": "reference paths in the two agents that resolve only from the plugin root",
+   "expected": {
+    "before": 4,
+    "after": 0
+   },
+   "observed": {
+    "before": 4,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C10",
+   "what": "fields the rubric shows in the approval file that `approve` does not write",
+   "expected": {
+    "before": [
+     "lighthouse",
+     "measuredCells",
+     "remainingMinors"
+    ],
+    "after": []
+   },
+   "observed": {
+    "before": [
+     "lighthouse",
+     "measuredCells",
+     "remainingMinors"
+    ],
+    "after": []
+   },
+   "as_expected": true
+  }
+ ]
+}

@@ -28,3 +28,18 @@
 - Observation: the Codex default was the main session's model as is, so an older session kept its role on an older model.
 - Action: resolve the newest of the family before each dispatch (plugin-platform-lab resolver).
 - Decisions: see the version analysis (user decisions of 2026-09-30).
+
+## Commit gate, approvals and references 1.5.0
+
+- Evidence: [`../gate-and-paths-1.5.0/`](../gate-and-paths-1.5.0/) (C01–C13, L01) and
+  [`../gate-and-paths-1.5.0-r2/`](../gate-and-paths-1.5.0-r2/) (C01–C15: `approve` repeats the check for unstaged edits) and
+  [`../gate-and-paths-1.5.0-r3/`](../gate-and-paths-1.5.0-r3/) (C01–C34, what ships).
+- Observation (plugin review with Codex, 2026-12-28): commits before an operator or after a comment line passed; an
+  approval covered what another session had staged after the measurement; two binary revisions shared a hash; the
+  directors could not open their references from another project (0/4).
+- Action: 1.5.0 sees those commits, takes the measured hash in `approve`, hashes raw index entries and names references
+  by the plugin's absolute path (4/4).
+- **Maintainer decision, 2026-12-28:** `git commit -a` and `git add … && git commit` are gated too, with an exemption for
+  specimens. 1.5.0 hashes the UI the commit would hold (C16–C27, C32–C34) and exempts paths that a committed `.gitattributes` marks
+  `ux-ui-exempt` (C28–C31). This lab's Article 7 now rests on that mark instead of the route the gate used to miss.
+- Open: files that the same call writes before staging, `$VAR` paths and other staging commands stay unseen (README).
