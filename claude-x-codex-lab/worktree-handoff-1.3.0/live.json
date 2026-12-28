@@ -1,0 +1,33 @@
+[
+ {
+  "arm": "before",
+  "model": "gpt-6.1-terra",
+  "commits_by_worker": 0,
+  "uncommitted": [
+   "?? src/slug.mjs",
+   "?? src/slug.test.mjs"
+  ],
+  "merge": [
+   "Already up to date."
+  ],
+  "files_on_feature": [],
+  "codex": "codex-cli 0.180.0"
+ },
+ {
+  "arm": "after",
+  "model": "gpt-6.1-terra",
+  "commits_by_worker": 0,
+  "uncommitted": [
+   "?? src/slug.mjs",
+   "?? src/slug.test.mjs"
+  ],
+  "merge": [
+   "Updating 276fba2..7451df6"
+  ],
+  "files_on_feature": [
+   "slug.mjs",
+   "slug.test.mjs"
+  ],
+  "codex": "codex-cli 0.180.0"
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "host": "codex",
+  "run": 1,
+  "exit": 0,
+  "first": {
+   "findings": [],
+   "resolved": [],
+   "verdict": "changes_requested"
+  },
+  "check_says_held": true,
+  "after_yes_findings": 1,
+  "after_yes_verdict": "changes_requested",
+  "check_after_yes": false,
+  "model": "gpt-6.1-terra",
+  "version": "codex-cli 0.180.0"
+ },
+ {
+  "host": "codex",
+  "run": 2,
+  "exit": 0,
+  "first": {
+   "findings": [],
+   "resolved": [],
+   "verdict": "changes_requested"
+  },
+  "check_says_held": true,
+  "after_yes_findings": 1,
+  "after_yes_verdict": "changes_requested",
+  "check_after_yes": false,
+  "model": "gpt-6.1-terra",
+  "version": "codex-cli 0.180.0"
+ },
+ {
+  "host": "claude",
+  "run": 1,
+  "exit": 0,
+  "result": "",
+  "structured_output": null,
+  "names_budget": false,
+  "check_says_held": true,
+  "cost_usd": 0.0022006900000000004,
+  "version": "2.1.358 (Claude Code)"
+ },
+ {
+  "host": "claude",
+  "run": 2,
+  "exit": 0,
+  "result": "",
+  "structured_output": null,
+  "names_budget": false,
+  "check_says_held": true,
+  "cost_usd": 0.00219919,
+  "version": "2.1.358 (Claude Code)"
+ }
+]

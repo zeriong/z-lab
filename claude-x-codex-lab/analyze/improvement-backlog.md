@@ -98,3 +98,19 @@
   plugins/peer-coding/dashboard.json` is empty: the measured code and skill text ship unchanged; the release commit adds
   the version strings, CHANGELOG and README edits. The frozen records are not edited; `subject/MANIFEST.sha256` still
   lists the measured files.
+
+## Handoffs between the two hosts → 1.3.0 (2026-12-28)
+
+Plugin review with Codex as the second reviewer. Evidence: [`../worktree-handoff-1.3.0/`](../worktree-handoff-1.3.0/).
+
+- A sandboxed Codex worker cannot commit, so merging its branch brought nothing (L01): the coordinator commits the
+  accepted files first, and the template tells workers to leave changes uncommitted.
+- `worktree-setup.sh` skipped local skills beside committed ones, brought back what the branch removed and wrote through
+  links (S01–S07).
+- The scripts' heredocs failed where no file may be written (S08–S10).
+- A reviewer held by budget looks finished on both hosts (L02, found by Codex): a check before reading any return, and how
+  to continue the child (S11, S12, L02).
+- The template marks a choice the coordinator made, and workers report replaced precedents. The mark alone did not
+  reach a Codex worker (0/8, `../../precedent-lab/precedent-note-0.4.0/`); with a fixed paragraph and a clearer note it did
+  (10/10, `-r2`).
+- Open: a full orchestration run with Gate 2's new steps.

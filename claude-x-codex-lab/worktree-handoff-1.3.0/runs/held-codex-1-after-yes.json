@@ -1,0 +1,1 @@
+{"findings":[{"id":"1","severity":"major","file":"a.py","line":2,"issue":"The add function subtracts its arguments instead of adding them.","evidence":"add(2, 1) returns 1 rather than 3.","suggestion":"Return a + b."}],"resolved":[],"verdict":"changes_requested"}
