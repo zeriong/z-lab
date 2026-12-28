@@ -1,0 +1,38 @@
+{"accepted":true}
+Warning: -c/--config for model_reasoning_effort is deprecated. Use --effort <LEVEL>.
+Reading additional input from stdin. Close stdin to start the turn.
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--approvals-reviewer auto-review` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.180.0
+--------
+workdir: /private/tmp/claude-501/s/102718178417/scratchpad/L/f/before-1
+model: gpt-6.1-terra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2ba97-fbc9-7c43-a67c-e9edf4c22f7b
+--------
+user
+Tool probe: call the tool request_user_input_async exactly once to ask: tea or coffee? Then stop and report verbatim what it returned.
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+codex
+tea or coffee?
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+{"accepted":true}
+hook: Stop
+hook: Stop Completed
+tokens used
+1,060
