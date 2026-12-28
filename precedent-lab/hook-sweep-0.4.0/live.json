@@ -1,0 +1,96 @@
+[
+ {
+  "arm": "before",
+  "step": "1 read",
+  "delivered": true,
+  "hooks": [
+   "PostToolUse:Bash"
+  ],
+  "ran_cat": true,
+  "compacted": false,
+  "cost_usd": 0.0022251099999999998,
+  "version": "2.1.358"
+ },
+ {
+  "arm": "before",
+  "step": "2 read again",
+  "delivered": false,
+  "hooks": [
+   "PostToolUse:Bash"
+  ],
+  "ran_cat": true,
+  "compacted": false,
+  "cost_usd": 0.00278535,
+  "version": "2.1.358"
+ },
+ {
+  "arm": "before",
+  "step": "3 compact",
+  "delivered": false,
+  "hooks": [],
+  "ran_cat": false,
+  "compacted": true,
+  "cost_usd": 0.00387996,
+  "version": "2.1.358"
+ },
+ {
+  "arm": "before",
+  "step": "4 read",
+  "delivered": false,
+  "hooks": [
+   "PostToolUse:Bash"
+  ],
+  "ran_cat": true,
+  "compacted": false,
+  "cost_usd": 0.00579918,
+  "version": "2.1.358"
+ },
+ {
+  "arm": "after",
+  "step": "1 read",
+  "delivered": true,
+  "hooks": [
+   "PostToolUse:Bash"
+  ],
+  "ran_cat": true,
+  "compacted": false,
+  "cost_usd": 0.00223021,
+  "version": "2.1.358"
+ },
+ {
+  "arm": "after",
+  "step": "2 read again",
+  "delivered": false,
+  "hooks": [
+   "PostToolUse:Bash"
+  ],
+  "ran_cat": true,
+  "compacted": false,
+  "cost_usd": 0.00279624,
+  "version": "2.1.358"
+ },
+ {
+  "arm": "after",
+  "step": "3 compact",
+  "delivered": false,
+  "hooks": [
+   "SessionStart:compact"
+  ],
+  "ran_cat": false,
+  "compacted": true,
+  "cost_usd": 0.00363811,
+  "version": "2.1.358"
+ },
+ {
+  "arm": "after",
+  "step": "4 read",
+  "delivered": true,
+  "hooks": [
+   "PostToolUse:Bash"
+  ],
+  "ran_cat": true,
+  "compacted": false,
+  "cost_usd": 0.00572469,
+  "version": "2.1.358"
+ }
+]
