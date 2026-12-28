@@ -1,0 +1,163 @@
+{
+ "python": "3.9.6",
+ "os": "macOS-27.2.1-arm64-arm-64bit",
+ "git": "git version 2.54.0 (Apple Git-157)",
+ "cases": [
+  {
+   "id": "G01",
+   "what": "a clean commit on the branch and an unstaged `fetch(` in a component → exit",
+   "expected": {
+    "before": 0,
+    "after": 1
+   },
+   "observed": {
+    "before": 0,
+    "after": 1
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G02",
+   "what": "the same with the change staged → exit",
+   "expected": {
+    "before": 0,
+    "after": 1
+   },
+   "observed": {
+    "before": 0,
+    "after": 1
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G03",
+   "what": "the same with the file untracked → exit",
+   "expected": {
+    "before": 0,
+    "after": 1
+   },
+   "observed": {
+    "before": 0,
+    "after": 1
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G04",
+   "what": "the violation committed on the branch (control) → exit",
+   "expected": {
+    "before": 1,
+    "after": 1
+   },
+   "observed": {
+    "before": 1,
+    "after": 1
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G05",
+   "what": "270 code lines and 5 indented comment lines, cap 270 → exit",
+   "expected": {
+    "before": 1,
+    "after": 0
+   },
+   "observed": {
+    "before": 1,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G06",
+   "what": "`--rule=file-length-cap` with a layer violation → exit",
+   "expected": {
+    "before": 1,
+    "after": 0
+   },
+   "observed": {
+    "before": 1,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G07",
+   "what": "`--rule=typo` → exit",
+   "expected": {
+    "before": 1,
+    "after": 2
+   },
+   "observed": {
+    "before": 1,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G08",
+   "what": "no common commit with the base ref → exit",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G10",
+   "what": "the violation is committed and the base ref does not exist → exit",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G11",
+   "what": "`--rule='layer-separation file-length-cap'` with a layer violation → exit",
+   "expected": {
+    "before": 1,
+    "after": 2
+   },
+   "observed": {
+    "before": 1,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G12",
+   "what": "as G10 with `--local`, which asks for uncommitted changes only → exit",
+   "expected": {
+    "before": 2,
+    "after": 0
+   },
+   "observed": {
+    "before": 2,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "G09",
+   "what": "no warnings, yet an empty `WARN:` line is printed",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  }
+ ]
+}
