@@ -1,0 +1,142 @@
+{
+ "python": "3.9.6",
+ "os": "macOS-27.2.1-arm64-arm-64bit",
+ "git": "git version 2.54.0 (Apple Git-157)",
+ "cases": [
+  {
+   "id": "D12",
+   "what": "Claude: another project's install listed before the user's",
+   "expected": {
+    "before": [
+     "away"
+    ],
+    "after": [
+     "user"
+    ]
+   },
+   "observed": {
+    "before": [
+     "away"
+    ],
+    "after": [
+     "user"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "D13",
+   "what": "Claude: only another project's install",
+   "expected": {
+    "before": [
+     "away"
+    ],
+    "after": []
+   },
+   "observed": {
+    "before": [
+     "away"
+    ],
+    "after": []
+   },
+   "as_expected": true
+  },
+  {
+   "id": "D14",
+   "what": "Claude: an outer project's install listed before the inner one's",
+   "expected": {
+    "before": [
+     "outer"
+    ],
+    "after": [
+     "inner"
+    ]
+   },
+   "observed": {
+    "before": [
+     "outer"
+    ],
+    "after": [
+     "inner"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "D15",
+   "what": "Claude: only the user's install (control)",
+   "expected": {
+    "before": [
+     "user"
+    ],
+    "after": [
+     "user"
+    ]
+   },
+   "observed": {
+    "before": [
+     "user"
+    ],
+    "after": [
+     "user"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "D16",
+   "what": "Codex: the plugin table's header carries a comment",
+   "expected": {
+    "before": [],
+    "after": [
+     "on"
+    ]
+   },
+   "observed": {
+    "before": [],
+    "after": [
+     "on"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "D17",
+   "what": "Codex: a plain header (control)",
+   "expected": {
+    "before": [
+     "on"
+    ],
+    "after": [
+     "on"
+    ]
+   },
+   "observed": {
+    "before": [
+     "on"
+    ],
+    "after": [
+     "on"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "D18",
+   "what": "Codex: the plugin table's name in single quotes",
+   "expected": {
+    "before": [],
+    "after": [
+     "on"
+    ]
+   },
+   "observed": {
+    "before": [],
+    "after": [
+     "on"
+    ]
+   },
+   "as_expected": true
+  }
+ ]
+}
