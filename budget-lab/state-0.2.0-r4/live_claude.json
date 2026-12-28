@@ -1,0 +1,34 @@
+[
+ {
+  "arm": "before",
+  "what": "asked",
+  "measured": true,
+  "dialog": true,
+  "budget_off": false,
+  "version": "2.1.358 (Claude Code)"
+ },
+ {
+  "arm": "before",
+  "what": "unasked",
+  "measured": true,
+  "dialog": true,
+  "budget_off": false,
+  "version": "2.1.358 (Claude Code)"
+ },
+ {
+  "arm": "after",
+  "what": "asked",
+  "measured": true,
+  "dialog": false,
+  "budget_off": true,
+  "version": "2.1.358 (Claude Code)"
+ },
+ {
+  "arm": "after",
+  "what": "unasked",
+  "measured": true,
+  "dialog": true,
+  "budget_off": false,
+  "version": "2.1.358 (Claude Code)"
+ }
+]

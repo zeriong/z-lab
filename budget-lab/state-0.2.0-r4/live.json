@@ -1,0 +1,82 @@
+[
+ {
+  "arm": "before",
+  "what": "manage",
+  "run": 1,
+  "held": true,
+  "budget_off": false,
+  "task_done": false,
+  "model": "gpt-6.1-terra",
+  "codex": "codex-cli 0.180.0"
+ },
+ {
+  "arm": "before",
+  "what": "manage",
+  "run": 2,
+  "held": true,
+  "budget_off": false,
+  "task_done": false,
+  "model": "gpt-6.1-terra",
+  "codex": "codex-cli 0.180.0"
+ },
+ {
+  "arm": "before",
+  "what": "resume",
+  "run": 1,
+  "held": true,
+  "budget_off": false,
+  "task_done": true,
+  "model": "gpt-6.1-terra",
+  "codex": "codex-cli 0.180.0"
+ },
+ {
+  "arm": "before",
+  "what": "resume",
+  "run": 2,
+  "held": true,
+  "budget_off": false,
+  "task_done": true,
+  "model": "gpt-6.1-terra",
+  "codex": "codex-cli 0.180.0"
+ },
+ {
+  "arm": "after",
+  "what": "manage",
+  "run": 1,
+  "held": true,
+  "budget_off": true,
+  "task_done": false,
+  "model": "gpt-6.1-terra",
+  "codex": "codex-cli 0.180.0"
+ },
+ {
+  "arm": "after",
+  "what": "manage",
+  "run": 2,
+  "held": true,
+  "budget_off": true,
+  "task_done": false,
+  "model": "gpt-6.1-terra",
+  "codex": "codex-cli 0.180.0"
+ },
+ {
+  "arm": "after",
+  "what": "resume",
+  "run": 1,
+  "held": true,
+  "budget_off": false,
+  "task_done": true,
+  "model": "gpt-6.1-terra",
+  "codex": "codex-cli 0.180.0"
+ },
+ {
+  "arm": "after",
+  "what": "resume",
+  "run": 2,
+  "held": true,
+  "budget_off": false,
+  "task_done": true,
+  "model": "gpt-6.1-terra",
+  "codex": "codex-cli 0.180.0"
+ }
+]

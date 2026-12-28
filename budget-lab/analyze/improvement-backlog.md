@@ -22,9 +22,11 @@ Observations → diagnosis → change, across versions. Each row names its evide
 | 3 | codex-gate B03: free-hands 0.3.0's stop guard kept the gated Codex turn going to `max_iterations` | free-hands 0.4.0's stop guard stands aside too | measured: run-0.1.0 R07, r2 R12 |
 | 4 | codex-gate B01: a fresh Codex session's own rollout has no rate-limit record before its first call | Read the newest record among the session's rollout and the 20 most recent beside it | measured: codex-gate r2 B04, run-0.1.0 R06 |
 | 5 | run-0.1.0 R08: Codex's `resets_at` moved by one second between records; the session was asked again after 예 | An acknowledgement matches a window within 600 s on both hosts | measured: run-0.1.0-r2 R10–R12 |
+| 6 | Plugin review with Codex, 2026-12-28: the Codex gate kept its question open after budget was off, the window reset, the threshold rose or usage fell, and read expired windows as current | 0.2.0: the prompt hook compares the open question with the newest reading; records of other windows and expired ones are skipped | measured: state-0.2.0-r4 W01–W09, W12 |
+| 7 | The same review: turning budget off needed a yes to more spending first | 0.2.0: the user's own prompt allows only the change it asks for, on both hosts; also with a Korean particle. Three candidates were dropped on the way (state-0.2.0: any budget command; -r2: "budget를" not understood on Codex; -r3: "clear the terminal" counted) | measured: state-0.2.0-r4 W10, W11, W13–W25, L01 (Codex live), L02 (Claude Code live) |
 
 ## Not acted on
 
 | # | Observation | Judgment |
 |---|---|---|
-| 6 | A turn can pass the threshold before Claude Code's next report (session.measure fires after a turn or a whole-point move) | Not measured; documented in the README |
+| 8 | A turn can pass the threshold before Claude Code's next report (session.measure fires after a turn or a whole-point move) | Not measured; documented in the README |
