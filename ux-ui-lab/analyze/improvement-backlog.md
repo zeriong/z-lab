@@ -43,3 +43,15 @@
   specimens. 1.5.0 hashes the UI the commit would hold (C16–C27, C32–C34) and exempts paths that a committed `.gitattributes` marks
   `ux-ui-exempt` (C28–C31). This lab's Article 7 now rests on that mark instead of the route the gate used to miss.
 - Open: files that the same call writes before staging, `$VAR` paths and other staging commands stay unseen (README).
+
+## Art directors on Sonnet and Terra at `medium` 1.6.0
+
+- **Maintainer decision, 2026-12-29:** both art directors review with the newest Sonnet (Claude Code) or Terra (Codex) at `medium`
+  effort. Until 1.5.0: Opus, and on Codex the main session's family and effort. Read as one director per host, not two per render.
+- Evidence that the files bring it about: [`../director-model-1.6.0/`](../director-model-1.6.0/) (E01–E07, S01–S03, X01–X03),
+  [`-r2`](../director-model-1.6.0-r2/) (M01–M05) and [`-r3`](../director-model-1.6.0-r3/) (S01, S02, S04, S05, the text that ships).
+- Known limit: a main session on an older Sonnet takes the director along (M01); the skill reports it (S04). It held for Opus before (M03).
+- Not measured: review quality against Opus. To measure it, run both on the same captures with counted planted defects.
+- Open: Codex 0.180.0 deprecates `-c model_reasoning_effort` in favour of `--effort`. The adapter keeps the old form, which still works
+  and also runs on the older versions that the README allows (0.158.0 and later).
+- Open (peer-coding, not this series): its CLAUDE.md and Claude Code host reference still say that subagents have no effort setting.
