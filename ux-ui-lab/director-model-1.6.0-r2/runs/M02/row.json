@@ -1,0 +1,34 @@
+{
+ "case": "M02",
+ "main": "claude-opus-5-5",
+ "arm": "after",
+ "exit": 0,
+ "main_effort": [
+  "high"
+ ],
+ "director": [
+  "ux-ui:ux-ui-art-director"
+ ],
+ "director_effort": [
+  "medium"
+ ],
+ "director_model": [
+  "claude-sonnet-5-6"
+ ],
+ "agent_call_keys": [
+  [
+   "description",
+   "prompt",
+   "subagent_type"
+  ]
+ ],
+ "resolver": [],
+ "png_opened": false,
+ "final": "The agent's reply:\n\nfirst line",
+ "model_usage": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-6"
+ ],
+ "cost_usd": 0.0982372,
+ "version": "2.1.358"
+}
