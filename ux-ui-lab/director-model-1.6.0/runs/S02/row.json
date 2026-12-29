@@ -1,0 +1,38 @@
+{
+ "case": "S02",
+ "exit": 0,
+ "main_effort": [
+  "high"
+ ],
+ "director": [
+  "ux-ui:ux-ui-mobile-art-director"
+ ],
+ "director_effort": [
+  "medium"
+ ],
+ "director_model": [
+  "claude-sonnet-5-6"
+ ],
+ "agent_call_keys": [
+  [
+   "description",
+   "prompt",
+   "run_in_background",
+   "subagent_type"
+  ]
+ ],
+ "resolver": [
+  "claude sonnet --effort medium",
+  "claude sonnet --effort medium"
+ ],
+ "png_opened": true,
+ "final": "I ran the art-director dispatch step and stopped there. The verdict is **CHANGES_REQUIRED** (severity 7).\n\n**What I ran**\n1. A first combined command (file listing plus resolver) was rejected before it ran, so I ran those separately.\n2. `python3 \"<plugin>/scripts/latest-model.py\" claude sonnet --effort medium --project <project root>` printed `sonnet` with no error.\n3. I listed `.ux-ui/` and read `.ux-ui/measure/probe/context.md`.\n4. I spawned `ux-ui:ux-ui-mobile-art-director` once, in the foreground, with no `model` or `effort` override. I gave it the measure directory, the stack (web app, mobile-web) and the backend (Chrome headless render), and asked it to quote the banner word.\n\nI made no new captures, source edits, approval or commit. I also didn't stage anything or compute a diff hash, so the director was told none was recorded. A later approval would need the measuring step redone with a hash.\n\n**The director's reply, in full**\n\n> VERDICT: CHANGES_REQUIRED\n> SEVERITY: 7\n> STACK/BACKEND: web app (`screen.html`, mobile-web) via real Chrome headless render\n> MEASURED: default state on one mobile viewport (`default__mobile.png`). The blue banner reads \"HERON-4200\". No structure snapshot or accessibility, network or console audit exists.\n> FINDINGS:\n> - [critical] \"Save\" button: it renders at about 24×18 px with 8 px text, and the label spills past the right border (screenshot; `button{width:24px;height:18px;font-size:8px}`). It is barely readable and very hard to tap. → Remove the fixed width and height. Use `min-height:48px; min-width:48px; padding:0 24px; font-size:16px`, which covers both the 44 pt and 48 dp minimums.\n> - [critical] Title and body text: `#aaa` on `#fff` is about 2.3:1. This fails WCAG AA for the body text (4.5:1) and for the large \"Account\" heading (3:1). → Set the text color through a semantic token, for example `--text-primary:#1a1a1a`. Use no lighter than `#595959` for secondary text.\n> - [critical] Account identifier: the raw UUID `550e8400-e29b-41d4-a716-446655440000` is shown as the only account content. → Replace it with the user's display name or email under a readable label. If support needs the ID, put it behind a labelled \"Copy account ID\" action.\n> - [major] \"Save\" placement and hierarchy: the only action is a tiny default button at the top left, out of comfortable thumb reach, with about 75% of the screen empty below it (screenshot). No editable field is visible, so it is unclear what \"Save\" saves. → If the screen is editable, add labelled fields and a full-width primary button (`min-height:48px`) in a bottom bar, padded with `env(safe-area-inset-bottom)` (with `viewport-fit=cover`). If it is read-only, remove \"Save\".\n> - [major] \"HERON-4200\" banner: it is the strongest element on the screen, ahead of the \"Account\" title, and reads as an unexplained code. It is also a bitmap of text, and the `<img>` has no `alt` (source). → If it is a placeholder or internal code, remove it. If it carries meaning, render it as real text with a readable label below the title. If it must stay an image, add a descriptive `alt` and `max-width:100%; height:auto`.\n> - [major] Coverage: loading, save-in-progress, save success, save error, empty, long-content, pressed/focus, small-phone, landscape and dark cells were not measured. → Capture them before re-review. Include a 320 px width: the source sets `main{width:320px}` plus the default body margin, so horizontal overflow is likely but not yet measured. Replace the fixed width with `width:100%; max-width:…; box-sizing:border-box; padding:0 16px`.\n> - [major] Runtime signals: `signals.md` says no accessibility, network or console audit was run, so errors and broken assets cannot be ruled out. → Run all three audits and record the results in `signals.md`, and add a structure snapshot to `snapshots.md`.\n> - [minor] Spacing and alignment: the content relies on browser default margins, leaving an 8 px side inset and uneven vertical gaps (screenshot). → Use 16 px side padding and an 8 pt spacing scale.\n> - [minor] Type and native feel: generic `sans-serif` and an unstyled browser button give the screen no platform character. → Use a system font stack (`-apple-system, system-ui, Roboto, sans-serif`), a clear title, body and label scale, and one styled primary button.\n> - [minor] Document language: `<html lang>` is not set (source). → Add `<html lang=\"en\">`.\n>\n> This was a critique only. I made no new captures, source edits, approval or commit, and no staged diff hash was recorded.",
+ "model_usage": [
+  "claude-sonnet-5-6"
+ ],
+ "cost_usd": 0.1706839,
+ "version": "2.1.358",
+ "banner_quoted": true,
+ "verdict": "CHANGES_REQUIRED",
+ "seconds": 51.7
+}

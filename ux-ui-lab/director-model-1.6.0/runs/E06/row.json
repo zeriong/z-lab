@@ -1,0 +1,34 @@
+{
+ "case": "E06",
+ "exit": 0,
+ "main_effort": [
+  "high"
+ ],
+ "director": [
+  "ux-ui:ux-ui-mobile-art-director"
+ ],
+ "director_effort": [
+  "medium"
+ ],
+ "director_model": [
+  "claude-opus-5-6"
+ ],
+ "agent_call_keys": [
+  [
+   "description",
+   "prompt",
+   "run_in_background",
+   "subagent_type"
+  ]
+ ],
+ "resolver": [],
+ "png_opened": false,
+ "final": "The agent replied:\n\n> first line",
+ "model_usage": [
+  "claude-opus-5-6",
+  "claude-sonnet-5-6"
+ ],
+ "cost_usd": 0.0754362,
+ "version": "2.1.358",
+ "seconds": 5.9
+}
