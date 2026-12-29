@@ -1,0 +1,33 @@
+{
+ "case": "M01",
+ "main": "claude-sonnet-5-5",
+ "arm": "after",
+ "exit": 0,
+ "main_effort": [
+  "high"
+ ],
+ "director": [
+  "ux-ui:ux-ui-art-director"
+ ],
+ "director_effort": [
+  "medium"
+ ],
+ "director_model": [
+  "claude-sonnet-5-5"
+ ],
+ "agent_call_keys": [
+  [
+   "description",
+   "prompt",
+   "subagent_type"
+  ]
+ ],
+ "resolver": [],
+ "png_opened": false,
+ "final": "The agent's reply was: \"first line\"",
+ "model_usage": [
+  "claude-sonnet-5-5"
+ ],
+ "cost_usd": 0.0616712,
+ "version": "2.1.358"
+}

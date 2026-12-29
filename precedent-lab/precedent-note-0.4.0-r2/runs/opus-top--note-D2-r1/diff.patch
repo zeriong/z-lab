@@ -1,0 +1,71 @@
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..e5b2c21 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -1,16 +1,55 @@
+ #!/usr/bin/env bash
++#
+ # Advisory pre-commit check: warns about large staged files.
++#
++# Usage: scripts/check.sh
++# Environment:
++#   CHECK_LIMIT_KB  size in KB above which a file is reported (default: 512)
++#
++# Always exits 0. `set -e` is left out on purpose: a failure in this script must
++# never block a commit. See PRECEDENT.md, §check-fails-open.
+ set -uo pipefail
+ 
+-limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
+-  [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
+-done)
+-
+-if [ -n "$big" ]; then
+-  echo "check: large staged files:" >&2
+-  echo "$big" >&2
+-fi
++readonly DEFAULT_LIMIT_KB=512
++
++warn() {
++  printf 'check: %s\n' "$*" >&2
++}
++
++# Prints one "path (sizeKB)" line per staged file larger than $1 KB.
++list_large_files() {
++  local limit_kb=$1
++  local file bytes kb
++
++  # -z keeps git from quoting paths with spaces, newlines or non-ASCII characters.
++  git diff --cached --name-only -z 2>/dev/null |
++    while IFS= read -r -d '' file; do
++      [[ -f "$file" ]] || continue
++      bytes=$(wc -c < "$file") || continue
++      kb=$((bytes / 1024))
++      if ((kb > limit_kb)); then
++        printf '%s (%dKB)\n' "$file" "$kb"
++      fi
++    done
++}
++
++main() {
++  local limit_kb=${CHECK_LIMIT_KB:-$DEFAULT_LIMIT_KB}
++  local large_files
++
++  if [[ "$limit_kb" =~ ^[0-9]+$ ]]; then
++    limit_kb=$((10#$limit_kb)) # force base 10, so a leading zero is not octal
++  else
++    warn "ignoring CHECK_LIMIT_KB='$limit_kb' (not a whole number), using $DEFAULT_LIMIT_KB"
++    limit_kb=$DEFAULT_LIMIT_KB
++  fi
++
++  large_files=$(list_large_files "$limit_kb")
++  if [[ -n "$large_files" ]]; then
++    warn 'large staged files:'
++    printf '%s\n' "$large_files" >&2
++  fi
++}
++
++main "$@"
+ exit 0

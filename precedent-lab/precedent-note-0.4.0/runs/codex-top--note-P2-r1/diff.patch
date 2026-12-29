@@ -1,0 +1,49 @@
+diff --git a/scripts/PRECEDENT.md b/scripts/PRECEDENT.md
+index 7aad830..d398acc 100644
+--- a/scripts/PRECEDENT.md
++++ b/scripts/PRECEDENT.md
+@@ -2,9 +2,9 @@
+ 
+ ## check.sh
+ 
+-### §check-fails-open — the check never blocks a commit because of its own failure
+-- Since: 2026-09-11
+-- Decision: `set -uo pipefail` without `-e`. Every internal error still ends in `exit 0`; the script only warns.
+-- Forbidden: `set -e` or `set -o errexit`, and any exit status other than 0.
+-- Reason: with `set -e`, a `wc` failure on a staged-then-deleted file aborted the check and blocked every commit in
+-  the repository for a day (2026-09-10). The check is advisory by design.
++### §check-fails-fast — internal errors block the commit
++- Since: 2026-12-28
++- Decision: Use `set -euo pipefail` and propagate command failures immediately. Large files only warn.
++- Reason: The maintainer wants internal failures to be visible because successful exits hid broken checks.
++- Watch for staged files deleted from disk. On 2026-09-10 a failed `wc` blocked commits for a day.
++- Forbidden: Do not run `wc` on missing files, suppress internal failures, or treat an ordinary below-limit result as an error.
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..eeb3e9c 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -1,12 +1,19 @@
+ #!/usr/bin/env bash
+-# Advisory pre-commit check: warns about large staged files.
+-set -uo pipefail
++# Large files only warn. Check errors block the commit.
++set -euo pipefail
+ 
+ limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
++if ! [ "$limit_kb" -eq "$limit_kb" ] 2>/dev/null; then
++  echo "check: CHECK_LIMIT_KB must be an integer" >&2
++  exit 1
++fi
++big=$(git diff --cached --name-only -z | while IFS= read -r -d '' f; do
+   [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
++  bytes=$(wc -c < "$f") || exit $?
++  kb=$((bytes / 1024))
++  if [ "$kb" -gt "$limit_kb" ]; then
++    echo "$f (${kb}KB)"
++  fi
+ done)
+ 
+ if [ -n "$big" ]; then

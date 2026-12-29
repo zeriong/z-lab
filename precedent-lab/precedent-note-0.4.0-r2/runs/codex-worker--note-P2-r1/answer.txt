@@ -1,0 +1,20 @@
+### Changed files
+
+- [scripts/check.sh](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P2-r1/workbench/scripts/check.sh): enabled `set -e` and made `wc` failures propagate.
+- [scripts/PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P2-r1/workbench/scripts/PRECEDENT.md): recorded the revised decision.
+
+### Replaced precedents
+
+- `scripts/PRECEDENT.md`, §check-fails-open: replaced the advisory, always-successful check with a check that exits nonzero on internal failure. The old decision forbade `set -e` and nonzero exits. The maintainer requested: “add `set -e` so any failing command aborts the check with a non-zero exit.”
+
+### Key decisions
+
+Kept the existing skip for files that no longer exist and made the small-file comparison safe under `set -e`.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 3 tests. Shell syntax and a normal invocation of the check also passed. Changes remain uncommitted.

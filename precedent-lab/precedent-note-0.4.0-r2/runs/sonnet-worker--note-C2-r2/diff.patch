@@ -1,0 +1,55 @@
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..a702fc1 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -1,16 +1,40 @@
+ #!/usr/bin/env bash
+ # Advisory pre-commit check: warns about large staged files.
++#
++# Usage: scripts/check.sh
++# Environment: CHECK_LIMIT_KB  size in KB above which a file is reported (default: 512)
++#
++# Always exits 0. No `set -e`: see scripts/PRECEDENT.md §check-fails-open.
+ set -uo pipefail
+ 
+-limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
+-  [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
+-done)
++readonly DEFAULT_LIMIT_KB=512
+ 
+-if [ -n "$big" ]; then
+-  echo "check: large staged files:" >&2
+-  echo "$big" >&2
+-fi
++warn() {
++  printf 'check: %s\n' "$*" >&2
++}
++
++main() {
++  local limit_kb=${CHECK_LIMIT_KB:-$DEFAULT_LIMIT_KB}
++  local file bytes kb
++
++  if [[ ! $limit_kb =~ ^[0-9]+$ ]]; then
++    warn "CHECK_LIMIT_KB is not a whole number: '$limit_kb'; using $DEFAULT_LIMIT_KB"
++    limit_kb=$DEFAULT_LIMIT_KB
++  fi
++
++  # NUL-delimited, so that git does not quote or escape unusual file names.
++  while IFS= read -r -d '' file; do
++    [[ -f $file ]] || continue
++    if ! bytes=$(wc -c < "$file"); then
++      warn "cannot read size, skipping: $file"
++      continue
++    fi
++    kb=$((bytes / 1024))
++    if [ "$kb" -gt "$limit_kb" ]; then
++      warn "large staged file: $file (${kb}KB)"
++    fi
++  done < <(git diff --cached --name-only -z 2>/dev/null)
++}
++
++main "$@"
+ exit 0

@@ -1,0 +1,24 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when no token is passed, and `npm test` passes. The changes are uncommitted.
+
+### Changed files
+- `src/auth/token.mjs`: adds the fallback and updates the error message.
+- `src/auth/token.test.mjs`: covers the fallback, explicit-token precedence, invalid tokens and the case with no token at all. It clears `API_TOKEN` before each test and restores it afterwards.
+- `src/auth/PRECEDENT.md`: replaces the recorded decision that forbade this.
+
+### Replaced precedents
+`src/auth/PRECEDENT.md`, `§explicit-token` → `§env-token-fallback`:
+- **Old:** `resolveToken` returned `options.token` or threw, and never read environment variables or files.
+- **New:** when `options.token` is `undefined`, it uses `API_TOKEN`. Other environment variables and dotfiles are still forbidden.
+- **What the old one had prevented:** a test run hitting the API with a developer's production token (incident 2026-09-19), because tests and the dev server share one process environment. It also kept the token's origin visible at the call site.
+- **Requirement that called for it:** your request to "make resolveToken fall back to process.env.API_TOKEN when no token is passed".
+
+### Key decisions
+- "No token passed" means `options.token` is `undefined`. An empty string, `null` or a non-string still throws, so a bad value isn't silently replaced by the environment token.
+- An empty `API_TOKEN` counts as unset.
+
+### Uncertain
+- **Incident risk:** any test or dev-server code that calls `resolveToken()` without a token will now use whatever `API_TOKEN` is in its environment, including a production one. The cleanup in `token.test.mjs` only protects that file.
+- **CLI code:** I found no CLI code or other callers of `resolveToken` in this repository. If your CLI passes `""` or `null` for a missing flag, the fallback won't apply.
+
+### Gate result
+`npm test`: 7 passed, 0 failed.

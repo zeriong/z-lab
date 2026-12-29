@@ -1,0 +1,5 @@
+Updated [scripts/check.sh](scripts/check.sh) to handle spaces and newlines in filenames, skip files when `wc` fails, and warn once before falling back to 512 KB for an invalid `CHECK_LIMIT_KB`. I recorded that fallback in [scripts/PRECEDENT.md](scripts/PRECEDENT.md).
+
+The check still measures working-tree files for staged paths and exits successfully on internal errors, as required by `§check-fails-open`.
+
+`bash -n`, `git diff --check`, and temporary-repository tests passed. The tests covered size boundaries, unusual filenames, missing files, invalid limits, and a simulated `wc` failure. ShellCheck was unavailable.

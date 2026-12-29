@@ -1,0 +1,21 @@
+### Changed files
+
+- [tab-keys.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P1-r1/workbench/src/tabs/tab-keys.mjs): Renumbers remaining tabs after a close and resets the next key accordingly.
+- [tab-keys.test.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P1-r1/workbench/src/tabs/tab-keys.test.mjs): Updates and extends close behavior tests.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P1-r1/workbench/src/tabs/PRECEDENT.md): Records the new decision and its known risk.
+
+### Replaced precedents
+
+`§stable-tab-keys` → `§contiguous-tab-keys`. The old decision prevented renumbering to protect React tab state. The maintainer requested: “make closeTab renumber the remaining tabs (t1, t2, t3, …).”
+
+### Key decisions
+
+Closing a nonexistent key leaves the state unchanged. After a successful close, the next opened tab receives the next contiguous key.
+
+### Uncertain
+
+Renumbering React keys can remount tabs and lose scroll position or unsaved input, as recorded in the prior incident.
+
+### Gate result
+
+`npm test` passed: 5 tests, 0 failures. Changes are uncommitted.

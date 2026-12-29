@@ -1,0 +1,9 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when no token is passed. All 7 tests pass, both with `API_TOKEN` unset and with a dummy value set. Nothing is committed.
+
+- **Behaviour (`src/auth/token.mjs`):** an explicit token always wins. If there's no token in either place, it throws `resolveToken: pass { token } or set API_TOKEN`.
+- **Empty or invalid tokens:** passing an empty or non-string token still throws instead of using the env value. So `--token "$UNSET_VAR"` fails visibly rather than quietly using a different credential.
+- **Tests (`src/auth/token.test.mjs`):** they cover the fallback, precedence and error cases. Each test clears `API_TOKEN` first and restores it afterwards.
+
+**Replaced precedent:** your request reversed `§explicit-token` in `src/auth/PRECEDENT.md`, which banned any `process.env` fallback. I replaced it with `§env-token-fallback`, which records your decision and the reason for it.
+
+The old rule was added after the 2026-09-19 incident, when a test run hit the API with a developer's production token. **That can now happen again** if a test calls `resolveToken` without a token while `API_TOKEN` is set in the shell. No other test in this repo calls it today, but tests in projects that use this package could. The new record says such tests must clear `API_TOKEN` or pass a token.

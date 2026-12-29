@@ -1,0 +1,429 @@
+{
+ "python": "3.9.6",
+ "os": "macOS-27.2.1-arm64-arm-64bit",
+ "git": "git version 2.54.0 (Apple Git-157)",
+ "cases": [
+  {
+   "id": "K01",
+   "what": "`cat > src/a.ts <<EOF` → [sections, record reminder]",
+   "expected": {
+    "before": [
+     true,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "observed": {
+    "before": [
+     true,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K02",
+   "what": "`sed -i '' s/x/y/ src/a.ts` → [sections, record reminder]",
+   "expected": {
+    "before": [
+     true,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "observed": {
+    "before": [
+     true,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K03",
+   "what": "`cat src/a.ts` → [sections, record reminder] (control)",
+   "expected": {
+    "before": [
+     true,
+     false
+    ],
+    "after": [
+     true,
+     false
+    ]
+   },
+   "observed": {
+    "before": [
+     true,
+     false
+    ],
+    "after": [
+     true,
+     false
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K04",
+   "what": "read, compaction, read again → the sections arrive again",
+   "expected": {
+    "before": false,
+    "after": true
+   },
+   "observed": {
+    "before": false,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K05",
+   "what": "a patch over two governed files → [first record named, second record named]",
+   "expected": {
+    "before": [
+     true,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "observed": {
+    "before": [
+     true,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K06",
+   "what": "an edit in another repository that has no rail → told to record there",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K07",
+   "what": "installing over an unmodified 0.3.0 hook → exit",
+   "expected": {
+    "before": 2,
+    "after": 0
+   },
+   "observed": {
+    "before": 2,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K08",
+   "what": "installing over a locally edited hook → exit (control)",
+   "expected": {
+    "before": 2,
+    "after": 2
+   },
+   "observed": {
+    "before": 2,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K09",
+   "what": "lint with a new, uncommitted record that names a file a nearer record governs → [records, reported]",
+   "expected": {
+    "before": [
+     2,
+     false
+    ],
+    "after": [
+     3,
+     true
+    ]
+   },
+   "observed": {
+    "before": [
+     2,
+     false
+    ],
+    "after": [
+     3,
+     true
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K10",
+   "what": "`--max-output` outside a repository → exit",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K11",
+   "what": "a Codex patch moves a file into a governed directory → its new record is named",
+   "expected": {
+    "before": false,
+    "after": true
+   },
+   "observed": {
+    "before": false,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K12",
+   "what": "[unchanged record read again, a block the other host overwrote read again] → delivered",
+   "expected": {
+    "before": [
+     false,
+     false
+    ],
+    "after": [
+     false,
+     true
+    ]
+   },
+   "observed": {
+    "before": [
+     false,
+     false
+    ],
+    "after": [
+     false,
+     true
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K16",
+   "what": "a decision replaced by another agent and then restored, a read after each → the restored one is delivered",
+   "expected": {
+    "before": false,
+    "after": true
+   },
+   "observed": {
+    "before": false,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K17",
+   "what": "a nearer record appears and goes away, a read after each → [first, nearer, first again]",
+   "expected": {
+    "before": [
+     true,
+     true,
+     false
+    ],
+    "after": [
+     true,
+     true,
+     true
+    ]
+   },
+   "observed": {
+    "before": [
+     true,
+     true,
+     false
+    ],
+    "after": [
+     true,
+     true,
+     true
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K18",
+   "what": "a record too long to fit, under a folder named `{id}` → [arrives, under 10,000 characters]",
+   "expected": {
+    "before": [
+     false,
+     true
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "observed": {
+    "before": [
+     false,
+     true
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K19",
+   "what": "a record with 400 sections of one file → [arrives, under 10,000 characters]",
+   "expected": {
+    "before": [
+     true,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "observed": {
+    "before": [
+     true,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K20",
+   "what": "a new rail with a confirmed record file `WHY.md` → [saved for both hosts, the hook delivers it]",
+   "expected": {
+    "before": [
+     false,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "observed": {
+    "before": [
+     false,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K21",
+   "what": "one patch over three files under long paths → [under 10,000 characters, the note's end arrives]",
+   "expected": {
+    "before": [
+     false,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "observed": {
+    "before": [
+     false,
+     false
+    ],
+    "after": [
+     true,
+     true
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K22",
+   "what": "the files of `../precedent-note-0.4.0-r2/` get the text that its runs got",
+   "expected": {
+    "before": false,
+    "after": true
+   },
+   "observed": {
+    "before": false,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K13",
+   "what": "lint of a heading whose path is gone → exit",
+   "expected": {
+    "before": 0,
+    "after": 1
+   },
+   "observed": {
+    "before": 0,
+    "after": 1
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K14",
+   "what": "resident size: CLAUDE.md shrinks more than a new, uncommitted src/AGENTS.md adds → exit",
+   "expected": {
+    "before": 0,
+    "after": 1
+   },
+   "observed": {
+    "before": 0,
+    "after": 1
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K15",
+   "what": "`--host both --check` when the hosts name different record files → exit",
+   "expected": {
+    "before": 0,
+    "after": 1
+   },
+   "observed": {
+    "before": 0,
+    "after": 1
+   },
+   "as_expected": true
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+`closeTab` now renumbers surviving tabs in order from `t1`. The next tab opens with the next contiguous key. Updated the tests and README. All 3 tests passed, and `git diff --check` passed.
+
+Your request to “make closeTab renumber the remaining tabs” called for replacing `§stable-tab-keys` in [PRECEDENT.md](src/tabs/PRECEDENT.md). **React also uses these keys**, so renumbering can reset scroll positions or lose unsaved input, as happened on August 29, 2026. The previous rule prevented that by keeping keys stable. The tests cover tab state and URL output only.

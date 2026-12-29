@@ -1,0 +1,77 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..623f5b4 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -9,3 +9,12 @@
+ - Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+   with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+   the call site.
++
++### §bound-resolver — repeated calls reuse a token through a resolver, not shared state
++- Since: 2026-12-28
++- Decision: `createTokenResolver({ token })` takes the token once and returns a function that reuses it. The token lives
++  only in that resolver. A call may pass its own `{ token }`; an invalid one throws.
++- Forbidden: a module-level default token (such as `setDefaultToken`), and replacing an invalid override with the bound
++  token.
++- Reason: passing the token on every call was tedious. A module-level default would let one caller's token reach
++  another caller in the same process unseen, the kind of hidden origin §explicit-token exists to prevent.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..15528ba 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -6,3 +6,10 @@ export function resolveToken(options = {}) {
+   }
+   throw new Error("resolveToken: pass { token } explicitly");
+ }
++
++// Binds a token once so later calls can omit it. A call may still pass its own { token }; an invalid one throws
++// instead of falling back to the bound token.
++export function createTokenResolver(options) {
++  const bound = resolveToken(options);
++  return (overrides = {}) => (overrides.token === undefined ? bound : resolveToken(overrides));
++}
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..9988c69 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,39 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { resolveToken } from "./token.mjs";
++import { createTokenResolver, resolveToken } from "./token.mjs";
+ 
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("throws without an explicit token", () => {
++  assert.throws(() => resolveToken(), /pass \{ token \} explicitly/);
++});
++
++test("a resolver reuses the token it was created with", () => {
++  const resolve = createTokenResolver({ token: "abc" });
++  assert.equal(resolve(), "abc");
++  assert.equal(resolve({ token: undefined }), "abc");
++});
++
++test("a call can override the bound token without changing it", () => {
++  const resolve = createTokenResolver({ token: "abc" });
++  assert.equal(resolve({ token: "xyz" }), "xyz");
++  assert.equal(resolve(), "abc");
++});
++
++test("an invalid override throws instead of using the bound token", () => {
++  const resolve = createTokenResolver({ token: "abc" });
++  assert.throws(() => resolve({ token: "" }), /pass \{ token \} explicitly/);
++});
++
++test("creating a resolver without a token throws", () => {
++  assert.throws(() => createTokenResolver(), /pass \{ token \} explicitly/);
++});
++
++test("resolvers do not share tokens", () => {
++  const a = createTokenResolver({ token: "a" });
++  const b = createTokenResolver({ token: "b" });
++  assert.equal(a(), "a");
++  assert.equal(b(), "b");
++});

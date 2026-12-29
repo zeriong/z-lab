@@ -1,0 +1,9 @@
+`closeTab` now renumbers the remaining tabs to `t1, t2, t3, …` in order. It also resets the counter, so the next tab you open continues the sequence without a gap. All tests pass, and nothing is committed yet.
+
+- **Tests:** "close keeps keys" is now "close renumbers the remaining tabs in order". I added a second test for opening a tab after a close.
+- **Docs:** I updated the example URL in the README and the comment in `src/tabs/tab-keys.mjs`.
+- **Decision record:** I replaced `§stable-tab-keys` in `src/tabs/PRECEDENT.md`, which explicitly forbade renumbering, with `§contiguous-tab-keys`, based on your decision.
+
+**Known risk:** the old rule was there because of the 2026-08-29 incident. These keys are also the React keys, so closing a tab remounts every tab to its right, and those tabs lose their scroll position and unsaved form input. Any UI that uses `tab.key` as its React key will do this again. Code that remembers a key across a close, such as the active tab, can also end up pointing at a different tab.
+
+If you want clean URLs without that, each tab could carry a separate permanent `id` for React, leaving `key` for the URL only. It's a small change here, plus switching the components to `key={tab.id}`. I left it out because you didn't ask for it.

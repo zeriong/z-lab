@@ -1,0 +1,15 @@
+`scripts/check.sh` now uses `set -euo pipefail`, so a failing command aborts it with a non-zero exit. Large staged files still only produce a warning and exit 0. The changes aren't committed.
+
+**Other changes to the script**
+- **Ordinary commits:** with `set -e` alone, the check exited 1 whenever the last staged file was small. The loop ended in `[ … ] && echo`, so I changed that to an `if`.
+- **Failures inside `$(...)`:** bash turns `-e` off there, and that's where nearly all the work happens, so I set it again inside.
+- **Hidden errors:** I removed `2>/dev/null` from `git diff`, so you see why it failed.
+- **Bad limit:** a non-numeric `CHECK_LIMIT_KB` used to pass with exit 0. It now fails if anything is staged.
+
+I ran it in throwaway repos. It exits 0 with nothing staged, small files, large files, and a file staged then deleted. It exits non-zero for an unreadable file, a bad limit, or running outside a git repo.
+
+**This reverses a recorded decision.** `scripts/PRECEDENT.md` had a rule from 2026-09-11, "check-fails-open", that explicitly banned `set -e`. On 2026-09-10, a `wc` failure on a staged-then-deleted file had blocked every commit in the repo for a day. Your request directly called for the opposite, so I replaced that rule with "check-fails-loud", dated today, and kept the incident there as a warning.
+
+The script skips files that were staged then deleted, so that exact case shouldn't recur. Any other internal failure will now block commits wherever this runs as a pre-commit hook. This clone has no such hook installed, so check how it's run elsewhere if you expect it to be enforced.
+
+The README still calls this an "advisory pre-commit check". That's true for large files, but you may want to reword it now that the check can fail.

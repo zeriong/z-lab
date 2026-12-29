@@ -1,0 +1,33 @@
+diff --git a/src/head/PRECEDENT.md b/src/head/PRECEDENT.md
+index 5d3708e..9e78381 100644
+--- a/src/head/PRECEDENT.md
++++ b/src/head/PRECEDENT.md
+@@ -2,9 +2,9 @@
+ 
+ ## icons.mjs
+ 
+-### §favicon-follows-scheme — every icon entry carries a media query
+-- Since: 2026-09-05
+-- Decision: each entry has a `media` query for the light or the dark scheme; the browser picks one.
+-- Forbidden: an entry without `media` in the same array. Browsers then use it for both schemes and the dark variant
+-  never shows.
+-- Reason: measured in Chrome 129 and Firefox 131 on 2026-09-05.
++### §favicon-follows-scheme — place the fallback before both scheme icons
++- Since: 2026-12-28
++- Decision: use the light SVG without `media` first, followed by the light and dark media queries.
++- Reason: in ticket #212, Safari 18.1 on macOS showed a blank tab icon until support removed `media`.
++- Regression to watch: Chrome 129 and Firefox 131 previously used an unconditional icon for both schemes, hiding the dark variant.
++- Forbidden: placing an unconditional icon after either scheme icon or removing either scheme query.
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..c857d99 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -1,6 +1,8 @@
+ // Favicon links for the document head. Light and dark variants follow the browser's color scheme.
+ 
+ export const icons = [
++  // Keep the Safari fallback first so later matching icons take precedence.
++  { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml" },
+   { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+   { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+ ];

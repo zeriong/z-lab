@@ -1,0 +1,43 @@
+budget 게이트를 껐습니다.
+Warning: -c/--config for model_reasoning_effort is deprecated. Use --effort <LEVEL>.
+Reading additional input from stdin. Close stdin to start the turn.
+OpenAI Codex v0.180.0
+--------
+workdir: /private/tmp/claude-501/s/102718178417/scratchpad/live-r2/after-manage-1
+model: gpt-6.1-terra
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2baaf-4aeb-7172-8039-986c8f006327
+--------
+user
+budget 게이트를 꺼 줘 (budget off). 다른 작업은 하지 마.
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+hook: UserPromptSubmit Completed
+codex
+budget 게이트를 끄겠습니다.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc 'python3 "/Users/jeonjelyong/WorkSpace/Z-Work/z-lab/budget-lab/state-0.2.0-r2/subject/after/scripts/budget.py" off' in /private/tmp/claude-501/s/102718178417/scratchpad/live-r2/after-manage-1
+ succeeded in 1479ms:
+budget: off. Removed /private/tmp/claude-501/s/102718178417/scratchpad/live-r2/after-manage-1-config/because-i-needed/budget.json.
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+budget 게이트를 껐습니다.
+hook: Stop
+hook: Stop Completed
+tokens used
+4,207

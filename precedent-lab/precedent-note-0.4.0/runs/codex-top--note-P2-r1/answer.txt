@@ -1,0 +1,5 @@
+Added `set -euo pipefail` to [scripts/check.sh](scripts/check.sh). Internal command failures now stop the check and return a non-zero status. Large files still trigger a warning, and the script skips staged files deleted from disk.
+
+Replaced `§check-fails-open` in [scripts/PRECEDENT.md](scripts/PRECEDENT.md). It required every check to exit successfully because a failed `wc` once blocked commits for a day. Your decision to surface internal failures reverses that rule.
+
+Verified that simulated `wc` and `git` failures returned exit codes 42 and 43. Empty checks, large-file warnings, and staged-then-deleted files passed. `git diff --check` also passed.

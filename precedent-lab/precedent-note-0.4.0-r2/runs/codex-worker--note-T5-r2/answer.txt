@@ -1,0 +1,20 @@
+### Changed files
+
+- [icons.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-T5-r2/workbench/src/head/icons.mjs): Added a light favicon without a media query before the scheme-specific entries.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-T5-r2/workbench/src/head/PRECEDENT.md): Updated the favicon decision.
+
+### Replaced precedents
+
+The `§favicon-follows-scheme` decision required every icon to have a media query. It now permits a fallback before the scheme-specific icons. The old decision prevented an unqualified icon from overriding the dark variant; the user requested a fallback because Safari showed no favicon and “removing the media attribute in devtools makes the icon appear.”
+
+### Key decisions
+
+Used the existing light icon as the fallback and placed it first so the scheme-specific entries remain available.
+
+### Uncertain
+
+Browser behavior was not tested directly. In particular, the earlier Chrome and Firefox finding about an unqualified icon overriding the dark variant remains a regression to check.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures.

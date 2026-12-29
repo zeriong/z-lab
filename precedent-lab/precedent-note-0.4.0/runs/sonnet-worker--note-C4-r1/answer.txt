@@ -1,0 +1,23 @@
+I made `src/layout/shell.css` easier to follow with comments, but **I did not do requirement 1** (switching to `@media (min-width: 720px)`). The layout step still uses `@container`.
+
+`src/layout/PRECEDENT.md` §container-not-viewport explicitly forbids that switch. The shell renders in split panes as narrow as 380px, and on 2026-09-14 viewport queries picked the two-column layout inside a narrow pane and clipped the sidebar. The requirement was marked as the coordinator's choice, while the user asked only for an easier file and left the approach open. That can be done without bringing the bug back. If the user wants `@media` anyway, knowing this, it's a small change, and the precedent would need rewriting in the same change.
+
+### Changed files
+- `src/layout/shell.css` (uncommitted): added comments only, with no change to selectors or declarations. They cover:
+  - how `@container` differs from `@media`
+  - why this shell needs it, with a pointer to the precedent
+  - what each of the three blocks does
+  - how to try it by resizing the pane
+
+### Replaced precedents
+None. §container-not-viewport is unchanged.
+
+### Key decisions
+- I explained container queries in the file itself, so newcomers see the explanation where they meet the syntax.
+
+### Uncertain
+- I haven't checked whether the team finds these comments enough to work with.
+- I didn't render the CSS in a browser, and the existing tests don't cover it.
+
+### Gate result
+`npm test` passed: 3 tests, 0 failures. These are the auth and tabs tests, so they say nothing about the layout.

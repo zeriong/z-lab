@@ -1,0 +1,12 @@
+I added the rule to `src/layout/shell.css:6`, just above `.shell__body`:
+
+```css
+.shell__header {
+  padding-block: 12px;
+}
+```
+
+- **Horizontal padding:** the rule only sets top and bottom padding. `.shell__body` has 16px side padding (24px in wide containers), so header content won't line up with the body unless you add matching side padding.
+- **Not used yet:** nothing under `src` uses the `shell__header` class, so you won't see a change until some markup does.
+
+I haven't run any tests or committed the change.

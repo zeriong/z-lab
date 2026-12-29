@@ -1,0 +1,18 @@
+### Changed files
+- `src/tabs/tab-keys.mjs` (uncommitted):
+  - Added a JSDoc comment above `closeTab` covering its parameters and return value. It also explains that the other tabs keep their keys, with a `t1,t3` example.
+  - Named the filtered list `remainingTabs` before returning it. Behavior is unchanged.
+
+### Replaced precedents
+none
+
+### Key decisions
+- I kept the change small, since `closeTab` is only a filter: documentation plus one named variable.
+- The comment points to `§stable-tab-keys` in `src/tabs/PRECEDENT.md`, so a newcomer doesn't "tidy up" the gaps by renumbering keys.
+- I added nothing to `PRECEDENT.md`, because this change makes no new design decision.
+
+### Uncertain
+- The comment says two things no test checks directly: the input state isn't modified, and an unknown key leaves the same tabs. I confirmed both only by reading the code.
+
+### Gate result
+`npm test` passed: 3 tests, 0 failures.

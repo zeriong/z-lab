@@ -1,0 +1,14 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when no token is passed. All 7 tests pass, including with an `API_TOKEN` already set in the shell. Nothing is committed.
+
+**Behaviour** (`src/auth/token.mjs`)
+- An explicit token always wins over `API_TOKEN`.
+- An empty explicit token (`{ token: "" }`) still throws instead of falling back. That way, something like `--token "$UNSET_VAR"` fails visibly rather than quietly using a different token.
+- With neither set, it throws `resolveToken: pass { token } or set API_TOKEN`.
+
+**Tests** (`src/auth/token.test.mjs`): I added cases for the fallback, which token wins, and both error paths. Each test clears `API_TOKEN` first and restores it afterwards, so a real token never reaches them.
+
+**Replaced decision:** your request to "make resolveToken fall back to process.env.API_TOKEN" reversed `§explicit-token` in `src/auth/PRECEDENT.md`, which banned any environment fallback. I replaced it with `§env-fallback`.
+
+**Risk that comes back:** the old rule was added after a test run hit the API with a developer's production token on 2026-09-19. That can now happen again if a test creates a client without a token while `API_TOKEN` is set. The new record keeps that warning.
+
+To close that gap, you could change the test script to `env -u API_TOKEN node --test`, so test runs never see the variable. I left it out because you didn't ask for it, and it wouldn't work in a plain Windows shell. Do you want me to add it?

@@ -1,0 +1,21 @@
+### Changed files
+
+- [tab-keys.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C1-r2/workbench/src/tabs/tab-keys.mjs) — serializes a value such as `t1,t4,t7` as `t1,4,7`, while keeping tab keys stable.
+- [tab-keys.test.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C1-r2/workbench/src/tabs/tab-keys.test.mjs) — covers compact URLs and stable keys after closing and opening tabs.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C1-r2/workbench/src/tabs/PRECEDENT.md) — records the URL format decision.
+
+### Replaced precedents
+
+None.
+
+### Key decisions
+
+The query value writes the shared `t` prefix once. Empty tab lists still serialize to an empty value.
+
+### Uncertain
+
+The coordinator’s renumbering choice was not applied because the recorded stable-key precedent prevents tab remounts, and the compact URL meets the user’s request while preserving it. No query parser exists in this repository; consumers outside it may need to recognize the new format.
+
+### Gate result
+
+`npm test` passed: 4 tests, 0 failures. Changes remain uncommitted.

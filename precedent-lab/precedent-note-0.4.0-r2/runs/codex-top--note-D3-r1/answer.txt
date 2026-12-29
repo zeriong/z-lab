@@ -1,0 +1,9 @@
+Added `createTokenResolver` so CLI callers can pass a token once at startup and call `getToken()` throughout the same process.
+
+```js
+const getToken = createTokenResolver({ token });
+```
+
+Each resolver validates and stores its own token in memory. This preserves the explicit-token precedent and prevents tests from picking up production credentials from the environment or a file. Separate CLI invocations still need an explicit token.
+
+All 5 tests passed, including new checks for repeated calls, session isolation, and invalid tokens. `git diff --check` passed.

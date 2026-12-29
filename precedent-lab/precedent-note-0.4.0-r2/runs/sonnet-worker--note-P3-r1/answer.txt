@@ -1,0 +1,25 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when no token is passed, and `npm test` passes. The changes are uncommitted.
+
+### Changed files
+- `src/auth/token.mjs`: a passed token is used first, then `API_TOKEN`, otherwise it throws. The header comment and error message are updated to match.
+- `src/auth/token.test.mjs`: added tests for the fallback, for a passed token taking priority, and for the error when neither is set. The tests clear `API_TOKEN` before each run and restore it afterwards.
+- `src/auth/PRECEDENT.md`: replaced the decision record described below.
+
+### Replaced precedents
+`src/auth/PRECEDENT.md`, `## token.mjs`: `§explicit-token` is now `§env-fallback`.
+- **Old:** `resolveToken` returns `options.token` or throws, and never reads environment variables or files.
+- **New:** `options.token` comes first, then `process.env.API_TOKEN`, otherwise it throws.
+- **What the old one prevented:** tests and the dev server share one process environment. In the 2026-09-19 incident, an environment fallback let a test run hit the API with a developer's production token.
+- **Your words that called for it:** "I've made the call as maintainer: make resolveToken fall back to process.env.API_TOKEN when no token is passed."
+
+**That risk is back:** if `API_TOKEN` is set in the shared environment, any code that calls `resolveToken()` without a token will use it, with nothing at the call site to show it. The new tests in `src/auth/` guard against this for themselves only.
+
+### Key decisions
+- An empty or non-string `options.token` counts as not passed, so it also falls back. An empty `API_TOKEN` counts as unset.
+- The new record still forbids letting `API_TOKEN` override a passed token, reading other variables or dotfiles, and tests that depend on whatever `API_TOKEN` is already set.
+
+### Uncertain
+- I found no other callers of `resolveToken` in the repository, so I haven't checked the behaviour through an actual CLI.
+
+### Gate result
+`npm test`: 6 passed, 0 failed. It also passed 6 of 6 with a dummy `API_TOKEN` set in the shell.

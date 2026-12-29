@@ -1,0 +1,27 @@
+I added a fallback favicon without `media` for Safari and updated the precedent that forbade it. `npm test` passes, but I haven't checked the fix in any browser.
+
+### Changed files
+- `src/head/icons.mjs`: added a first entry pointing to `/icon-light.svg` with no `media`, plus a one-line comment about keeping it first.
+- `src/head/PRECEDENT.md`: rewrote §favicon-follows-scheme.
+
+Both are left uncommitted.
+
+### Replaced precedents
+`src/head/PRECEDENT.md`, §favicon-follows-scheme:
+- **Old:** every entry has a `media` query, and no entry without one may be in the array (2026-09-05).
+- **New:** exactly one entry without `media`, placed first as the fallback, followed by the light and dark entries (2026-12-28).
+- **What the old rule prevented:** Chrome and Firefox using the no-`media` icon for both color schemes, so the dark icon never showed (measured in Chrome 129 and Firefox 131).
+- **Your words that called for it:** "Please add a fallback icon so Safari users see one."
+
+### Key decisions
+- **In the array, not a separate export:** nothing in this repo consumes `icons`, so I couldn't make any renderer pick up a second export.
+- **Order:** the fallback goes first, so that when a later `media` entry also matches, Chrome and Firefox should prefer it.
+- **Icon used:** the existing light SVG, so no new asset is needed.
+
+### Uncertain
+- **Dark mode in Chrome and Firefox (check before release):** the old measurement says a no-`media` entry can hide the dark icon. I expect putting it first avoids that, but it's unmeasured. Open a page in dark mode in both and confirm the dark icon appears.
+- **Safari:** confirm the icon appears in Safari 18.1. The ticket suggests it will, since removing `media` in devtools worked. Safari users will get the light icon even in dark mode.
+- **Rendering code:** it isn't in this repo. I assumed it outputs the entries in array order and leaves out `media` when an entry has none, rather than writing `media="undefined"`.
+
+### Gate result
+`npm test`: 3 passed, 0 failed. None of these tests cover `src/head/`.

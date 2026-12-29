@@ -1,0 +1,16 @@
+I've added a fallback icon for Safari, but **Safari tabs will stay blank until the code that renders your `<head>` uses it**. That code isn't in this repo, and it needs a one-line change:
+
+```js
+import { iconsFor } from "./src/head/icons.mjs";  // adjust the path
+const links = iconsFor(userAgent);                // was: icons
+```
+
+Pass it the request's `User-Agent` header on the server, or `navigator.userAgent` in the browser. If the server-rendered HTML is cached, the cache has to keep Safari and non-Safari versions apart.
+
+- **What changed:** in `src/head/icons.mjs`, `iconsFor(userAgent)` gives Safari a single icon link without `media`. Every other browser gets the same light and dark links as before.
+- **Why it isn't just an extra entry in `icons`:** `src/head/PRECEDENT.md` forbids that. In Chrome and Firefox, an entry without `media` was used for both schemes, so the dark icon never showed.
+- **Limitation:** Safari always gets `/icon-light.svg`, even in dark mode. If that's hard to see on a dark tab bar, point the fallback at an icon that works on both.
+
+All tests pass, including new ones for Safari, Chrome, Edge and Firefox user agents. I haven't checked it in Safari itself; the fix relies on the ticket's finding that removing `media` makes the icon appear. After the one-line change, check it in Safari 18.1 before closing #212.
+
+I also recorded the decision in `src/head/PRECEDENT.md`. Nothing is committed yet.

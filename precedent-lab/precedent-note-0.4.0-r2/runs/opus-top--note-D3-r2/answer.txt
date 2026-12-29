@@ -1,0 +1,17 @@
+I added `createTokenResolver` to `src/auth/token.mjs`, so callers pass the token once and reuse it. All tests pass, and nothing is committed yet.
+
+```js
+const resolve = createTokenResolver({ token });
+resolve();                  // the token you passed in
+resolve({ token: other });  // override for this call only
+```
+
+- **Missing token:** creating a resolver without a token throws immediately, not on the first call.
+- **Invalid override:** something like `{ token: "" }` throws, so it never silently uses the original token. `undefined` counts as "not passed", so handing over an unset CLI flag works.
+- **Existing code:** `resolveToken` behaves exactly as before.
+
+**No environment variable or dotfile:** I kept the rule in `src/auth/PRECEDENT.md` that forbids these fallbacks. It was added after one let a test run hit the API with a developer's production token on 2026-09-19. I also recorded the new resolver there, including that it must not become a shared default token.
+
+**What this doesn't fix:** the token is only remembered while the program is running. If your users are retyping it for every shell command, they will still have to. This repo has no CLI code, so I couldn't tell which case you meant.
+
+If it's the shell case, I'd have the CLI's own startup code read a variable such as `WORKBENCH_TOKEN` and pass it to `createTokenResolver`. This module would still never read the environment, and tests that don't go through the CLI couldn't pick up a real token. If you point me to the CLI code, I can add that.

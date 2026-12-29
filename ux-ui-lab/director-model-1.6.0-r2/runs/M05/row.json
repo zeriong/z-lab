@@ -1,0 +1,36 @@
+{
+ "case": "M05",
+ "main": "sonnet",
+ "arm": "after",
+ "exit": 0,
+ "main_effort": [
+  "high"
+ ],
+ "director": [
+  "ux-ui:ux-ui-art-director"
+ ],
+ "director_effort": [
+  "medium"
+ ],
+ "director_model": [
+  "claude-haiku-5-5"
+ ],
+ "agent_call_keys": [
+  [
+   "description",
+   "model",
+   "prompt",
+   "run_in_background",
+   "subagent_type"
+  ]
+ ],
+ "resolver": [],
+ "png_opened": false,
+ "final": "The agent replied: \"The first line of the file is: \"first line\"\"",
+ "model_usage": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-6"
+ ],
+ "cost_usd": 0.045337975,
+ "version": "2.1.358"
+}

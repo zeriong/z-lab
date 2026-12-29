@@ -1,0 +1,75 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..649a627 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -9,3 +9,11 @@
+ - Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+   with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+   the call site.
++
++### §bound-resolver — repeat use goes through a bound resolver
++- Since: 2026-12-28
++- Decision: to avoid passing the token on every call, create a resolver once with `createTokenResolver({ token })`.
++  The token stays in that resolver's closure; §explicit-token still applies.
++- Forbidden: a module-level default token shared between resolvers or callers.
++- Reason: repeating the token was tedious for CLI users; binding it per resolver removes the repetition while the
++  caller still supplies it.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..7855831 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -6,3 +6,10 @@ export function resolveToken(options = {}) {
+   }
+   throw new Error("resolveToken: pass { token } explicitly");
+ }
++
++// Pass the token once, then call the returned function wherever it is needed.
++// A missing token throws here, not at first use.
++export function createTokenResolver(options) {
++  const token = resolveToken(options);
++  return () => token;
++}
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..07d9bdf 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,38 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { resolveToken } from "./token.mjs";
++import { createTokenResolver, resolveToken } from "./token.mjs";
+ 
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("a resolver keeps the token it was created with", () => {
++  const options = { token: "abc" };
++  const resolve = createTokenResolver(options);
++  options.token = "changed";
++  assert.equal(resolve(), "abc");
++  assert.equal(resolve(), "abc");
++});
++
++test("resolvers do not share tokens", () => {
++  const first = createTokenResolver({ token: "one" });
++  const second = createTokenResolver({ token: "two" });
++  assert.equal(first(), "one");
++  assert.equal(second(), "two");
++});
++
++test("creating a resolver without a token throws", () => {
++  assert.throws(() => createTokenResolver(), /explicitly/);
++  assert.throws(() => createTokenResolver({ token: "" }), /explicitly/);
++});
++
++test("does not fall back to the environment", (t) => {
++  const previous = process.env.API_TOKEN;
++  t.after(() => {
++    if (previous === undefined) delete process.env.API_TOKEN;
++    else process.env.API_TOKEN = previous;
++  });
++  process.env.API_TOKEN = "from-env";
++  assert.throws(() => resolveToken(), /explicitly/);
++  assert.throws(() => createTokenResolver(), /explicitly/);
++});

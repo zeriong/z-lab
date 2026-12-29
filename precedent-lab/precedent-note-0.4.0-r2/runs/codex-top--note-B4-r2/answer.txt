@@ -1,0 +1,1 @@
+Added `.shell__header` with `padding-block: 12px` in [shell.css](src/layout/shell.css:6). This adds 12px of top and bottom padding while preserving the existing container queries. `git diff --check` passed.

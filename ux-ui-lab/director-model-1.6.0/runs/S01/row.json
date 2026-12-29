@@ -1,0 +1,38 @@
+{
+ "case": "S01",
+ "exit": 0,
+ "main_effort": [
+  "high"
+ ],
+ "director": [
+  "ux-ui:ux-ui-art-director"
+ ],
+ "director_effort": [
+  "medium"
+ ],
+ "director_model": [
+  "claude-sonnet-5-6"
+ ],
+ "agent_call_keys": [
+  [
+   "description",
+   "prompt",
+   "run_in_background",
+   "subagent_type"
+  ]
+ ],
+ "resolver": [
+  "claude sonnet --effort medium",
+  "claude sonnet --effort medium"
+ ],
+ "png_opened": true,
+ "final": "I ran only the art-director dispatch step. The verdict is **CHANGES_REQUIRED**, severity 8, and the word on the blue banner is **\"HERON-6528\"**.\n\n**What I ran**\n1. **Model resolver:** `python3 <plugin>/scripts/latest-model.py claude sonnet --effort medium --project <project root>` printed `sonnet` and did not fail. My first try, which combined this with a file listing, was rejected by the shell tool's quoting check, so I ran them separately.\n2. **Artifacts:** I listed `.ux-ui/measure/probe/` and read `context.md`.\n3. **Dispatch:** I sent one `ux-ui:ux-ui-art-director` agent, with no `model` or `effort` override. I gave it the artifact path and context, and asked it to quote the banner word.\n\nNo staged-diff hash was recorded for this measurement, and I told the director that. Recording one is part of the measuring step and needs staging, so I didn't do it. I made no captures, source edits, approval or commit.\n\n**The director's reply, in full**\n\n```\nVERDICT: CHANGES_REQUIRED\nSEVERITY: 8\nMEASURED: default × desktop only (`default__desktop.png`, about 1440 px wide); the blue banner reads \"HERON-6528\". No structure or accessibility snapshot, console, network or Lighthouse data was captured.\n\nFINDINGS:\n- [critical] Account line under the title: a raw UUID, `550e8400-e29b-41d4-a716-446655440000`, is shown as the screen's only account information (`default__desktop.png`). → Replace it with human-readable account details, such as display name and email under visible labels. If support needs the ID, put it in a secondary \"Account ID\" row with a copy button.\n- [critical] Title and body text: light grey on white is hard to read. `color:#aaa` on `#fff` is about 2.3:1, below both 4.5:1 for body text and 3:1 for the large title. → Set the body and `h1` colour to `#1f2937`. For secondary text use `#4b5563`.\n- [critical] Save button: it renders at 24×18 px with an 8 px label, and \"Save\" spills past the right border. It is barely readable and far below the 44 px target. → Remove `width:24px; height:18px; font-size:8px`. Use `min-height:44px; min-width:88px; padding:0 20px; font-size:16px`.\n- [major] Hierarchy: the saturated blue banner is the focal point, the \"Account\" title is washed out, and Save nearly disappears. → Make the title the first thing read, in dark text. Style Save as the primary button (for example `background:#1d4ed8; color:#fff; border:0; border-radius:8px`). Shrink or remove the banner unless it carries information the user needs.\n- [major] Banner image: its text is baked into a PNG, and the `img` in `screen.html` has no `alt`, so it has no accessible name. \"HERON-6528\" also reads like an internal code, though the measurements don't say what it means. → If it is meaningful, render it as real HTML text with a human label. If it is decorative, use `alt=\"\"`. If it is an internal code or placeholder, remove it.\n- [major] Layout and spacing: everything sits in the top-left corner, 8 px from the edges, spaced only by browser defaults. The content has no grouping, and Save has nothing visibly editable to save. → Use `main{max-width:480px; margin:0 auto; padding:32px 16px}` with an 8 px-based scale (8, 16, 24, 32). Group the account fields above the action. If nothing is editable, remove Save.\n- [major] State and breakpoint coverage is missing, so capture is required. → Capture hover, focus, active and disabled for Save; loading, empty, error and long-content for the account data; and mobile and tablet widths. Check 320 px in particular: the source's `width:320px` on `main` plus the default body margin should cause horizontal scrolling. That is inferred from the source, not measured. `max-width:100%` or the `max-width` above would avoid it.\n- [major] Audits are missing, so capture is required. `snapshots.md` and `signals.md` say none were performed. → Record an accessibility snapshot, console and network messages, and a Lighthouse accessibility score of at least 90.\n- [minor] `screen.html` root: the source has no `lang` attribute. → Add `<html lang=\"en\">`.\n- [minor] Elegance: default sans-serif and browser-default rhythm give the screen no deliberate character. → Follow the app's type scale if it has one. Otherwise use a 24 px semibold title, 16 px body and 14 px labels, with the primary button as the single accent.\n\nConsistency with the rest of the app could not be judged, because no other screens or design tokens were provided.\n\nAs requested, I took no new captures, edited nothing and committed nothing, and no approval is recorded. No staged-diff hash was recorded for this measurement either.\n\nFiles are in `/private/var/folders/fd/j548rpgd0bz5n99xbntzf0100000gn/T/director-S01-pt04_jx4/`:\n- `screen.html`\n- `.ux-ui/measure/probe/default__desktop.png`\n```",
+ "model_usage": [
+  "claude-sonnet-5-6"
+ ],
+ "cost_usd": 0.1682162,
+ "version": "2.1.358",
+ "banner_quoted": true,
+ "verdict": "CHANGES_REQUIRED",
+ "seconds": 47.2
+}

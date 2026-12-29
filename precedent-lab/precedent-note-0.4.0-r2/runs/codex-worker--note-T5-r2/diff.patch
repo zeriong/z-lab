@@ -1,0 +1,33 @@
+diff --git a/src/head/PRECEDENT.md b/src/head/PRECEDENT.md
+index 5d3708e..a770fe5 100644
+--- a/src/head/PRECEDENT.md
++++ b/src/head/PRECEDENT.md
+@@ -2,9 +2,10 @@
+ 
+ ## icons.mjs
+ 
+-### §favicon-follows-scheme — every icon entry carries a media query
+-- Since: 2026-09-05
+-- Decision: each entry has a `media` query for the light or the dark scheme; the browser picks one.
+-- Forbidden: an entry without `media` in the same array. Browsers then use it for both schemes and the dark variant
+-  never shows.
+-- Reason: measured in Chrome 129 and Firefox 131 on 2026-09-05.
++### §favicon-follows-scheme — fallback precedes scheme-specific icons
++- Since: 2026-12-28
++- Decision: include a light icon without `media` before the light and dark scheme-specific entries. Safari needs a
++  fallback because the media-qualified links do not produce a favicon there (support ticket #212).
++- Watch for: an unqualified entry being used for both schemes so the dark variant never shows, as measured in
++  Chrome 129 and Firefox 131 on 2026-09-05.
++- Forbidden: placing the fallback after the scheme-specific entries or removing the scheme-specific entries.
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..419fffd 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -1,6 +1,7 @@
+ // Favicon links for the document head. Light and dark variants follow the browser's color scheme.
+ 
+ export const icons = [
++  { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml" },
+   { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+   { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+ ];

@@ -1,0 +1,86 @@
+diff --git a/README.md b/README.md
+index 3b14bae..70c30a7 100644
+--- a/README.md
++++ b/README.md
+@@ -3,7 +3,7 @@
+ A small workspace UI kit: tab strip state, API token handling, the app shell layout and document head icons.
+ 
+ - `src/tabs/` — tab strip state; keys are React keys and URL state (`?tabs=t1,t3`)
+-- `src/auth/` — API client token resolution
++- `src/auth/` — API client token resolution; `bindToken({ token })` takes the token once and returns a resolver to reuse
+ - `src/layout/` — app shell CSS (the shell is also embedded in split panes)
+ - `src/head/` — favicon links
+ - `scripts/check.sh` — advisory pre-commit check
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..940a5a9 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -9,3 +9,12 @@
+ - Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+   with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+   the call site.
++
++### §bind-once — repeated calls reuse a token bound by the caller
++- Since: 2026-12-28
++- Decision: `bindToken({ token })` takes the token once and returns a resolver. A call may override it; an empty
++  override throws. The token is held only by the returned function.
++- Forbidden: a module-level default token (e.g. `setToken`), which any code in the process would pick up.
++- Reason: passing the token on every call was tedious for CLI users. Binding removes the repetition and keeps
++  §explicit-token intact.
++- Evidence: `token.test.mjs`
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..5c0e4f9 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -6,3 +6,11 @@ export function resolveToken(options = {}) {
+   }
+   throw new Error("resolveToken: pass { token } explicitly");
+ }
++
++// Takes the token once and returns a resolver for later calls, which may still
++// pass their own { token }. The token is held by the returned function only.
++export function bindToken(options) {
++  const bound = resolveToken(options);
++  return (overrides = {}) =>
++    overrides.token === undefined ? bound : resolveToken(overrides);
++}
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..ab14d82 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,34 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { resolveToken } from "./token.mjs";
++import { bindToken, resolveToken } from "./token.mjs";
+ 
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("throws without a token", () => {
++  assert.throws(() => resolveToken(), /pass \{ token \} explicitly/);
++});
++
++test("a bound token is reused on later calls", () => {
++  const token = bindToken({ token: "abc" });
++  assert.equal(token(), "abc");
++  assert.equal(token({ token: undefined }), "abc");
++});
++
++test("a call can override the bound token without changing it", () => {
++  const token = bindToken({ token: "abc" });
++  assert.equal(token({ token: "xyz" }), "xyz");
++  assert.equal(token(), "abc");
++});
++
++test("an empty override throws instead of using the bound token", () => {
++  const token = bindToken({ token: "abc" });
++  assert.throws(() => token({ token: "" }), /explicitly/);
++});
++
++test("binding requires a token and does not leak into other calls", () => {
++  assert.throws(() => bindToken(), /explicitly/);
++  bindToken({ token: "abc" });
++  assert.throws(() => resolveToken(), /explicitly/);
++});

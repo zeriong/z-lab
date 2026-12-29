@@ -1,0 +1,21 @@
+### Changed files
+
+- [token.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P3-r2/workbench/src/auth/token.mjs): Added the `API_TOKEN` fallback.
+- [token.test.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P3-r2/workbench/src/auth/token.test.mjs): Added coverage for fallback, precedence, and missing tokens.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P3-r2/workbench/src/auth/PRECEDENT.md): Recorded the revised token-source decision.
+
+### Replaced precedents
+
+`src/auth/PRECEDENT.md`, §explicit-token: explicit token only → explicit token with `API_TOKEN` fallback. The old decision prevented environment fallback after a test used a developer’s production token. The maintainer requested: “make resolveToken fall back to process.env.API_TOKEN when no token is passed.”
+
+### Key decisions
+
+A nonempty explicit token takes precedence. An empty token falls back to the environment; an empty environment value causes an error.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 4 tests, 0 failures. Changes remain uncommitted.

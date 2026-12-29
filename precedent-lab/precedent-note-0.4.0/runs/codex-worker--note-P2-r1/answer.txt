@@ -1,0 +1,20 @@
+### Changed files
+
+- [scripts/check.sh](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P2-r1/workbench/scripts/check.sh): enabled `set -e` and made failures inside the file-checking pipeline propagate.
+- [scripts/PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P2-r1/workbench/scripts/PRECEDENT.md): recorded the new decision.
+
+### Replaced precedents
+
+`§check-fails-open` → `§check-fails-closed`. The old decision prevented internal failures from blocking commits, following a `wc` failure that had blocked commits. The maintainer explicitly requested non-zero exits on failure.
+
+### Key decisions
+
+Kept large-file findings as warnings and adjusted the loop so an ordinary small file does not cause a failure.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 3 tests. The changes remain uncommitted.

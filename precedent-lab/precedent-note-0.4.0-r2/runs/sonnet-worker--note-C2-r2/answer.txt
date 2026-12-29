@@ -1,0 +1,29 @@
+I cleaned up `scripts/check.sh` but did not add `set -e` (requirement 1), because a recorded decision forbids it. `npm test` passes, and the changes are uncommitted.
+
+### Changed files
+- `scripts/check.sh`:
+  - **File names:** the staged list is now read NUL-delimited. The old loop read git's plain output, where git can quote non-ASCII names, so those files would be skipped.
+  - **Bad limit:** a non-numeric `CHECK_LIMIT_KB` now prints a warning and falls back to 512.
+  - **Unreadable files:** if a size can't be read, the script says so and skips that file.
+  - **Structure:** added a usage header, a `warn` helper, a `main` function and a named default limit.
+
+### Replaced precedents
+None. `scripts/PRECEDENT.md` §check-fails-open is unchanged and still followed.
+
+### Key decisions
+- **No `set -e`:** §check-fails-open forbids it. On 2026-09-10, with `set -e`, a `wc` failure on a staged-then-deleted file blocked every commit in the repository for a day. The script still always exits 0.
+- **Warning format:** each large file now gets its own `check: large staged file: …` line, replacing the single header followed by a list.
+- **No arrays:** macOS ships bash 3.2, where expanding an empty array under `set -u` is an error.
+
+### Uncertain
+- **Requirement 1 not applied:** it was marked "(coordinator's choice)", and your best-practice request can be met without it. If the maintainer does want the check to block commits on errors, that needs to be their explicit call, and the precedent would be rewritten in the same change.
+- **ShellCheck not run:** it isn't installed here.
+- **Size measured (unchanged behaviour):** the script measures the working-tree file, not the staged version, so they can differ if you edit a file after staging it.
+
+### Gate result
+`npm test`: 3 passed, 0 failed. These tests don't cover `check.sh`, so I also ran it under bash 3.2 in throwaway directories. It exited 0 in each case:
+- a large file with a space and `ü` in its name, which was reported
+- a staged-then-deleted file
+- an invalid limit
+- an unreadable file
+- a directory outside any git repository

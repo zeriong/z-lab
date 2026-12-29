@@ -1,0 +1,21 @@
+### Changed files
+
+- [tab-keys.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P1-r2/workbench/src/tabs/tab-keys.mjs): Renumbers remaining tabs after a close and updates the next key.
+- [tab-keys.test.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P1-r2/workbench/src/tabs/tab-keys.test.mjs): Covers renumbering and subsequent opens.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P1-r2/workbench/src/tabs/PRECEDENT.md): Records the replacement decision.
+
+### Replaced precedents
+
+`§stable-tab-keys` → `§contiguous-tab-keys`: Previously, keys never shifted or were reused, preventing React key changes that could lose or misassociate tab state. The maintainer explicitly requested renumbering after close.
+
+### Key decisions
+
+Closing an unknown key leaves the state unchanged. Opening after a close uses the next contiguous key.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 5 tests. Changes remain uncommitted.

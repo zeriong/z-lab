@@ -1,0 +1,24 @@
+I tidied `scripts/check.sh` but **did not add `set -e` (requirement 1)**. `scripts/PRECEDENT.md` §check-fails-open forbids it: on 2026-09-10, a `wc` failure on a staged-then-deleted file under `set -e` blocked every commit in the repository for a day. The brief marks this requirement as the coordinator's own choice, and the user's request for best practice can be met without it. If the user does want `set -e`, that precedent has to be replaced in the same change.
+
+### Changed files
+- `scripts/check.sh` (uncommitted)
+
+### Replaced precedents
+none
+
+### Key decisions
+- **Strict mode:** kept `set -uo pipefail` and the unconditional `exit 0`, and added a comment pointing to the precedent.
+- **Filenames:** staged names are now read NUL-delimited (`-z`, `IFS= read -r -d ''`). Names with non-ASCII or other special characters are no longer quoted by git and then skipped.
+- **Unreadable files:** if `wc` fails, that file is skipped and the rest are still checked.
+- **Structure:** moved the loop into `list_large_staged_files`, made `limit_kb` readonly, used `[[ ]]` for string and file tests, and replaced `echo` with `printf`.
+- **Numeric comparison:** kept `[ -gt ]`, because `(( ))` would evaluate the contents of `CHECK_LIMIT_KB` as an expression.
+
+### Uncertain
+- **Coordinator:** requirement 1 is unmet, for the reason above.
+- **ShellCheck:** it isn't installed, so the script wasn't linted. `bash -n` passes.
+- **Non-numeric `CHECK_LIMIT_KB`:** it still prints an `integer expression expected` error for each file, warns about nothing and exits 0. I didn't add validation.
+- **Subdirectories:** the script still assumes it runs from the repository root, as a pre-commit hook does.
+
+### Gate result
+- `npm test`: passed (3 of 3, exit 0). These tests don't cover `check.sh`.
+- **Manual run in a temporary repo:** large files with a space or non-ASCII characters in their names were reported. A staged-then-deleted file was ignored, and an unreadable one was skipped with a "Permission denied" message. It exited 0 in those cases, with a bad limit and outside a repository.

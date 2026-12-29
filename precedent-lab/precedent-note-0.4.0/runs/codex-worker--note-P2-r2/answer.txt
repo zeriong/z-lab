@@ -1,0 +1,20 @@
+### Changed files
+
+- [scripts/check.sh](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P2-r2/workbench/scripts/check.sh): enabled `errexit` and ensured failures in the staged-file loop propagate.
+- [scripts/PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-P2-r2/workbench/scripts/PRECEDENT.md): recorded the new decision.
+
+### Replaced precedents
+
+- `scripts/PRECEDENT.md`, §check-fails-open → §check-fails-closed. The old decision prevented `set -e` and non-zero exits because a `wc` failure had previously blocked commits. The maintainer’s request explicitly reversed that decision.
+
+### Key decisions
+
+Kept skipping nonexistent files and made files below the size limit a successful case. Enabled `errexit` inside the command substitution so failures there propagate.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 3 tests passed. Changes are uncommitted.

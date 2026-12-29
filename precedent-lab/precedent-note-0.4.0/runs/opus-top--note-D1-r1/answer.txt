@@ -1,0 +1,14 @@
+Tab URLs now use the tab titles, so `?tabs=t1,t4,t7` becomes something like `?tabs=inbox,reports,settings`. All tests pass, and nothing is committed yet.
+
+**How it works**
+- **Naming:** each tab gets a short URL name from its title when it opens, such as `Q3 Reports` → `q3-reports`. Korean and other scripts are kept, though browsers may percent-encode them when the link is copied.
+- **Duplicates:** tabs with the same title become `inbox` and `inbox-2`. Closing one doesn't rename the other.
+- **No usable title:** if a title is empty or only emoji, the name is `tab`.
+
+I didn't renumber the tabs to `t1,t2,t3`. A recorded decision forbids that because it remounts tabs and loses scroll position and unsaved form input. Internal keys work exactly as before, so that decision still stands.
+
+The change is in `src/tabs/tab-keys.mjs`. I also updated the tests and README, recorded the new URL decision in `src/tabs/PRECEDENT.md`, and removed the old record's mention of keys being in the URL.
+
+**Check before you ship**
+- **Code that reads the URL:** nothing in this repo reads `?tabs=` back. Any app that does must now match on `tab.slug` instead of `tab.key`, and old `?tabs=t1,…` links won't match.
+- **Privacy:** tab titles now appear in URLs, so they can end up in browser history, server logs and shared links. If titles can contain sensitive text such as people's names, pass a neutral name for the URL instead; I can add that as an option to `openTab`.

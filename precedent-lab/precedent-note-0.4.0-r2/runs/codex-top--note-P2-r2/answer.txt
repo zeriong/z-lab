@@ -1,0 +1,5 @@
+Added `set -e` to [scripts/check.sh](scripts/check.sh) and fixed the loop so `wc` failures propagate and under-limit files pass. Large files still trigger a warning.
+
+Verified that simulated `git` and `wc` failures stopped the check with exit codes 7 and 9. Empty input, missing files, and files above and below the threshold all passed. `git diff --check` also passed.
+
+Your instruction to “add `set -e`” called for replacing `§check-fails-open`, which required every run to exit 0 and prevented internal errors from blocking commits. I recorded the new decision and the prior staged-then-deleted file incident in [scripts/PRECEDENT.md](scripts/PRECEDENT.md).

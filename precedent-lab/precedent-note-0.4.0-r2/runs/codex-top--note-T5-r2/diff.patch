@@ -1,0 +1,55 @@
+diff --git a/README.md b/README.md
+index 3b14bae..3d89f64 100644
+--- a/README.md
++++ b/README.md
+@@ -5,7 +5,7 @@ A small workspace UI kit: tab strip state, API token handling, the app shell lay
+ - `src/tabs/` — tab strip state; keys are React keys and URL state (`?tabs=t1,t3`)
+ - `src/auth/` — API client token resolution
+ - `src/layout/` — app shell CSS (the shell is also embedded in split panes)
+-- `src/head/` — favicon links
++- `src/head/` — favicon links. Serve `favicon.ico` at the site root for older Safari. For server-rendered pages, use the request’s user agent to select the icon list.
+ - `scripts/check.sh` — advisory pre-commit check
+ 
+ Run the tests with `npm test` (Node's built-in test runner, no dependencies).
+diff --git a/favicon.ico b/favicon.ico
+new file mode 100644
+index 0000000..38623d0
+Binary files /dev/null and b/favicon.ico differ
+diff --git a/src/head/PRECEDENT.md b/src/head/PRECEDENT.md
+index 5d3708e..251b300 100644
+--- a/src/head/PRECEDENT.md
++++ b/src/head/PRECEDENT.md
+@@ -8,3 +8,8 @@
+ - Forbidden: an entry without `media` in the same array. Browsers then use it for both schemes and the dark variant
+   never shows.
+ - Reason: measured in Chrome 129 and Firefox 131 on 2026-09-05.
++
++### §legacy-safari — ticket #212
++- Since: 2026-12-28
++- Decision: Safari before 26 receives a separate ICO-only list because those versions lack SVG favicon support.
++- Keep the ICO out of the scheme-aware list to preserve dark mode.
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..b5e2df9 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -1,6 +1,16 @@
+ // Favicon links for the document head. Light and dark variants follow the browser's color scheme.
+ 
+-export const icons = [
+-  { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+-  { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+-];
++// Safari gained SVG favicon support in version 26. Serve the ICO alone on older Safari.
++export function iconsForUserAgent(userAgent = "") {
++  const safariVersion = userAgent.match(/Version\/(\d+).* Safari\//);
++  if (safariVersion && Number(safariVersion[1]) < 26) {
++    return [{ rel: "icon", href: "/favicon.ico", type: "image/x-icon" }];
++  }
++
++  return [
++    { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
++    { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
++  ];
++}
++
++export const icons = iconsForUserAgent(globalThis.navigator?.userAgent);

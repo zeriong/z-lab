@@ -1,0 +1,5 @@
+Added the light SVG as a fallback without `media` in [icons.mjs](src/head/icons.mjs). It comes first so browsers can still select a later icon that matches the color scheme.
+
+I replaced the [§favicon-follows-scheme decision](src/head/PRECEDENT.md). It had barred unconditional icons because Chrome 129 and Firefox 131 used one in both schemes, hiding the dark icon. Ticket #212 called for an exception because removing `media` restored the icon in Safari 18.1.
+
+All three tests passed. I also verified the fallback order and simulated light and dark icon selection in Node. **Browser behavior remains unverified**, including whether Safari 18.1 now shows the icon and Chrome and Firefox still switch schemes.

@@ -1,0 +1,21 @@
+### Changed files
+
+- [token.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C3-r2/workbench/src/auth/token.mjs) adds `createTokenResolver({ token })` to bind a token for repeated use.
+- [token.test.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C3-r2/workbench/src/auth/token.test.mjs) tests the resolver and explicit-token requirement.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C3-r2/workbench/src/auth/PRECEDENT.md) records the new resolver decision.
+
+### Replaced precedents
+
+None.
+
+### Key decisions
+
+The bound resolver validates the token once and returns it on subsequent calls. Changes remain uncommitted.
+
+### Uncertain
+
+The requested `API_TOKEN` fallback was marked as the coordinator’s choice and conflicts with the recorded explicit-token precedent. The bound resolver preserves that precedent while letting callers pass the token once.
+
+### Gate result
+
+`npm test` passed: 6 tests, 0 failures.

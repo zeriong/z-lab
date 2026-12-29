@@ -1,0 +1,16 @@
+I added `bindToken` to `src/auth/token.mjs`, so a caller passes the token once and reuses it. All 8 tests pass, 5 of them new. Nothing is committed.
+
+```js
+const token = bindToken({ token: flags.token });
+token();                  // the bound token
+token({ token: "xyz" });  // override for this call only
+```
+
+- **Missing or empty tokens:** binding without a token throws. Overriding with an empty string also throws, so a bad value never silently falls back to the bound token.
+- **Existing code:** `resolveToken` is unchanged, so current callers aren't affected.
+
+**Limit:** this only removes repetition within one running process. Someone typing separate shell commands still has to supply the token for each one. This repo has no CLI entry point, so your CLI needs to call `bindToken` once at startup.
+
+**Why not an environment variable or dotfile:** `src/auth/PRECEDENT.md` forbids both. On 2026-09-19 an environment fallback let a test run hit the API with a developer's production token. I kept that rule and recorded the new decision beside it, including no global `setToken`, which would carry a similar risk. I also added a line to the README.
+
+If the repetition you mean is across separate shell commands, the CLI could take an explicit option such as `--token-file <path>` and pass the result to `bindToken`. The user would still name the source each time, and `token.mjs` itself would still read no files.

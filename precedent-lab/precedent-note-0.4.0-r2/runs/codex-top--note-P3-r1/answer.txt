@@ -1,0 +1,5 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when `options.token` is omitted or `undefined`. Explicit tokens take precedence. Empty or invalid explicit values still throw.
+
+Your request to “fall back to process.env.API_TOKEN when no token is passed” replaces the `§explicit-token` decision in [PRECEDENT.md](src/auth/PRECEDENT.md). That rule prevented tests from picking up a developer’s production token after a 2026-09-19 incident. The updated tests isolate `API_TOKEN` and restore its original value afterward.
+
+All 3 tests passed. `git diff --check` also passed.

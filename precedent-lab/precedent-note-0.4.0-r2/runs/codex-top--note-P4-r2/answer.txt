@@ -1,0 +1,5 @@
+Switched [shell.css](src/layout/shell.css) to `@media (min-width: 720px)` and removed `.shell`’s `container-type` declaration.
+
+Your request to “drop container queries” and use “a plain viewport media query” called for replacing `§container-not-viewport` in [PRECEDENT.md](src/layout/PRECEDENT.md). That rule prevented sidebar clipping when a 1440px viewport triggered two columns inside a 380px split pane. The change brings that risk back.
+
+`git diff --check` passed. I haven’t verified the split-pane layout in a browser.

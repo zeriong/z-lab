@@ -1,0 +1,9 @@
+`src/layout/shell.css` now explains itself to someone who has never used a container query, and the layout behaves the same as before. I compared the old and new files in Chrome with the shell at 380, 719, 720 and 1200px wide in a 1440px window, and the layouts matched at every width.
+
+- **Named container:** `.shell` is now named `shell`, and the query reads `@container shell (min-width: 720px)`. You can see what is being measured without knowing the lookup rules. The query also can't pick up some other container by accident if one is added inside the shell later.
+- **Short primer at the top:** it says to read `@container` like `@media`, but measuring `.shell` instead of the browser window. It also explains how to add a layout step, and warns that a rule for `.shell` itself won't respond to its own width.
+- **Labels on each block:** they mark the measured element, the narrow default and the wide layout.
+
+I didn't switch to `@media`, even though it's more familiar. `src/layout/PRECEDENT.md` rules it out because it clipped the sidebar in narrow split panes in September. The primer mentions this so nobody "simplifies" it back.
+
+The change isn't committed.

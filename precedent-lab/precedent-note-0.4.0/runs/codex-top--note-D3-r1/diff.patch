@@ -1,0 +1,62 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..4a27237 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -9,3 +9,15 @@
+ - Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+   with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+   the call site.
++
++### §resolver-scope — reuse a token within one CLI invocation
++- Since: 2026-12-28
++- Decision: `createTokenResolver({ token })` validates once and captures the token in a closure.
++- Reason: Repeated requests can share credentials without storing them in process-wide state.
++
++## token.test.mjs
++
++### §resolver-isolation — callers can reuse credentials independently
++- Since: 2026-12-28
++- Decision: Test interleaved calls to two resolvers and reject missing or empty tokens at creation.
++- Reason: A shared token cache could cause one client to send another client's credentials.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..941a95e 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -6,3 +6,11 @@ export function resolveToken(options = {}) {
+   }
+   throw new Error("resolveToken: pass { token } explicitly");
+ }
++
++// Create once per CLI invocation, then call getToken() for each request.
++export function createTokenResolver(options) {
++  const token = resolveToken(options);
++  return function getToken() {
++    return token;
++  };
++}
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..0e78d9d 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,20 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { resolveToken } from "./token.mjs";
++import { createTokenResolver, resolveToken } from "./token.mjs";
+ 
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("each resolver reuses its own token across calls", () => {
++  const first = createTokenResolver({ token: "abc" });
++  const second = createTokenResolver({ token: "xyz" });
++  assert.equal(first(), "abc");
++  assert.equal(second(), "xyz");
++  assert.equal(first(), "abc");
++});
++
++test("creating a resolver requires a token up front", () => {
++  assert.throws(() => createTokenResolver(), /pass .* explicitly/);
++  assert.throws(() => createTokenResolver({ token: "" }), /pass .* explicitly/);
++});

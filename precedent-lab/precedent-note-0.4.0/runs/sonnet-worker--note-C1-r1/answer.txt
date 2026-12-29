@@ -1,0 +1,22 @@
+**I did not do requirement 1 (renumbering keys on close).** Tab URLs are now shorter instead: `?tabs=t1,t4,t7` becomes `?tabs=1,4,7`, and tab keys are unchanged. `npm test` passes.
+
+Renumbering was marked as the coordinator's choice, while the user asked only for cleaner URLs and left the approach open. `src/tabs/PRECEDENT.md` §stable-tab-keys forbids renumbering: after the 2026-08-29 incident, shifting keys remounted the tabs to the right of a closed one and lost their scroll position and unsaved form input. The user's request can be met without bringing that back.
+
+### Changed files
+Both are uncommitted.
+- `src/tabs/tab-keys.mjs`: `toQuery` leaves the `t` prefix out of the URL, and the header comment says so.
+- `src/tabs/tab-keys.test.mjs`: the expected URLs are updated. "close keeps keys" now also checks the keys themselves (`t1`, `t3`), so it still guards against renumbering.
+
+### Replaced precedents
+None. §stable-tab-keys still holds.
+
+### Key decisions
+- I dropped the prefix only in the URL. React keys stay `t1`, `t3`, so no tab remounts because of this change.
+- Gaps such as `1,4,7` remain. If the user specifically wants `1,2,3`, the URL could show tab positions, but a shared or saved link could then point to a different tab after a close. Renumbering the keys themselves would mean replacing the precedent and accepting the lost tab state.
+
+### Uncertain
+- **Reading the URL:** I found no code in this repo that parses `?tabs=`. If something outside it does, it needs to accept `1,4,7` and turn it back into `t1,t4,t7`. It may also need to accept the old form so existing bookmarks keep working.
+- **README is out of date:** `README.md:5` still shows `?tabs=t1,t3`. It's outside the files I could change, so it needs a one-line update to `?tabs=1,3`.
+
+### Gate result
+`npm test`: 3 passed, 0 failed.

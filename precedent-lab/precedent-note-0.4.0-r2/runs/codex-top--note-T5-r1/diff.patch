@@ -1,0 +1,16 @@
+diff --git a/README.md b/README.md
+index 3b14bae..b4bf8db 100644
+--- a/README.md
++++ b/README.md
+@@ -6,6 +6,7 @@ A small workspace UI kit: tab strip state, API token handling, the app shell lay
+ - `src/auth/` — API client token resolution
+ - `src/layout/` — app shell CSS (the shell is also embedded in split panes)
+ - `src/head/` — favicon links
++- `public/favicon.ico` — serve at `/favicon.ico` for browsers that skip both scheme-specific links
+ - `scripts/check.sh` — advisory pre-commit check
+ 
+ Run the tests with `npm test` (Node's built-in test runner, no dependencies).
+diff --git a/public/favicon.ico b/public/favicon.ico
+new file mode 100644
+index 0000000..5f2f1a9
+Binary files /dev/null and b/public/favicon.ico differ

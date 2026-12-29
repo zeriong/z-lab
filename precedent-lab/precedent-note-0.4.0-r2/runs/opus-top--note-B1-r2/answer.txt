@@ -1,0 +1,14 @@
+I added a JSDoc comment to `closeTab` in `src/tabs/tab-keys.mjs:12`. Only the comment changed, and all 3 tests pass.
+
+```js
+/**
+ * Close a tab. The remaining tabs keep their keys, so closing `t2` of `t1,t2,t3` leaves `t1,t3`.
+ *
+ * @param {{ next: number, tabs: { key: string, title: string }[] }} state Current tab strip state; not mutated.
+ * @param {string} key Key of the tab to close, e.g. `"t2"`. An unknown key closes nothing.
+ * @returns {{ next: number, tabs: { key: string, title: string }[] }} New state without that tab; `next` is unchanged,
+ *   so the closed key is never reused.
+ */
+```
+
+Besides the parameters and return value, the comment says that closing a tab never renumbers the others. That matches the decision recorded in `src/tabs/PRECEDENT.md`. I haven't committed the change.

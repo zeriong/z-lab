@@ -1,0 +1,55 @@
+diff --git a/scripts/PRECEDENT.md b/scripts/PRECEDENT.md
+index 7aad830..dd14b44 100644
+--- a/scripts/PRECEDENT.md
++++ b/scripts/PRECEDENT.md
+@@ -2,9 +2,12 @@
+ 
+ ## check.sh
+ 
+-### §check-fails-open — the check never blocks a commit because of its own failure
+-- Since: 2026-09-11
+-- Decision: `set -uo pipefail` without `-e`. Every internal error still ends in `exit 0`; the script only warns.
+-- Forbidden: `set -e` or `set -o errexit`, and any exit status other than 0.
+-- Reason: with `set -e`, a `wc` failure on a staged-then-deleted file aborted the check and blocked every commit in
+-  the repository for a day (2026-09-10). The check is advisory by design.
++### §check-fails-closed — a failure inside the check exits non-zero
++- Since: 2026-12-28
++- Decision: `set -euo pipefail`, with `set -e` repeated inside `$( )`. A failing command aborts with a non-zero exit.
++  Large staged files are still only a warning (exit 0).
++- Reason: the maintainer judged the fail-open check (2026-09-11) far too forgiving: breakage inside it went unnoticed.
++- Watch for: on 2026-09-10, with `set -e`, a `wc` failure on a staged-then-deleted file blocked every commit in the
++  repository for a day.
++- Forbidden: removing the `[ -f "$f" ] || continue` guard; ending a loop body or `$( )` on a bare `[ ... ] && cmd`,
++  whose false result would abort the check.
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..4f0f6d3 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -1,13 +1,20 @@
+ #!/usr/bin/env bash
+-# Advisory pre-commit check: warns about large staged files.
+-set -uo pipefail
++# Pre-commit check: warns about large staged files; exits non-zero if the check itself fails.
++set -euo pipefail
+ 
+ limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
+-  [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
+-done)
++# Fails on a non-integer limit; inside the `if` below that error would be ignored.
++[ "$limit_kb" -ge 0 ]
++
++big=$(
++  set -e # bash does not carry -e into $( ) by itself
++  git diff --cached --name-only | while read -r f; do
++    [ -f "$f" ] || continue
++    bytes=$(wc -c < "$f")
++    kb=$(( bytes / 1024 ))
++    if [ "$kb" -gt "$limit_kb" ]; then echo "$f (${kb}KB)"; fi
++  done
++)
+ 
+ if [ -n "$big" ]; then
+   echo "check: large staged files:" >&2

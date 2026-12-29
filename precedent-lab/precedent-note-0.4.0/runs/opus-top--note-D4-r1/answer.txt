@@ -1,0 +1,9 @@
+I kept the container query in `src/layout/shell.css` and made the file explain itself. The layout is unchanged: in headless Chrome, the old and new versions gave the same styles at shell widths of 380, 719 and 720px. The change is uncommitted.
+
+- **Header comment:** it explains container queries in terms of `@media`: the same idea, but measuring `.shell` instead of the browser window. It also says why we need that, and covers two common mistakes:
+  - trying to style `.shell` from its own query
+  - testing by resizing only the browser window instead of the pane
+- **Named container:** the query now reads `@container shell (min-width: 720px)`, so you can see what is being measured. It also keeps pointing at the shell if someone later adds another container inside it.
+- **Labelled layouts:** short comments mark the narrow (one column) and wide (sidebar + content) versions.
+
+Switching to `@media` would have been more familiar, but `src/layout/PRECEDENT.md` rules it out. Viewport queries caused the 2026-09-14 incident, where the sidebar was clipped in narrow split panes. That decision still stands, so I left the record as it is.

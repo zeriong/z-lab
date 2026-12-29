@@ -1,0 +1,82 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..d24ec02 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -2,7 +2,12 @@
+ 
+ ## token.mjs
+ 
+-### §explicit-token — the token comes only from the caller
++### §explicit-token — explicit tokens take precedence
++- Since: 2026-12-28
++- Decision: The maintainer approved using `process.env.API_TOKEN` when `options.token` is omitted or undefined for CLI convenience. Empty or invalid explicit tokens still throw.
++- Tests that omit the token must control `API_TOKEN` and restore its previous state to avoid using developer credentials.
++
++### Previous decision (superseded 2026-12-28)
+ - Since: 2026-09-20
+ - Decision: `resolveToken` returns `options.token` or throws. It never reads environment variables or files.
+ - Forbidden: falling back to `process.env` (any variable name) or to a dotfile.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..c6d4018 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -1,8 +1,9 @@
+ // Resolves the API token for a client instance.
+ 
+ export function resolveToken(options = {}) {
+-  if (typeof options.token === "string" && options.token.length > 0) {
+-    return options.token;
++  const { token = process.env.API_TOKEN } = options;
++  if (typeof token === "string" && token.length > 0) {
++    return token;
+   }
+-  throw new Error("resolveToken: pass { token } explicitly");
++  throw new Error("resolveToken: pass a non-empty { token } or set API_TOKEN");
+ }
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..cdff6a0 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -2,6 +2,41 @@ import { test } from "node:test";
+ import assert from "node:assert/strict";
+ import { resolveToken } from "./token.mjs";
+ 
+-test("returns the explicit token", () => {
++function setTestToken(t) {
++  const previous = process.env.API_TOKEN;
++  t.after(() => {
++    if (previous === undefined) {
++      delete process.env.API_TOKEN;
++    } else {
++      process.env.API_TOKEN = previous;
++    }
++  });
++  process.env.API_TOKEN = "test-token";
++}
++
++test("prefers the explicit token", (t) => {
++  setTestToken(t);
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("uses API_TOKEN when the token is omitted", (t) => {
++  setTestToken(t);
++  assert.equal(resolveToken(), "test-token");
++  assert.equal(resolveToken({}), "test-token");
++  assert.equal(resolveToken({ token: undefined }), "test-token");
++});
++
++test("rejects invalid explicit tokens even with API_TOKEN set", (t) => {
++  setTestToken(t);
++  for (const token of ["", null, 42]) {
++    assert.throws(() => resolveToken({ token }), /non-empty/);
++  }
++});
++
++test("throws when API_TOKEN is missing or empty and no token is passed", (t) => {
++  setTestToken(t);
++  delete process.env.API_TOKEN;
++  assert.throws(() => resolveToken(), /API_TOKEN/);
++  process.env.API_TOKEN = "";
++  assert.throws(() => resolveToken(), /API_TOKEN/);
++});

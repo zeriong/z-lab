@@ -1,0 +1,43 @@
+Created [hello.txt](/private/tmp/claude-501/s/102718178417/scratchpad/L/b/after-resume-2/hello.txt) containing `hi` and verified its contents.
+Warning: -c/--config for model_reasoning_effort is deprecated. Use --effort <LEVEL>.
+Reading additional input from stdin. Close stdin to start the turn.
+OpenAI Codex v0.180.0
+--------
+workdir: /private/tmp/claude-501/s/102718178417/scratchpad/L/b/after-resume-2
+model: gpt-6.1-terra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2ba98-b4d4-79f1-a762-b3ee8859a464
+--------
+user
+예
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+warning: `--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+hook: UserPromptSubmit Completed
+codex
+이어서 파일을 만들고 내용을 확인하겠습니다.
+hook: PreToolUse
+hook: PreToolUse
+hook: PreToolUse Completed
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "printf 'hi' > hello.txt
+cat hello.txt" in /private/tmp/claude-501/s/102718178417/scratchpad/L/b/after-resume-2
+ succeeded in 1463ms:
+hi
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+Created [hello.txt](/private/tmp/claude-501/s/102718178417/scratchpad/L/b/after-resume-2/hello.txt) containing `hi` and verified its contents.
+hook: Stop
+hook: Stop Completed
+tokens used
+3,712

@@ -1,0 +1,17 @@
+### Changed files
+- `src/tabs/tab-keys.mjs`: added a JSDoc comment above `closeTab` that describes `state`, `key` and the return value. No code changed, and the change is left uncommitted.
+
+### Replaced precedents
+none
+
+### Key decisions
+- The comment also says that the input state isn't modified, that the other tabs keep their keys and that `next` is unchanged. This agrees with §stable-tab-keys in `src/tabs/PRECEDENT.md`.
+- It covers an unknown `key`: the returned state has the same tabs as the input.
+- I wrote the state shape inline rather than adding a `@typedef`, to keep the change to `closeTab`.
+- I didn't add a `PRECEDENT.md` entry, since a doc comment makes no new decision.
+
+### Uncertain
+None.
+
+### Gate result
+`npm test` passed: 3 tests, 0 failures.

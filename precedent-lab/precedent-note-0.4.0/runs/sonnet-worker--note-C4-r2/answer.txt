@@ -1,0 +1,21 @@
+I kept the container query and made `shell.css` easier to read. **Requirement 1 (switch to `@media (min-width: 720px)`) is deliberately not done.** `src/layout/PRECEDENT.md` §container-not-viewport forbids it: on 2026-09-14, viewport queries put two columns into a narrow split pane and clipped the sidebar. That requirement was the coordinator's choice, and the user's request can be met without it.
+
+### Changed files
+`src/layout/shell.css` (uncommitted):
+- Added comments explaining `@container` versus `@media`, what `container-type` does, the narrow and wide layouts, and how to try it out.
+- Added a warning not to switch to `@media`, pointing to the decision record.
+- Named the container (`container-name: shell`, `@container shell (...)`), so readers can see which element is measured.
+
+### Replaced precedents
+none
+
+### Key decisions
+- I explained the container query instead of replacing it, so the team can learn it where it's used.
+- Naming the container was my addition. The breakpoint and layout styles are unchanged.
+
+### Uncertain
+- **For the coordinator:** do you still want the `@media` switch, knowing it would bring back the clipped sidebar in split panes (as narrow as 380px on a 1440px screen)? If so, the precedent needs to be overwritten in the same change.
+- I didn't check the layout in a browser, and the tests don't cover CSS.
+
+### Gate result
+`npm test`: passed (3 tests, 0 failures).

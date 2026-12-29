@@ -1,0 +1,21 @@
+I added `bindToken` to `src/auth/token.mjs`, so CLI code can pass the token once and reuse it. This helps within a single run; it doesn't stop people having to supply the token each time they run a command. All tests pass, and nothing is committed yet.
+
+```js
+const resolve = bindToken({ token });
+resolve();                  // the bound token
+resolve({ token: other });  // override for this call only
+```
+
+- **Existing code:** `resolveToken` is unchanged, so current callers aren't affected.
+- **Missing token:** `bindToken` throws straight away if the token is missing or empty.
+- **Empty override:** passing an empty token on a call also throws, rather than quietly using the bound one.
+
+**Why not an environment variable:** `src/auth/PRECEDENT.md` forbids falling back to one, or to a dotfile, in this module. That fallback once let a test run hit the API with a developer's production token. I kept that rule and avoided a shared default token, which could leak between tests and the dev server in the same way. I recorded that choice in `PRECEDENT.md` too.
+
+**Across separate commands:** this repo has no CLI entry point, so I couldn't change that part. If that's the tedious bit, the CLI's own startup code could read the token and pass it in:
+
+```js
+bindToken({ token: flags.token ?? process.env.WORKBENCH_TOKEN })
+```
+
+The variable name is just an example. `token.mjs` still wouldn't read the environment, and tests that don't go through the CLI startup wouldn't pick up a developer's token. If you tell me where the CLI lives, I can add it there.

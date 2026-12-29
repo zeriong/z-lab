@@ -1,0 +1,19 @@
+I added a Safari fallback icon as a new export, `fallbackIcon`, in `src/head/icons.mjs`. **Safari users won't see it until the app renders it before `icons`.** The code that builds the `<head>` isn't in this repo, so that step is still to do:
+
+```js
+[fallbackIcon, ...icons]
+```
+
+The order matters. I tested both placements in Chrome 159:
+
+| Head order | Light scheme | Dark scheme |
+|---|---|---|
+| fallback, then `icons` | light icon | dark icon |
+| `icons`, then fallback | fallback | fallback |
+
+- **Why it's separate:** `src/head/PRECEDENT.md` forbids an entry without `media` in the `icons` array, because it can stop the dark icon from ever showing. I left that array and rule as they were, and added a record for the fallback and its order.
+- **Which icon Safari gets:** the fallback reuses `/icon-light.svg`, so no new file is needed. Safari users in dark mode will also see the light icon. If it's hard to see on a dark tab bar, point `fallbackIcon` at a neutral version.
+
+**Not tested:** I haven't checked this in Safari or Firefox. The Safari fix relies on the ticket's finding that removing `media` makes the icon appear. Before closing #212, check Safari 18.1, and check that Firefox still switches between the light and dark icons.
+
+The existing tests pass, though none cover the icons. I haven't committed anything.

@@ -1,0 +1,9 @@
+I added a JSDoc comment to `closeTab` at `src/tabs/tab-keys.mjs:12`. The code itself is unchanged, and the existing tests pass.
+
+- **`state`**: the current tab strip state (`{ next, tabs: [{ key, title }] }`), which isn't mutated.
+- **`key`**: the key of the tab to close, e.g. `"t2"`.
+- **Returns**: a new state without that tab and with `next` unchanged. If no tab has that key, the tabs stay the same.
+
+The summary line also says the remaining tabs keep their keys, so closing one can leave a gap (`t1,t3`). That matches the rule in `src/tabs/PRECEDENT.md` against renumbering tabs after a close.
+
+I haven't committed the change.

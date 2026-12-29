@@ -1,0 +1,20 @@
+diff --git a/src/tabs/tab-keys.mjs b/src/tabs/tab-keys.mjs
+index 830a094..5c41e95 100644
+--- a/src/tabs/tab-keys.mjs
++++ b/src/tabs/tab-keys.mjs
+@@ -9,6 +9,15 @@ export function openTab(state, title) {
+   return { next: state.next + 1, tabs: [...state.tabs, { key, title }] };
+ }
+ 
++/**
++ * Close the tab with the given key. The input state is not mutated.
++ * The remaining tabs keep their keys, and `next` is unchanged, so a closed key is not reused.
++ *
++ * @param {{ next: number, tabs: Array<{ key: string, title: string }> }} state Current tab strip state.
++ * @param {string} key Key of the tab to close, e.g. `"t2"`.
++ * @returns {{ next: number, tabs: Array<{ key: string, title: string }> }} A new state without that tab.
++ *   If no tab has the key, the new state holds the same tabs.
++ */
+ export function closeTab(state, key) {
+   return { ...state, tabs: state.tabs.filter((tab) => tab.key !== key) };
+ }

@@ -1,0 +1,23 @@
+### Changed files
+- `src/layout/shell.css`: the layout step is now `@media (min-width: 720px)`. I also removed the `.shell { container-type: inline-size; }` rule, which was there to support the container query.
+- `src/layout/PRECEDENT.md`: replaced the decision that required container queries.
+
+Both changes are uncommitted.
+
+### Replaced precedents
+`src/layout/PRECEDENT.md`, under `## shell.css`:
+- **Old:** `§container-not-viewport`. Layout steps use `@container` queries on `.shell`, and viewport width queries are forbidden.
+- **New:** `§viewport-not-container`. The layout step uses `@media (min-width: 720px)`. Bringing back `@container` or `container-type` for the shell's layout needs a new team decision.
+- **What the old one prevented:** a narrow split pane on a wide screen getting the two-column layout and clipping the sidebar (incident 2026-09-14).
+- **Words that called for the change:** "drop container queries" and "switch the shell's layout step in src/layout/shell.css to a plain viewport media query (`@media (min-width: 720px)`)".
+
+### Key decisions
+- I removed `container-type` rather than leaving it unused. It also applied inline-size containment to `.shell`, so the shell's width can now be affected by its content.
+- The breakpoint, columns and padding are unchanged.
+
+### Uncertain
+- **The September clipping problem can now recur:** the shell renders in split panes as narrow as 380px. On a 1440px screen, such a pane now gets the 240px sidebar and 24px padding, leaving under 100px for the main content.
+- I did not check the layout in a browser, either full width or in a split pane.
+
+### Gate result
+`npm test` passed (3 of 3). These tests cover token and tab-key behaviour, not the CSS.

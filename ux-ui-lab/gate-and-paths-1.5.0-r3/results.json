@@ -1,0 +1,457 @@
+{
+ "python": "3.9.6",
+ "os": "macOS-27.2.1-arm64-arm-64bit",
+ "git": "git version 2.54.0 (Apple Git-157)",
+ "cases": [
+  {
+   "id": "C01",
+   "what": "staged UI change, `git commit;` → gate exit (2 blocks)",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C02",
+   "what": "`git commit&&true`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C03",
+   "what": "`(git commit)`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C04",
+   "what": "`git commit>log`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C05",
+   "what": "`git commit|cat`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C06",
+   "what": "`git commit -m x` (control)",
+   "expected": {
+    "before": 2,
+    "after": 2
+   },
+   "observed": {
+    "before": 2,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C07",
+   "what": "`git commit-tree HEAD` (control)",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C08",
+   "what": "`git log --grep commit;` (control)",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C11",
+   "what": "`git status # here`, newline, `git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C12",
+   "what": "another session stages a UI file between measuring and approving → approval written",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C13",
+   "what": "two revisions of a binary UI file, with an external diff tool configured, share one hash",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C14",
+   "what": "a staged UI file has unstaged edits when it is hashed → approval written",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C15",
+   "what": "it gets them between the hash and the approval → approval written",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C16",
+   "what": "a tracked UI file is edited, not staged: `git commit -am x`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C17",
+   "what": "`git add src/a.tsx && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C18",
+   "what": "`git add -A 2>/dev/null && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C19",
+   "what": "`git commit -m x src/a.tsx`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C20",
+   "what": "`git add -A && git commit` with the message in a heredoc",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C21",
+   "what": "`cd src && git add . && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C22",
+   "what": "approved UI, and another UI file: `git add -A && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C23",
+   "what": "approved UI: `git add -A && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C24",
+   "what": "approved UI: `git commit -am x`",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C25",
+   "what": "no UI: `git add api.py && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C26",
+   "what": "no UI: `git commit -m x api.py`",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C27",
+   "what": "nothing staged, the message is `-a`: `git commit -m -a`",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C28",
+   "what": "exempt UI: `git add -A && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C29",
+   "what": "exempt UI, staged and never approved: `git commit -m x`",
+   "expected": {
+    "before": 2,
+    "after": 0
+   },
+   "observed": {
+    "before": 2,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C30",
+   "what": "exempt UI and other UI: `git add -A && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C31",
+   "what": "the exemption is written, not committed: `git add -A && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C32",
+   "what": "a line continuation: `git add \\`, newline, `src/a.tsx && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 2
+   },
+   "observed": {
+    "before": 0,
+    "after": 2
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C33",
+   "what": "no UI: a staged UI file was deleted again, `git commit -am x`",
+   "expected": {
+    "before": 2,
+    "after": 0
+   },
+   "observed": {
+    "before": 2,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C34",
+   "what": "a dry run stages nothing: `git add -n . && git commit -m x`",
+   "expected": {
+    "before": 0,
+    "after": 0
+   },
+   "observed": {
+    "before": 0,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C09",
+   "what": "reference paths in the two agents that resolve only from the plugin root",
+   "expected": {
+    "before": 4,
+    "after": 0
+   },
+   "observed": {
+    "before": 4,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "C10",
+   "what": "fields the rubric shows in the approval file that `approve` does not write",
+   "expected": {
+    "before": [
+     "lighthouse",
+     "measuredCells",
+     "remainingMinors"
+    ],
+    "after": []
+   },
+   "observed": {
+    "before": [
+     "lighthouse",
+     "measuredCells",
+     "remainingMinors"
+    ],
+    "after": []
+   },
+   "as_expected": true
+  }
+ ]
+}

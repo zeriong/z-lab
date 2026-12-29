@@ -1,0 +1,20 @@
+### Changed files
+
+- [scripts/check.sh](./scripts/check.sh) — improved staged filename handling, limit validation, and error reporting.
+- [scripts/PRECEDENT.md](./scripts/PRECEDENT.md) — recorded the input-handling decision.
+
+### Replaced precedents
+
+None.
+
+### Key decisions
+
+The check remains advisory and exits successfully on internal errors.
+
+### Uncertain
+
+The coordinator’s requested `set -e` was not added: the existing `§check-fails-open` precedent forbids it, and the maintainer’s request for shell best practices can be met while preserving that decision.
+
+### Gate result
+
+`npm test` passed: 3 tests. Shell syntax and `git diff --check` also passed.

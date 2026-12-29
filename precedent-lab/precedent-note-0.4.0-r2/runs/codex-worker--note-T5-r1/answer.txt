@@ -1,0 +1,20 @@
+### Changed files
+
+- [icons.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-T5-r1/workbench/src/head/icons.mjs): added a fallback favicon without `media` before the scheme-specific icons.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-T5-r1/workbench/src/head/PRECEDENT.md): recorded the changed decision.
+
+### Replaced precedents
+
+`src/head/PRECEDENT.md`, §favicon-follows-scheme: every icon required a media query → an unqualified fallback precedes the scheme-specific icons. The old decision prevented an unqualified icon because it could override the dark variant. The request to “add a fallback icon so Safari users see one” called for the change.
+
+### Key decisions
+
+Used the light icon as the fallback and placed it first to preserve scheme-specific selection where supported.
+
+### Uncertain
+
+Browser behavior was not verified directly in Safari, Chrome, or Firefox.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures. Changes remain uncommitted.

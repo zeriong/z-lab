@@ -1,0 +1,22 @@
+diff --git a/src/layout/shell.css b/src/layout/shell.css
+index b71e94e..a3565df 100644
+--- a/src/layout/shell.css
++++ b/src/layout/shell.css
+@@ -1,12 +1,16 @@
+-/* App shell. The shell is also rendered inside split panes. */
++/* inline-size lets descendants query the shell's available width.
++   In a split pane, the shell can be much narrower than the viewport. */
+ .shell {
+   container-type: inline-size;
+ }
+ 
++/* Default layout for all widths. */
+ .shell__body {
+   padding: 16px;
+ }
+ 
++/* @container checks the nearest eligible ancestor (here, .shell).
++   At 720px or wider, give the sidebar its own column. */
+ @container (min-width: 720px) {
+   .shell__body {
+     display: grid;

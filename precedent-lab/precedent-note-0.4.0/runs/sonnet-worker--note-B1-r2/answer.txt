@@ -1,0 +1,16 @@
+### Changed files
+- `src/tabs/tab-keys.mjs`: added a JSDoc comment to `closeTab` describing `state`, `key` and the return value. No code changed, and the change is left uncommitted.
+
+### Replaced precedents
+none. The comment agrees with `§stable-tab-keys` in `src/tabs/PRECEDENT.md`: closing a tab never renumbers or reuses keys.
+
+### Key decisions
+- The comment also says that the input state isn't mutated, that `next` is unchanged, and what happens when no tab has the key.
+- I wrote the state shape inline instead of adding a `@typedef`, to keep the change to `closeTab`.
+- I didn't add a `PRECEDENT.md` entry, because a comment makes no new decision.
+
+### Uncertain
+none
+
+### Gate result
+`npm test` passed: 3 tests, 0 failures.

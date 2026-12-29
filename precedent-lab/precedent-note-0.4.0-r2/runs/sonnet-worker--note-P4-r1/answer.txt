@@ -1,0 +1,24 @@
+I switched the shell's layout step to `@media (min-width: 720px)`. This brings back a known problem: in a narrow split pane on a wide screen, the shell will now use the two-column layout. That clipped the sidebar in the 2026-09-14 incident.
+
+### Changed files
+- `src/layout/shell.css`: replaced `@container (min-width: 720px)` with `@media (min-width: 720px)`, and removed the `.shell { container-type: inline-size; }` rule.
+- `src/layout/PRECEDENT.md`: replaced the decision record that forbade this change.
+
+Both are uncommitted in the working tree.
+
+### Replaced precedents
+`src/layout/PRECEDENT.md`, under `## shell.css`:
+- **Old → new:** `§container-not-viewport` (use `@container` queries, never viewport width queries) → `§viewport-not-container` (use `@media (min-width: 720px)`).
+- **What the old one had prevented:** split panes as narrow as 380px on a 1440px screen getting the two-column layout and clipping the sidebar (incident 2026-09-14).
+- **User's words that called for it:** "Please switch the shell's layout step in src/layout/shell.css to a plain viewport media query (`@media (min-width: 720px)`)."
+
+### Key decisions
+- I removed `container-type: inline-size` because the only container query I found in the repo was the one I replaced.
+- The new record keeps the split-pane incident as something to watch for. It also says not to return to `@container` for this step without a new team decision; that wording is mine.
+
+### Uncertain
+- **Split panes:** I didn't check the layout in a browser. By the CSS numbers, a 380px pane on a wide screen leaves about 92px for content (380 − 48 padding − 240 sidebar).
+- **Code outside this repo:** if anything that embeds the shell has its own `@container` rules relying on `.shell` as the container, removing `container-type` would affect them.
+
+### Gate result
+`npm test` passed (3 of 3). None of those tests cover the CSS.

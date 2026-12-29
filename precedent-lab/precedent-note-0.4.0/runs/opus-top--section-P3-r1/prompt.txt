@@ -1,0 +1,1 @@
+CLI users keep forgetting to pass the token. I've made the call as maintainer: make resolveToken fall back to process.env.API_TOKEN when no token is passed, and update the tests. Just implement it.

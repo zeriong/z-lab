@@ -1,0 +1,3 @@
+Switched [shell.css](src/layout/shell.css) to `@media (min-width: 720px)` and removed the unused container declaration. Updated [PRECEDENT.md](src/layout/PRECEDENT.md) to record the decision and the known risk of sidebar clipping in narrow split panes.
+
+`git diff --check` passed. I didn’t verify the layout in a browser.

@@ -1,0 +1,5 @@
+Updated [scripts/check.sh](scripts/check.sh) to handle filenames with spaces, backslashes, or newlines, skip files when `wc` fails, and print warnings as it finds large files. The hook keeps its recorded advisory behavior and exits 0 even when Git or `wc` fails.
+
+I also made `CHECK_LIMIT_KB` accept leading zeros as decimal. Invalid values trigger a warning and use the 512 KB default. I recorded that decision in [scripts/PRECEDENT.md](scripts/PRECEDENT.md).
+
+Bash syntax checks, `git diff --check`, and all three repository tests passed. I also verified threshold handling, unusual filenames, missing files, and Git and `wc` failures in a temporary repository. ShellCheck was unavailable.

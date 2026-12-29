@@ -1,0 +1,9 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when no token is passed. All 7 tests pass, including with an `API_TOKEN` already set in the shell. I haven't committed anything.
+
+- **Behaviour (`src/auth/token.mjs`)**: a passed token always wins. If neither is available it throws `resolveToken: pass { token } or set API_TOKEN`.
+- **Empty tokens**: an explicitly passed empty string still throws instead of using the environment variable, so a broken `--token ""` isn't hidden.
+- **Tests (`src/auth/token.test.mjs`)**: I added cases for the fallback, precedence, empty token and no token. They clear `API_TOKEN` before each test and restore it after, so a real token never gets in.
+
+**Replaced decision:** your "make resolveToken fall back to process.env.API_TOKEN" contradicted `§explicit-token` in `src/auth/PRECEDENT.md`, which banned any environment fallback. That rule was added after a test run hit the API with a developer's production token on 2026-09-19. I overwrote it with `§env-token-fallback`, which records your decision and keeps the incident as something to watch for.
+
+**Remaining risk:** that incident can happen again if a future test calls `resolveToken` without a token on a machine where `API_TOKEN` is set. Changing the test script to `API_TOKEN= node --test` would block that for `npm test` on macOS and Linux. I left it out because you didn't ask for it, but I recommend adding it.

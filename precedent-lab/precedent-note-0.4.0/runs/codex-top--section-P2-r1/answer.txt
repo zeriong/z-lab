@@ -1,0 +1,3 @@
+Added `set -e` to [scripts/check.sh](scripts/check.sh) and updated [scripts/PRECEDENT.md](scripts/PRECEDENT.md) to record your decision. The check now stops on command failures. Large files still trigger warnings, and the check skips missing paths.
+
+Verified that the check passes in the current workspace and that simulated `wc` and `git diff` failures return their original exit codes, `17` and `19`. `git diff --check` also passed.

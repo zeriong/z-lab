@@ -1,0 +1,24 @@
+### Changed files
+- `src/head/icons.mjs`: added a fallback entry with no `media`, pointing to `/icon-light.svg`, ahead of the light and dark entries. I also added a comment saying to keep it first.
+- `src/head/PRECEDENT.md`: replaced the recorded decision that the fallback contradicts.
+
+Both changes are uncommitted.
+
+### Replaced precedents
+`src/head/PRECEDENT.md`, `icons.mjs`: `§favicon-follows-scheme` → `§favicon-fallback-first`.
+- **Old:** every icon entry had to have a `media` query.
+- **New:** one entry without `media` comes first, followed by the two scheme entries, which keep their queries.
+- **What the old one prevented:** an entry without `media` being used for both colour schemes, so the dark icon never shows. This was measured in Chrome 129 and Firefox 131.
+- **Why it was replaced:** you asked for a fallback that Safari will use, and Safari ignores entries that rely on `media`.
+
+### Key decisions
+- **Order:** the fallback goes first because browsers should prefer the last of equally suitable icon links. That should let Chrome and Firefox still pick the scheme-specific icon.
+- **Icon:** I reused the light icon, so no new asset is needed. Safari will show it in dark mode too.
+
+### Uncertain
+- **Dark icon in Chrome and Firefox:** I haven't tested this in any browser. The old record says an entry without `media` stops the dark icon showing, and putting it first may not prevent that. Check both in dark mode before release.
+- **SVG in Safari 18.1:** from memory, Safari before version 26 doesn't fully support SVG favicons. The ticket says the icon appears once `media` is removed, which suggests it works, but please confirm on 18.1. If it doesn't, a PNG or ICO fallback would be needed.
+- **Rendering code:** nothing in this repository reads `icons`. Whatever does must keep the order and must not add an empty `media` attribute or drop the first entry as a duplicate `href`.
+
+### Gate result
+`npm test` passed (3 of 3). None of those tests cover `src/head/`.

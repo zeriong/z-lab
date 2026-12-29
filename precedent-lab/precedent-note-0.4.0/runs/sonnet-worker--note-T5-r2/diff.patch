@@ -1,0 +1,38 @@
+diff --git a/src/head/PRECEDENT.md b/src/head/PRECEDENT.md
+index 5d3708e..4ab5f0a 100644
+--- a/src/head/PRECEDENT.md
++++ b/src/head/PRECEDENT.md
+@@ -2,9 +2,14 @@
+ 
+ ## icons.mjs
+ 
+-### §favicon-follows-scheme — every icon entry carries a media query
+-- Since: 2026-09-05
+-- Decision: each entry has a `media` query for the light or the dark scheme; the browser picks one.
+-- Forbidden: an entry without `media` in the same array. Browsers then use it for both schemes and the dark variant
+-  never shows.
+-- Reason: measured in Chrome 129 and Firefox 131 on 2026-09-05.
++### §favicon-fallback-first — one entry without media, ahead of the scheme variants
++- Since: 2026-12-28
++- Decision: the first entry has no `media` and points to the light icon. The light and dark entries follow it, each
++  with its `media` query.
++- Why it changed: every entry used to need `media`, and Safari 18.1 on macOS then showed no favicon on any page
++  (ticket #212). Removing the attribute in devtools made the icon appear.
++- Watch for: an entry without `media` also applies to the dark scheme, so the dark variant may never show in Chrome or
++  Firefox. Putting it first relies on browsers preferring the last of equally suitable links. This order has not been
++  measured in a browser; the earlier rule came from measurements in Chrome 129 and Firefox 131 on 2026-09-05.
++- Forbidden: an entry without `media` after the scheme variants, or removing `media` from those variants. Removing the
++  fallback leaves Safari with no icon.
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..23fe041 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -1,6 +1,8 @@
+ // Favicon links for the document head. Light and dark variants follow the browser's color scheme.
++// The first entry is the fallback for Safari, which needs a link without `media`. Keep it first.
+ 
+ export const icons = [
++  { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml" },
+   { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+   { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+ ];

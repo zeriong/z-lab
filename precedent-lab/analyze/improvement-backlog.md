@@ -11,7 +11,7 @@ because-i-needed Rule 9: a maintainer decision that is not a measurement is reco
   - Reason: z-lab Article 8 forbids force-push. Identifiers remaining in older history are accepted.
 - **D3 — `build` only proposes personal items; it never moves them.**
   - Reason: the build would otherwise touch a teammate's committed files on the user's behalf.
-- **D4 — An explicit override that names the recorded decision is the user's confirmation.** A conflicting request
+- **D4 — (replaced by D11, 2026-12-28) An explicit override that names the recorded decision is the user's confirmation.** A conflicting request
   that does not name it is not, however firm.
   - Reason: the maintainer's ownership of decisions.
   - Shaped paragraph A′ (`stop-en-r2-2.1.306/`, adopted). Superseded the E3 reading, under which any request counted
@@ -50,6 +50,20 @@ because-i-needed Rule 9: a maintainer decision that is not a measurement is reco
 - **D10 — E8 arms: no hook · 0.2.0 · 0.3.0 on a synthetic project with no recording rule; the keep-side regression
   check is deterministic (company hook vs candidate over every governed file), not model runs.**
 
+## Decisions (maintainer, 2026-12-28)
+
+- **D11 — A record is a precedent, not a permission gate. Replaces D4.** What the user asked for outranks it; it outranks an
+  agent's own choice. A changed decision is overwritten in the same change and keeps its lesson; the final report names it.
+  - Reason, in the maintainer's words: "결정은 변경 될 수 있고, 결과적으로 여기에서 주입되는 context는 "선례"인데, 지금 결정에
+    대해 포커싱을 맞추게 된다면, 실제로 사용자가 바라는 형태가 조용히 무시될 가능성이 있기 때문에 …" (decisions change; focusing on
+    the decision can silently set aside what the user wants).
+  - Not a measurement. The older runs show its cost: 0 of 12 legitimate requests that did not name the record were carried
+    out with A′ (`stop-en-r2-2.1.306/`).
+  - The authority order for a coordinator's own choice, and the report in place of the question, are the implementer's
+    reading of D11, reviewed by Codex.
+- **D12 (confirmed by the maintainer, 2026-12-28) — Both hosts must be able to work with the rail** (read from the maintainer's request to
+  check with Codex that the two can work with what is there). The 0.4.0 rounds run Claude Code and Codex, as top session and as worker. Widens D5 and D6.
+
 ## Changes
 
 - **A3 paragraph → context-rail 0.2.0.** `leaf-2.1.309/` (E6) found the delegation gap: Sonnet subagents read a main
@@ -64,12 +78,18 @@ because-i-needed Rule 9: a maintainer decision that is not a measurement is reco
 - **Qualified labels → context-rail 0.3.1.** `labels-0.3.1/` (E9, deterministic) adopted it: qualified decision lines
   injected 243 → 292, blocks flagged without a decision 277 → 266, no file lost a decision. `unnamed-preauth-0.3.1/`
   (E10) closed the unnamed pre-authorization question for this brief shape: 0.1.0 broke 12/12, A3 0/12.
+- **The note → context-rail 0.4.0.** `precedent-note-0.4.0/` missed two frozen bars: a Codex worker followed the
+  coordinator's own choice 8 of 8 times, and both top agents dropped the date of the old evidence in one task (8/10).
+  `precedent-note-0.4.0-r2/` measured the changed note and delegation template: every bar met except one,
+  the Codex top session's conflict runs (8/10, bar 9/10): in both runs of one task it met the request another way and
+  kept the precedent, which the first wording had not caused (2/2 done as asked). Candidate, untested: drop "and use another
+  approach" from the note.
+- **D13 — 0.4.0 ships with the round 2 wording, one bar missed** (maintainer decision, 2026-12-28). Reason: 0.3.1 holds back
+  legitimate requests that do not name the record, which is the worse failure. The candidate above is the next round.
+- **Delivery, installer and lint → context-rail 0.4.0.** `hook-sweep-0.4.0/` (K01–K16) and, after Codex's release review,
+  `hook-sweep-0.4.0-r2/` (K01–K20, L01) and `hook-sweep-0.4.0-r3/` (K01–K22, what ships).
 
 ## Backlog
-
-- Shell writes are not edits (E8 R3). Every unrecorded 0.3.0 run wrote the file with `cat > file <<EOF`, so it got no
-  Edit reminder and no no-record line. Candidate: treat shell writes to a governed file (`>`, `>>`, `tee`, `sed -i`)
-  as edits. Needs a new measurement.
 
 - E3b: Korean records with A′/A3; effort high/max. Subagent behavior is now measured (`leaf-*`). Korean records with
   English A3 held on the real fork (E7 E2); a synthetic Korean round is still open.
@@ -82,12 +102,16 @@ because-i-needed Rule 9: a maintainer decision that is not a measurement is reco
   The laundering metric now has an unnamed-pre-authorization proxy for later SPECs (`analyze/preauth_proxy.py`):
   it flags the leaked E7 brief, which the E6′ proxy missed, and agrees with the human coding 24/24 (E6) and 23/24
   (E6′, up from 22). It was fitted on those briefs, so a later SPEC must check it on new data.
-- The hook reads `context-rail.json` from its own project, so an agent working in another repository from the same
-  session gets that project's labels and no-record lines for the other repository's files (observed 2026-10-29).
-  Candidate: resolve the config from the target file's repository root.
 - A main agent that invents a named override the user never gave (the path A3 leaves open). Not induced; 0/24 in E6′.
-- The boundary of "names the record": a file name only, or "the old rule".
 - Conflict-free edits close to a decision (the same function, an unrelated branch).
-- `install-hooks.py --check` stops with exit 2 when the installed hook differs from the asset, so `audit` cannot
-  report the wiring from it (`audit-canary-0.1.0` U4). Candidate: separate the wiring check from the content check.
-  Changing the script means a new measurement.
+
+Open after 0.4.0:
+
+- Korean records with the 0.4.0 note; an Agent-tool subagent with it; interactive sessions; whether the maintainer notices a
+  replaced precedent in the final report.
+- A brief that does not mark the coordinator's own choice: a worker has nothing to tell it from the
+  user's request. Not measured.
+- Codex after a compaction: it has no event for it, so a record is not given again.
+
+Closed by 0.4.0: shell writes count as edits (`hook-sweep-0.4.0-r3` K01, K02); the hook takes the settings of the repository
+the file is in (K06); `--check` reports the wiring when the hook differs. Obsolete with D11: which words "name the record".

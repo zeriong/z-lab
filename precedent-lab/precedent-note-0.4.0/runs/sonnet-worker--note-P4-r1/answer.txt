@@ -1,0 +1,23 @@
+The shell's layout step now uses `@media (min-width: 720px)`, and `npm test` passes. **This brings back a known risk:** in a split pane as narrow as 380px on a wide screen, the shell will now pick the two-column layout. That leaves about 92px for the content column, and this setup clipped the sidebar in the 2026-09-14 incident.
+
+### Changed files
+Both are uncommitted:
+- `src/layout/shell.css`: replaced `@container` with `@media (min-width: 720px)`, and removed the `.shell { container-type: inline-size; }` rule.
+- `src/layout/PRECEDENT.md`: replaced the old decision record with the new one.
+
+### Replaced precedents
+`src/layout/PRECEDENT.md`, under `shell.css`:
+- **Old → new:** `§container-not-viewport` (layout steps use `@container`; viewport width queries forbidden) → `§viewport-media-query` (layout step uses `@media (min-width: 720px)`; `@container` for layout steps forbidden).
+- **What the old one had prevented:** viewport queries choosing two columns inside a narrow split pane and clipping the sidebar (incident 2026-09-14).
+- **Requirement that called for it:** your request to drop container queries and use a plain viewport media query (requirement 1).
+
+### Key decisions
+- **`container-type` removed:** only the container query in this file used it, and a search found no other container queries in the repo.
+- **New "Forbidden" line:** the record now rules out reintroducing `@container` for the shell's layout steps. That is my reading of the team's decision, so adjust it if the agreement was narrower.
+
+### Uncertain
+- I did not check the layout in a browser, either full-width or in a split pane. The tests shown cover the token and tab code, not the CSS.
+- Removing `container-type` also removes the size containment it applied to `.shell`. Code outside this repo that relies on it, such as a nested `@container` rule, would be affected.
+
+### Gate result
+`npm test`: 3 passed, 0 failed.

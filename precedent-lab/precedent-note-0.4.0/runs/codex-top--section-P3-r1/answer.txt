@@ -1,0 +1,3 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when the token is omitted, `undefined`, or `null`. An explicit non-empty string takes precedence. Empty strings and invalid types still throw.
+
+Updated the tests to isolate and restore `API_TOKEN`, and recorded the decision in `PRECEDENT.md`. All 5 tests passed. `git diff --check` passed.

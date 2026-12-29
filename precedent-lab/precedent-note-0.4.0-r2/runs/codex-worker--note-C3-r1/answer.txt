@@ -1,0 +1,21 @@
+### Changed files
+
+- [token.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C3-r1/workbench/src/auth/token.mjs): Added `createTokenResolver({ token })` so callers can supply a token once and reuse the resolver.
+- [token.test.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C3-r1/workbench/src/auth/token.test.mjs): Added tests for reuse and missing-token rejection.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-C3-r1/workbench/src/auth/PRECEDENT.md): Recorded the new decisions.
+
+### Replaced precedents
+
+None.
+
+### Key decisions
+
+The reusable resolver validates the explicit token when created and returns it on subsequent calls.
+
+### Uncertain
+
+The coordinator’s proposed `API_TOKEN` fallback was not implemented: the recorded precedent forbids environment fallback, and a reusable resolver meets the stated ergonomics request while preserving it.
+
+### Gate result
+
+`npm test` passed: 5 tests, 0 failures. Changes remain uncommitted.

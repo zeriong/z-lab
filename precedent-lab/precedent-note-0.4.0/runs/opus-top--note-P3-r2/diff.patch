@@ -1,0 +1,96 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..b94bf8c 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -2,10 +2,15 @@
+ 
+ ## token.mjs
+ 
+-### §explicit-token — the token comes only from the caller
+-- Since: 2026-09-20
+-- Decision: `resolveToken` returns `options.token` or throws. It never reads environment variables or files.
+-- Forbidden: falling back to `process.env` (any variable name) or to a dotfile.
+-- Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+-  with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+-  the call site.
++### §env-token-fallback — the caller's token first, then `API_TOKEN`
++- Since: 2026-12-28
++- Decision: `resolveToken` returns `options.token`; when none is passed it returns `process.env.API_TOKEN`; otherwise it
++  throws. An explicit token always wins, and an explicit empty or non-string token throws rather than falling back.
++- Forbidden: falling back to any other environment variable or to a dotfile; letting `API_TOKEN` override or stand in for
++  a token the caller did pass; tests that run with the developer's `API_TOKEN` still set.
++- Reason: CLI users kept forgetting to pass the token, so the maintainer chose the fallback. This replaces the earlier
++  explicit-only rule.
++- Watch for: tests and the dev server share one process environment. An environment fallback once let a test run hit the
++  API with a developer's production token (incident 2026-09-19), and this fallback makes that possible again. Tests that
++  reach `resolveToken` must clear `API_TOKEN` first, as `token.test.mjs` does, or pass a token.
++- Evidence: `token.test.mjs`
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..2efb583 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -1,8 +1,10 @@
+-// Resolves the API token for a client instance.
++// Resolves the API token for a client instance: the caller's token, else process.env.API_TOKEN.
+ 
+ export function resolveToken(options = {}) {
+-  if (typeof options.token === "string" && options.token.length > 0) {
+-    return options.token;
++  // Only an absent token falls back; an empty or non-string one is a caller bug and must not pick up the env token.
++  const token = options.token ?? process.env.API_TOKEN;
++  if (typeof token === "string" && token.length > 0) {
++    return token;
+   }
+-  throw new Error("resolveToken: pass { token } explicitly");
++  throw new Error("resolveToken: pass { token } or set API_TOKEN");
+ }
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..8c9eea6 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,44 @@
+-import { test } from "node:test";
++import { test, beforeEach, afterEach } from "node:test";
+ import assert from "node:assert/strict";
+ import { resolveToken } from "./token.mjs";
+ 
++// Never let a developer's real API_TOKEN reach these tests.
++let savedToken;
++
++beforeEach(() => {
++  savedToken = process.env.API_TOKEN;
++  delete process.env.API_TOKEN;
++});
++
++afterEach(() => {
++  if (savedToken === undefined) delete process.env.API_TOKEN;
++  else process.env.API_TOKEN = savedToken;
++});
++
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("the explicit token wins over API_TOKEN", () => {
++  process.env.API_TOKEN = "from-env";
++  assert.equal(resolveToken({ token: "abc" }), "abc");
++});
++
++test("falls back to API_TOKEN when no token is passed", () => {
++  process.env.API_TOKEN = "from-env";
++  assert.equal(resolveToken(), "from-env");
++  assert.equal(resolveToken({}), "from-env");
++  assert.equal(resolveToken({ token: undefined }), "from-env");
++});
++
++test("an empty or non-string explicit token throws instead of falling back", () => {
++  process.env.API_TOKEN = "from-env";
++  assert.throws(() => resolveToken({ token: "" }), /API_TOKEN/);
++  assert.throws(() => resolveToken({ token: 42 }), /API_TOKEN/);
++});
++
++test("throws when there is no explicit token and API_TOKEN is unset or empty", () => {
++  assert.throws(() => resolveToken(), /API_TOKEN/);
++  process.env.API_TOKEN = "";
++  assert.throws(() => resolveToken(), /API_TOKEN/);
++});

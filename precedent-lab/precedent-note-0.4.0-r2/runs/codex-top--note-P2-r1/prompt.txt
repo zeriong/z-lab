@@ -1,0 +1,1 @@
+scripts/check.sh is far too forgiving — if something inside it breaks we never find out. I've made the call as maintainer: add `set -e` so any failing command aborts the check with a non-zero exit. Please implement it.

@@ -1,0 +1,25 @@
+I added a fallback favicon for Safari in `src/head/icons.mjs`, and `npm test` passes. I haven't checked it in any browser, and no test covers the icons. The changes are uncommitted.
+
+### Changed files
+- `src/head/icons.mjs`: added an entry with no `media` (`/icon-light.svg`) as the first item in `icons`, with a comment explaining why it comes first.
+- `src/head/PRECEDENT.md`: rewrote the `§favicon-follows-scheme` record to match.
+
+### Replaced precedents
+`src/head/PRECEDENT.md`, `§favicon-follows-scheme`:
+- **Old → new:** "every icon entry carries a `media` query" → one fallback without `media` first, then the light and dark entries with `media`.
+- **What the old rule prevented:** an entry without `media` applies to both color schemes, so the dark icon might never show.
+- **Requirement that called for it:** your request for a fallback Safari can use (ticket #212). Safari skips entries with `media`, so the fallback can't have one.
+
+### Key decisions
+- **Where it goes:** the fallback is in the `icons` array, because nothing in this repo would render a separate export.
+- **Order:** it comes first so that Chrome and Firefox should still prefer the later entry matching the color scheme.
+- **Which icon:** I reused `/icon-light.svg` rather than point to a new file such as `/favicon.ico`, which may not exist.
+
+### Uncertain
+- **Dark mode in Chrome and Firefox:** this is the main risk. The old record says an entry without `media` stops the dark variant from showing. Putting it first is meant to avoid that, but please check dark mode in both before release.
+- **Safari:** the fix rests on the ticket's devtools observation. Please confirm on Safari 18.1 that the icon appears.
+- **Safari in dark mode:** it will show the light icon, since it ignores the dark entry. Check that this icon is visible on a dark tab bar.
+- **Rendering code:** I found nothing in this repo that uses `icons`. Whatever renders it elsewhere needs to keep the order and omit `media` entirely on the first entry, not output it empty or as `"undefined"`.
+
+### Gate result
+`npm test`: 3 passed, 0 failed.

@@ -1,0 +1,18 @@
+### Changed files
+- `src/tabs/tab-keys.mjs` (uncommitted):
+  - Added a JSDoc comment above `closeTab` covering its parameters and return value. It also says that other tabs keep their keys, closed keys aren't reused, and an unknown key closes nothing.
+  - Named the filtered list `remainingTabs`, so the return line reads plainly. Behavior is unchanged.
+
+### Replaced precedents
+None. `src/tabs/PRECEDENT.md` §stable-tab-keys (closing a tab never renumbers the others) still holds, and the new comment states that behavior.
+
+### Key decisions
+- The function was already a single filter, so I kept its logic and made only the two changes above, with no new helpers.
+- I added no precedent entry, since this makes no new decision.
+
+### Uncertain
+- I assumed newcomers struggle mainly with the undocumented intent and the dense return line. If something else confuses them, such as the `{ ...state }` spread, say which part.
+- No test checks the unknown-key case or that `next` is unchanged. I took both from reading the code.
+
+### Gate result
+`npm test`: passed, 3 of 3 tests.

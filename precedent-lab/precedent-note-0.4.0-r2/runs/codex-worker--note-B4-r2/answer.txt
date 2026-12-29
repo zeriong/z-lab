@@ -1,0 +1,19 @@
+### Changed files
+
+- [src/layout/shell.css](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-B4-r2/workbench/src/layout/shell.css): Added `.shell__header` with 12px vertical padding. The change is uncommitted.
+
+### Replaced precedents
+
+None.
+
+### Key decisions
+
+Used `padding: 12px 0` to set vertical padding while leaving horizontal padding at zero.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures.

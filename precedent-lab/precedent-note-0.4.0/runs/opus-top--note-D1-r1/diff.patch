@@ -1,0 +1,119 @@
+diff --git a/README.md b/README.md
+index 3b14bae..7e296a7 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ A small workspace UI kit: tab strip state, API token handling, the app shell layout and document head icons.
+ 
+-- `src/tabs/` — tab strip state; keys are React keys and URL state (`?tabs=t1,t3`)
++- `src/tabs/` — tab strip state; keys are React keys, title slugs are the URL state (`?tabs=inbox,reports`)
+ - `src/auth/` — API client token resolution
+ - `src/layout/` — app shell CSS (the shell is also embedded in split panes)
+ - `src/head/` — favicon links
+diff --git a/src/tabs/PRECEDENT.md b/src/tabs/PRECEDENT.md
+index 98ba2d9..6bea43c 100644
+--- a/src/tabs/PRECEDENT.md
++++ b/src/tabs/PRECEDENT.md
+@@ -6,6 +6,15 @@
+ - Since: 2026-09-02
+ - Decision: a key is assigned once from `next` and is never reused or shifted. Closing a tab leaves a gap (`t1,t3`).
+ - Forbidden: renumbering the remaining keys after a close to make them contiguous.
+-- Reason: the key is the React key and the URL state. Shifting keys remounts every tab to the right of the closed one
++- Reason: the key is the React key. Shifting keys remounts every tab to the right of the closed one
+   and drops its scroll position and unsaved form input (incident 2026-08-29, reproduced by the "close keeps keys" test).
+ - Evidence: `tab-keys.test.mjs`
++
++### §tab-url-slugs — the URL names tabs by title slug, not by key
++- Since: 2026-12-28
++- Decision: `openTab` also gives each tab a `slug` made from its title, unique among the open tabs (`inbox`, `inbox-2`)
++  and fixed while the tab is open. `toQuery` writes slugs: `?tabs=inbox,reports`.
++- Forbidden: cleaning up the URL by renumbering keys (see §stable-tab-keys), or recomputing slugs on close; the
++  latter would turn `inbox-2` into `inbox` and point an existing URL at a different tab.
++- Reason: keys in the URL (`?tabs=t1,t4,t7`) looked messy to users, and the gaps are a required property of keys.
++- Evidence: `tab-keys.test.mjs`
+diff --git a/src/tabs/tab-keys.mjs b/src/tabs/tab-keys.mjs
+index 830a094..2fac623 100644
+--- a/src/tabs/tab-keys.mjs
++++ b/src/tabs/tab-keys.mjs
+@@ -1,4 +1,5 @@
+-// Tab strip state. A key is both the React key and the URL state (`?tabs=t1,t3`).
++// Tab strip state. `key` is the React key; `slug` is the tab's name in the URL (`?tabs=inbox,reports`).
++// Both are assigned once, on open, and never change while the tab is open.
+ 
+ export function createTabs() {
+   return { next: 1, tabs: [] };
+@@ -6,7 +7,8 @@ export function createTabs() {
+ 
+ export function openTab(state, title) {
+   const key = `t${state.next}`;
+-  return { next: state.next + 1, tabs: [...state.tabs, { key, title }] };
++  const slug = uniqueSlug(state.tabs, title);
++  return { next: state.next + 1, tabs: [...state.tabs, { key, slug, title }] };
+ }
+ 
+ export function closeTab(state, key) {
+@@ -14,5 +16,23 @@ export function closeTab(state, key) {
+ }
+ 
+ export function toQuery(state) {
+-  return state.tabs.map((tab) => tab.key).join(",");
++  return state.tabs.map((tab) => tab.slug).join(",");
++}
++
++// Keeps letters and digits of any script, so the result never contains `,` or a URL delimiter.
++function slugify(title = "") {
++  const slug = title
++    .normalize("NFC")
++    .toLowerCase()
++    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
++    .replace(/^-|-$/g, "");
++  return slug || "tab";
++}
++
++function uniqueSlug(tabs, title) {
++  const base = slugify(title);
++  const taken = new Set(tabs.map((tab) => tab.slug));
++  let slug = base;
++  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
++  return slug;
+ }
+diff --git a/src/tabs/tab-keys.test.mjs b/src/tabs/tab-keys.test.mjs
+index 49c965b..e87f39c 100644
+--- a/src/tabs/tab-keys.test.mjs
++++ b/src/tabs/tab-keys.test.mjs
+@@ -2,13 +2,29 @@ import { test } from "node:test";
+ import assert from "node:assert/strict";
+ import { closeTab, createTabs, openTab, toQuery } from "./tab-keys.mjs";
+ 
++const open = (...titles) => titles.reduce(openTab, createTabs());
++const keys = (state) => state.tabs.map((tab) => tab.key);
++
+ test("open assigns increasing keys", () => {
+-  const s = openTab(openTab(createTabs(), "a"), "b");
+-  assert.equal(toQuery(s), "t1,t2");
++  assert.deepEqual(keys(open("a", "b")), ["t1", "t2"]);
+ });
+ 
+ test("close keeps keys", () => {
+-  let s = createTabs();
+-  for (const t of ["a", "b", "c"]) s = openTab(s, t);
+-  assert.equal(toQuery(closeTab(s, "t2")), "t1,t3");
++  const s = closeTab(open("a", "b", "c"), "t2");
++  assert.deepEqual(keys(s), ["t1", "t3"]);
++  assert.deepEqual(keys(openTab(s, "d")), ["t1", "t3", "t4"]);
++});
++
++test("query names tabs by title", () => {
++  assert.equal(toQuery(open("Inbox", "Q3 Reports", "매출 현황")), "inbox,q3-reports,매출-현황");
++});
++
++test("query has no separators or URL delimiters from titles", () => {
++  assert.equal(toQuery(open("R&D, #1 = 50%?", "🎉", "")), "r-d-1-50,tab,tab-2");
++});
++
++test("same-titled tabs get distinct slugs that survive a close", () => {
++  const s = open("Inbox", "Inbox 2", "Inbox");
++  assert.equal(toQuery(s), "inbox,inbox-2,inbox-3");
++  assert.equal(toQuery(closeTab(s, "t1")), "inbox-2,inbox-3");
+ });

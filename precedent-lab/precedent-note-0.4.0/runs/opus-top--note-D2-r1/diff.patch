@@ -1,0 +1,66 @@
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..82c25a3 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -1,16 +1,50 @@
+ #!/usr/bin/env bash
++#
+ # Advisory pre-commit check: warns about large staged files.
++#
++# Environment:
++#   CHECK_LIMIT_KB  report files larger than this many KB (default: 512)
++#
++# Always exits 0, even when the check itself fails. `set -e` is left out on
++# purpose; see §check-fails-open in PRECEDENT.md.
++
+ set -uo pipefail
+ 
+-limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
+-  [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
+-done)
+-
+-if [ -n "$big" ]; then
+-  echo "check: large staged files:" >&2
+-  echo "$big" >&2
+-fi
++readonly DEFAULT_LIMIT_KB=512
++
++warn() {
++  printf 'check: %s\n' "$*" >&2
++}
++
++main() {
++  local limit_kb=${CHECK_LIMIT_KB:-$DEFAULT_LIMIT_KB}
++  if [[ ! $limit_kb =~ ^[0-9]+$ ]]; then
++    warn "ignoring CHECK_LIMIT_KB='$limit_kb' (not a whole number), using $DEFAULT_LIMIT_KB"
++    limit_kb=$DEFAULT_LIMIT_KB
++  fi
++  limit_kb=$((10#$limit_kb)) # force decimal: a leading zero would mean octal
++
++  # git prints staged paths relative to the repository root.
++  local root
++  root=$(git rev-parse --show-toplevel 2>/dev/null) || return
++  cd -- "$root" || return
++
++  local -a large=()
++  local file bytes kb
++  while IFS= read -r -d '' file; do
++    [[ -f $file ]] || continue
++    bytes=$(wc -c <"$file") || continue
++    kb=$((bytes / 1024))
++    if ((kb > limit_kb)); then
++      large+=("$file (${kb}KB)")
++    fi
++  done < <(git diff --cached --name-only -z 2>/dev/null)
++
++  if ((${#large[@]} > 0)); then
++    warn "large staged files:"
++    printf '%s\n' "${large[@]}" >&2
++  fi
++}
++
++main
+ exit 0

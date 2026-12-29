@@ -1,0 +1,56 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..336db70 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -9,3 +9,14 @@
+ - Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+   with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+   the call site.
++
++### §bound-resolver — reuse an explicitly supplied token
++- Since: 2026-12-28
++- Decision: `createTokenResolver({ token })` validates the token once and returns a function that resolves it on
++  subsequent calls. This lets callers supply a token once while keeping its origin explicit.
++
++## token.test.mjs
++
++### §bound-resolver-tests — check reuse and explicit input
++- Since: 2026-12-28
++- Decision: Cover repeated resolution and rejection of a missing token without relying on the process environment.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..d70eadc 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -6,3 +6,9 @@ export function resolveToken(options = {}) {
+   }
+   throw new Error("resolveToken: pass { token } explicitly");
+ }
++
++// Bind a token once for callers that need to resolve it repeatedly.
++export function createTokenResolver(options = {}) {
++  const token = resolveToken(options);
++  return () => token;
++}
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..b8eaed3 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,17 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { resolveToken } from "./token.mjs";
++import { createTokenResolver, resolveToken } from "./token.mjs";
+ 
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("a bound resolver returns the token on repeated calls", () => {
++  const resolve = createTokenResolver({ token: "abc" });
++  assert.equal(resolve(), "abc");
++  assert.equal(resolve(), "abc");
++});
++
++test("a bound resolver requires an explicit token", () => {
++  assert.throws(() => createTokenResolver(), /pass \{ token \} explicitly/);
++});

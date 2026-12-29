@@ -1,0 +1,5 @@
+Tab URLs now use `?tabs=1-4-7`. The new `parseTabKeys` helper reads both this format and older links like `?tabs=t1,t4,t7`.
+
+React keys stay stable when a tab closes, preserving the other tabs’ scroll positions and unsaved input.
+
+All 4 tests passed. `git diff --check` also passed.

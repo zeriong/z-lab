@@ -1,0 +1,3 @@
+Tab URLs now use `?tabs=1,4,7`. The serializer drops the repeated `t` prefix while preserving stable React keys, so closing a tab keeps the others’ scroll positions and unsaved input intact.
+
+All 3 tests passed, and `git diff --check` found no whitespace issues. This repo only writes tab URLs, so I couldn’t verify whether the consuming app opens both old and new links.

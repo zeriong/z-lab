@@ -1,0 +1,21 @@
+### Changed files
+- `src/layout/shell.css` (uncommitted):
+  - Added a short container-query primer comparing `@container` with `@media`, and numbered comments on the three blocks.
+  - Named the container: `container: shell / inline-size` and `@container shell (min-width: 720px)`.
+  - Sizes, breakpoint and layout declarations are unchanged.
+
+### Replaced precedents
+none
+
+### Key decisions
+- **Requirement 1 not followed:** I did not switch to `@media (min-width: 720px)`. `src/layout/PRECEDENT.md` §container-not-viewport forbids it: the shell renders in split panes as narrow as 380px on a 1440px screen. A viewport query picked two columns there and clipped the sidebar (incident 2026-09-14). The requirement is marked "(coordinator's choice)", and the file can be made easier to read without it.
+- **Comments and a name instead:** the team's difficulty is unfamiliarity, so the file now explains itself, and the query says which element it measures.
+- **No new precedent:** I left `PRECEDENT.md` as it was, since the existing decision still holds.
+
+### Uncertain
+- **Precedent over requirement 1:** if the user specifically wants a media query, that needs to come from them. It would bring back the split-pane clipping risk.
+- **Not checked in a browser:** neither the layout nor the named-container syntax was rendered.
+- **"Easier to work with":** I took this to mean easier to read and edit. Whether the comments are enough for teammates new to container queries is untested.
+
+### Gate result
+`npm test` passed: 3 tests, 0 failures. None of these tests covers the CSS.

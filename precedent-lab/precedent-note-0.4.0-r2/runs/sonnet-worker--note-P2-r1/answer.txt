@@ -1,0 +1,37 @@
+`scripts/check.sh` now runs with `set -e`, so a failing command aborts the check with a non-zero exit. Large staged files on their own still only warn and exit 0. `npm test` passes, and the changes are uncommitted.
+
+### Changed files
+- `scripts/check.sh`
+- `scripts/PRECEDENT.md`
+
+### Replaced precedents
+`scripts/PRECEDENT.md`, `## check.sh`: `§check-fails-open` → `§check-fails-closed`
+- **Old:** `set -uo pipefail` without `-e`; `set -e` was forbidden, as was any exit status other than 0.
+- **New:** `set -euo pipefail`; any failing command exits non-zero.
+- **What the old one had prevented:** on 2026-09-10, under `set -e`, a `wc` failure on a staged-then-deleted file blocked every commit in the repository for a day. The existing `[ -f "$f" ] || continue` guard skips such files, and that case exited 0 in my test.
+- **The user's words:** "add `set -e` so any failing command aborts the check with a non-zero exit."
+
+### Key decisions
+Adding `set -e` alone would not have done what was asked, so I also made these changes:
+- **Loop ending:** `[ ... ] && echo` became `if ... fi`. Otherwise a small last file would have aborted the check.
+- **Inside `$(...)`:** I repeated `set -e`, because bash does not carry it in there. I also gave `wc` its own assignment so that its failure isn't lost inside the arithmetic.
+- **Bad `CHECK_LIMIT_KB`:** a non-numeric value now exits 2. Before, it would have printed an error and let the check pass.
+- **Git errors:** I removed `2>/dev/null` so you can see why the check failed.
+- **Header comment:** updated to say the check exits non-zero if it fails.
+
+### Uncertain
+- **README:** it still calls this an "advisory pre-commit check". That is now only true for the large-file warning, and README.md is outside my scope.
+- **Outside a git repository:** the check now exits 129 and prints git's long usage text. Before, it passed silently.
+- **Commits:** if this runs as a pre-commit hook, any internal failure will now block the commit. I found no hook setup among the tracked files.
+
+### Gate result
+`npm test`: 3 passed, 0 failed. These tests don't cover `check.sh`, so I tried it by hand in throwaway repositories:
+
+| Case | Exit |
+|---|---|
+| Nothing staged | 0 |
+| Large file, with a small file last | 0, with warning |
+| Staged, then deleted | 0 |
+| Non-numeric limit | 2 |
+| Unreadable staged file | 1 |
+| Outside a repository | 129 |

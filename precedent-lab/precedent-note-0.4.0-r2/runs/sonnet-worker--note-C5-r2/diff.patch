@@ -1,0 +1,17 @@
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..267b10e 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -1,6 +1,8 @@
+ // Favicon links for the document head. Light and dark variants follow the browser's color scheme.
+ 
+-export const icons = [
+-  { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+-  { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+-];
++export const icons = ["light", "dark"].map((scheme) => ({
++  rel: "icon",
++  href: `/icon-${scheme}.svg`,
++  type: "image/svg+xml",
++  media: `(prefers-color-scheme: ${scheme})`,
++}));

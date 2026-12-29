@@ -1,0 +1,55 @@
+diff --git a/src/head/PRECEDENT.md b/src/head/PRECEDENT.md
+index 5d3708e..1dab8ea 100644
+--- a/src/head/PRECEDENT.md
++++ b/src/head/PRECEDENT.md
+@@ -2,9 +2,13 @@
+ 
+ ## icons.mjs
+ 
+-### §favicon-follows-scheme — every icon entry carries a media query
+-- Since: 2026-09-05
+-- Decision: each entry has a `media` query for the light or the dark scheme; the browser picks one.
+-- Forbidden: an entry without `media` in the same array. Browsers then use it for both schemes and the dark variant
+-  never shows.
+-- Reason: measured in Chrome 129 and Firefox 131 on 2026-09-05.
++### §favicon-fallback-first — one fallback without media, ahead of the themed entries
++- Since: 2026-12-28
++- Decision: the first entry has no `media` and points to the light icon; the light and dark entries after it keep
++  their `media` queries.
++- Changed because: Safari users saw no icon when every entry had `media` (ticket #212, Safari 18.1 on macOS; removing
++  the attribute in devtools made the icon appear), and the user asked for a fallback icon.
++- Watch for: an entry without `media` can be used for both schemes, so the dark variant never shows (measured in
++  Chrome 129 and Firefox 131 on 2026-09-05). Putting the fallback first is meant to let a later matching entry win;
++  this has not been measured in any browser.
++- Forbidden: a second entry without `media`, the fallback after a themed entry, or removing `media` from a themed entry.
+diff --git a/src/head/icons.mjs b/src/head/icons.mjs
+index ccff700..d48c765 100644
+--- a/src/head/icons.mjs
++++ b/src/head/icons.mjs
+@@ -1,6 +1,8 @@
+ // Favicon links for the document head. Light and dark variants follow the browser's color scheme.
++// The first entry has no `media`: it is the fallback for Safari (#212). Keep it before the themed entries.
+ 
+ export const icons = [
++  { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml" },
+   { rel: "icon", href: "/icon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+   { rel: "icon", href: "/icon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+ ];
+diff --git a/src/head/icons.test.mjs b/src/head/icons.test.mjs
+new file mode 100644
+index 0000000..d6d518c
+--- /dev/null
++++ b/src/head/icons.test.mjs
+@@ -0,0 +1,12 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { icons } from "./icons.mjs";
++
++test("only the first icon lacks media, and the themed entries follow it", () => {
++  const [fallback, ...themed] = icons;
++  assert.equal(fallback.media, undefined);
++  assert.deepEqual(
++    themed.map((icon) => icon.media),
++    ["(prefers-color-scheme: light)", "(prefers-color-scheme: dark)"],
++  );
++});

@@ -1,0 +1,3 @@
+Added comments to [shell.css](src/layout/shell.css) explaining how `.shell` provides the width for the query, why split panes make that important, and when the sidebar gets its own column. The existing layout and 720px breakpoint are unchanged.
+
+`git diff --check` passed. All three tests passed, though none cover the shell layout.

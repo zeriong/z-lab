@@ -1,0 +1,386 @@
+{
+ "python": "3.9.6",
+ "os": "macOS-27.2.1-arm64-arm-64bit",
+ "git": "git version 2.54.0 (Apple Git-157)",
+ "cases": [
+  {
+   "id": "W01",
+   "what": "Codex: question open, `budget off`, then an ordinary prompt → [question open, the prompt's note]",
+   "expected": {
+    "before": [
+     true,
+     "do not run tools"
+    ],
+    "after": [
+     false,
+     "no effect"
+    ]
+   },
+   "observed": {
+    "before": [
+     true,
+     "do not run tools"
+    ],
+    "after": [
+     false,
+     "no effect"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W02",
+   "what": "Codex: question open, the next window is at 3% → [next call, question open, next prompt's note]",
+   "expected": {
+    "before": [
+     "no effect",
+     true,
+     "do not run tools"
+    ],
+    "after": [
+     "no effect",
+     false,
+     "no effect"
+    ]
+   },
+   "observed": {
+    "before": [
+     "no effect",
+     true,
+     "do not run tools"
+    ],
+    "after": [
+     "no effect",
+     false,
+     "no effect"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W03",
+   "what": "Codex: question open at 90%, threshold raised to 95 → [next prompt's note, question open]",
+   "expected": {
+    "before": [
+     "do not run tools",
+     true
+    ],
+    "after": [
+     "no effect",
+     false
+    ]
+   },
+   "observed": {
+    "before": [
+     "do not run tools",
+     true
+    ],
+    "after": [
+     "no effect",
+     false
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W04",
+   "what": "Codex: the newest record is 99% of a window that reset a minute ago → the call",
+   "expected": {
+    "before": "deny",
+    "after": "no effect"
+   },
+   "observed": {
+    "before": "deny",
+    "after": "no effect"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W05",
+   "what": "Codex: 99% of the 7-day window, then a record with only the 5-hour window → the call",
+   "expected": {
+    "before": "no effect",
+    "after": "deny"
+   },
+   "observed": {
+    "before": "no effect",
+    "after": "deny"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W06",
+   "what": "`budget.py status` still shows 99% when the stored window has reset",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W07",
+   "what": "Claude Code module (stand-in host): 90% of a window that reset an hour ago → questions asked",
+   "expected": {
+    "before": 1,
+    "after": 0
+   },
+   "observed": {
+    "before": 1,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W08",
+   "what": "Claude Code module (stand-in host): 90% of a running window → questions asked (control)",
+   "expected": {
+    "before": 1,
+    "after": 1
+   },
+   "observed": {
+    "before": 1,
+    "after": 1
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W09",
+   "what": "Codex control: 아니오, call, 예, call → effects, question open",
+   "expected": {
+    "before": [
+     "do not run tools",
+     "deny",
+     "continue",
+     "no effect",
+     false
+    ],
+    "after": [
+     "do not run tools",
+     "deny",
+     "continue",
+     "no effect",
+     false
+    ]
+   },
+   "observed": {
+    "before": [
+     "do not run tools",
+     "deny",
+     "continue",
+     "no effect",
+     false
+    ],
+    "after": [
+     "do not run tools",
+     "deny",
+     "continue",
+     "no effect",
+     false
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W10",
+   "what": "Codex: question open, the user types `$budget:mode off` → [the budget.py command, `ls`]",
+   "expected": {
+    "before": [
+     "deny",
+     "deny"
+    ],
+    "after": [
+     "no effect",
+     "deny"
+    ]
+   },
+   "observed": {
+    "before": [
+     "deny",
+     "deny"
+    ],
+    "after": [
+     "no effect",
+     "deny"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W11",
+   "what": "Codex: question open, the agent runs `budget.py off` on its own (control)",
+   "expected": {
+    "before": "deny",
+    "after": "deny"
+   },
+   "observed": {
+    "before": "deny",
+    "after": "deny"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W12",
+   "what": "Codex: question open at 90%, a newer reading of the same window says 45% → [next prompt's note, question open]",
+   "expected": {
+    "before": [
+     "do not run tools",
+     true
+    ],
+    "after": [
+     "no effect",
+     false
+    ]
+   },
+   "observed": {
+    "before": [
+     "do not run tools",
+     true
+    ],
+    "after": [
+     "no effect",
+     false
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W13",
+   "what": "Claude Code module (stand-in host): the user typed `/budget:mode off`, the call is `budget.py off` → questions asked",
+   "expected": {
+    "before": 1,
+    "after": 0
+   },
+   "observed": {
+    "before": 1,
+    "after": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W14",
+   "what": "Codex: after `$budget:mode status` → [status, off, set 95]",
+   "expected": {
+    "before": [
+     "deny",
+     "deny",
+     "deny"
+    ],
+    "after": [
+     "no effect",
+     "deny",
+     "deny"
+    ]
+   },
+   "observed": {
+    "before": [
+     "deny",
+     "deny",
+     "deny"
+    ],
+    "after": [
+     "no effect",
+     "deny",
+     "deny"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W15",
+   "what": "Codex: after `$budget:mode 95` → [set 95, set 100, off]",
+   "expected": {
+    "before": [
+     "deny",
+     "deny",
+     "deny"
+    ],
+    "after": [
+     "no effect",
+     "deny",
+     "deny"
+    ]
+   },
+   "observed": {
+    "before": [
+     "deny",
+     "deny",
+     "deny"
+    ],
+    "after": [
+     "no effect",
+     "deny",
+     "deny"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W16",
+   "what": "Codex: after `budget 게이트를 꺼 줘` → [off, set 100]",
+   "expected": {
+    "before": [
+     "deny",
+     "deny"
+    ],
+    "after": [
+     "no effect",
+     "deny"
+    ]
+   },
+   "observed": {
+    "before": [
+     "deny",
+     "deny"
+    ],
+    "after": [
+     "no effect",
+     "deny"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W17",
+   "what": "Claude Code module: no prompt about budget, the call is `budget.py off` → questions asked (control)",
+   "expected": {
+    "before": 1,
+    "after": 1
+   },
+   "observed": {
+    "before": 1,
+    "after": 1
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W18",
+   "what": "Claude Code module: the user typed `/budget:mode status`, the call is `budget.py off` (control)",
+   "expected": {
+    "before": 1,
+    "after": 1
+   },
+   "observed": {
+    "before": 1,
+    "after": 1
+   },
+   "as_expected": true
+  },
+  {
+   "id": "W19",
+   "what": "Claude Code module: a task notification says `budget off`, the call is `budget.py off` (control)",
+   "expected": {
+    "before": 1,
+    "after": 1
+   },
+   "observed": {
+    "before": 1,
+    "after": 1
+   },
+   "as_expected": true
+  }
+ ]
+}

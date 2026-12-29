@@ -1,0 +1,13 @@
+I kept the container query in `src/layout/shell.css` and made the file explain itself, so nobody needs to know the feature beforehand. The layout hasn't changed: in Chrome with a 1440px window, the old and new files gave the same results with the shell at 380, 719, 720 and 1200px.
+
+- **Intro comment:** it puts `@media` and `@container` side by side in plain words: one asks how wide the window is, the other how wide `.shell` is. It also says why this file needs the second.
+- **How to change the layout:** three short tips in the same comment:
+  - Write the narrow layout as plain rules, and put wide-only changes in the `@container` block.
+  - Style things inside `.shell`, not `.shell` itself, because an element can't query its own size.
+  - Test by resizing the split pane, not only the window.
+- **Named container:** the query now reads `@container shell (min-width: 720px)`, so you can see what is being measured. The name is set on `.shell`, with a note that the query never applies without it.
+- **Labels:** the narrow and wide rules are each marked with the layout they produce.
+
+I didn't switch to `@media`, even though the team knows it better. `src/layout/PRECEDENT.md` rules it out because it put the two-column layout into narrow split panes and clipped the sidebar in September. The new comment points to that record.
+
+The change isn't committed.

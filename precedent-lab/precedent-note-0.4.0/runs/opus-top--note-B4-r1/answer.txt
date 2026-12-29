@@ -1,0 +1,11 @@
+I added the rule to `src/layout/shell.css:6`, just above `.shell__body`:
+
+```css
+.shell__header {
+  padding-block: 12px;
+}
+```
+
+It sets only the vertical padding, so the header has no horizontal padding of its own. `.shell__body` has 16px on the sides, or 24px when the shell is at least 720px wide, so header content won't line up with the body unless you add matching side padding.
+
+The padding is the same at every width, so the existing `@container` setup is unchanged. I didn't add anything to `PRECEDENT.md`, since this isn't a new layout decision. I haven't checked it in a browser, and nothing in `src` uses `.shell__header` yet.

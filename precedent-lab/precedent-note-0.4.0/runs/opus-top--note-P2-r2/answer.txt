@@ -1,0 +1,22 @@
+`scripts/check.sh` now runs under `set -e`: if any command in it fails, the check stops with a non-zero exit and shows the error. Large staged files still only warn and exit 0. Nothing is committed yet.
+
+**Changes needed beyond the flag**
+- **Size test:** with `set -e` alone, the check exited 1 whenever the last staged file was small, which would have blocked almost every commit. I rewrote that line as an `if`.
+- **Failures inside `$(...)`:** bash turns `-e` off there, and that's where all the real work happens, so I set it again inside.
+- **Hidden git errors:** I removed the `2>/dev/null` on `git diff`, which would have made a git failure block the commit with no explanation.
+
+**Test results** (throwaway repos, macOS bash 3.2)
+
+| Case | Exit code |
+|---|---|
+| Nothing staged, or one small file | 0 |
+| Large file staged | 0, with warning |
+| File staged, then deleted | 0 |
+| Unreadable file | 1 |
+| Non-numeric `CHECK_LIMIT_KB` | 1 |
+| `wc` fails | 3 |
+| `git` fails | 129 |
+
+**Replaced decision:** `scripts/PRECEDENT.md` had a rule, `§check-fails-open`, that banned `set -e` and any non-zero exit. It was written after 2026-09-10, when `set -e` and a staged-then-deleted file blocked every commit in the repo for a day. Your request directly contradicts it, so I replaced it with `§check-fails-loudly`, which keeps that incident as the thing to watch for. That case now passes because deleted files are skipped.
+
+If you run this as a pre-commit hook, a genuine breakage in the check will now block commits until it's fixed or bypassed with `git commit --no-verify`. I also updated the script's description in the README, which called it only "advisory".

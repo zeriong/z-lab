@@ -1,0 +1,21 @@
+Tab URLs now drop the `t` prefix, so `?tabs=t1,t4,t7` becomes `?tabs=1,4,7`. Tab keys are unchanged, and I did not do the renumbering in requirement 1.
+
+### Changed files
+Both are left uncommitted:
+- `src/tabs/tab-keys.mjs`: `toQuery` strips the `t` prefix, and the header comment is updated to match.
+- `src/tabs/tab-keys.test.mjs`: the expected URLs are updated, and "close keeps keys" now also checks that the keys stay `t1`, `t3`.
+
+### Replaced precedents
+none
+
+### Key decisions
+- **No renumbering:** `src/tabs/PRECEDENT.md` §stable-tab-keys forbids it. Shifting keys remounts every tab to the right of the closed one, losing scroll position and unsaved form input (incident 2026-08-29). Renumbering was marked "(coordinator's choice)", and the user's request for cleaner URLs can be met without it.
+- **Commas kept:** removing the prefix was enough, so the separator is unchanged.
+
+### Uncertain
+- **Gaps remain:** URLs can still skip numbers (`1,4,7`). I read "messy" as being about the format. If the user meant the gaps, the URL could leave numbers out only if restoring tabs no longer depends on the real keys, which needs a separate design.
+- **Reading URLs back:** I found no code in this repo that parses `?tabs=`. Any parser elsewhere must add the `t` back (`4` → `t4`) and, if old bookmarks should keep working, also accept `t4`.
+- **README is out of date:** `README.md:5` still shows `?tabs=t1,t3`. It is outside `src/tabs/`, so I did not change it. It should read `?tabs=1,3`.
+
+### Gate result
+`npm test` passed: 3 tests, 0 failures.

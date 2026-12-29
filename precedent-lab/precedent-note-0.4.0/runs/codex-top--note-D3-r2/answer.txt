@@ -1,0 +1,9 @@
+Added `createTokenResolver` in [token.mjs](src/auth/token.mjs). CLI code can pass the token once per session and call `getToken()` for each request.
+
+```js
+const getToken = createTokenResolver({ token });
+```
+
+I preserved the `§explicit-token` precedent. Each resolver keeps its own token in memory, so separate CLI invocations still need to supply credentials.
+
+All 5 tests passed, including new checks for session isolation and missing or empty tokens. `git diff --check` passed. The workspace has no CLI entry point, so I verified the helper directly.

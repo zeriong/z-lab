@@ -1,0 +1,26 @@
+`resolveToken` now falls back to `process.env.API_TOKEN` when no token is passed, and `npm test` passes. The changes are uncommitted.
+
+### Changed files
+- `src/auth/token.mjs`: added the fallback, and the error message now mentions `API_TOKEN`.
+- `src/auth/token.test.mjs`: added tests for the fallback, explicit-token priority, invalid values and a missing token. Each test starts with `API_TOKEN` unset and the original value is restored afterwards.
+- `src/auth/PRECEDENT.md`: replaced the old decision and added one for test isolation.
+
+### Replaced precedents
+`src/auth/PRECEDENT.md`, under `token.mjs`: `§explicit-token` → `§env-token-fallback`.
+- **Old:** the token came only from the caller, and reading `process.env` or a dotfile was forbidden.
+- **New:** an omitted token falls back to `API_TOKEN`. Other environment variables and dotfiles are still forbidden.
+- **What the old one prevented:** tests and the dev server share one process environment, and on 2026-09-19 a test run hit the API with a developer's production token.
+- **Why it was replaced:** you asked for the `API_TOKEN` fallback as maintainer.
+
+That risk is back for any call that omits the token. Tests and the dev server need to pass a token explicitly or unset `API_TOKEN`. I didn't find a dev server or any other caller of `resolveToken` in this repository.
+
+### Key decisions
+- **What counts as "not passed":** only `undefined` falls back. `""`, `null` and non-strings still throw, so a caller's broken value can't silently pick up the environment's token. If your CLI passes `""` when the flag is missing, it won't get the fallback.
+- **Empty `API_TOKEN`:** it is treated as missing and throws.
+- **Test isolation:** I recorded it as `§isolated-env` under a new `token.test.mjs` section in `PRECEDENT.md`.
+
+### Uncertain
+- I couldn't check how the CLI calls `resolveToken`, because its code isn't in this repository.
+
+### Gate result
+`npm test`: 7 passed, 0 failed.

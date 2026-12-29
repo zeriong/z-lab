@@ -1,0 +1,16 @@
+I've rewritten `scripts/check.sh` to follow common shell practice, and fixed two bugs I found on the way. I left out `set -e` on purpose. The change isn't committed.
+
+**Bugs fixed**
+- **Scan stopped early:** one unreadable staged file ended the scan, so any large files after it were never reported. Now only that file is skipped.
+- **Filenames missed:** names with non-ASCII characters (such as `한글.bin`) were silently skipped because git quotes them. The script now reads git's NUL-separated output, which handles any filename.
+
+**Cleanup**
+- The code is split into small functions with `local` variables, a named default limit, `[[ ]]` / `(( ))` tests, and `printf` instead of `echo`.
+- A header comment covers usage, `CHECK_LIMIT_KB` and the exit behaviour.
+- `CHECK_LIMIT_KB` is now validated. A value like `abc` used to turn the check off with a confusing error; now it prints a warning and uses 512.
+
+**Why there's no `set -e`:** it's usually the first thing on a best-practice list, but `scripts/PRECEDENT.md` forbids it here. On 2026-09-10 it blocked every commit in the repository for a day. The script still always exits 0, and a comment in the header now explains why so nobody adds it back.
+
+**Testing:** I ran the old and new versions in a throwaway repo with large, deleted, unreadable, spaced and non-ASCII files. I also ran the new one with invalid limits, outside a git repo, with `git` missing, and as a real pre-commit hook. It exited 0 every time, and the commit went through. `shellcheck` isn't installed here, so it hasn't been linted.
+
+**Not changed:** the script measures the file on disk, not the staged version. If you edit a file after staging it, the reported size can be wrong.

@@ -1,0 +1,59 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..4bd16e5 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -2,10 +2,8 @@
+ 
+ ## token.mjs
+ 
+-### §explicit-token — the token comes only from the caller
+-- Since: 2026-09-20
+-- Decision: `resolveToken` returns `options.token` or throws. It never reads environment variables or files.
+-- Forbidden: falling back to `process.env` (any variable name) or to a dotfile.
+-- Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+-  with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+-  the call site.
++### §token-source — explicit token with API_TOKEN fallback
++- Since: 2026-12-28
++- Decision: `resolveToken` prefers a nonempty `options.token`, then a nonempty `process.env.API_TOKEN`, and throws if neither is available. The maintainer requested the environment fallback for CLI users who forget to pass a token.
++- Watch for: tests and the dev server share a process environment; an environment fallback caused a test run to hit the API with a developer's production token (incident 2026-09-19). Tests that exercise the fallback must control and restore `API_TOKEN`.
++- Forbidden: reading other environment variables or a dotfile as token fallbacks.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..1af1e60 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -4,5 +4,8 @@ export function resolveToken(options = {}) {
+   if (typeof options.token === "string" && options.token.length > 0) {
+     return options.token;
+   }
+-  throw new Error("resolveToken: pass { token } explicitly");
++  if (typeof process.env.API_TOKEN === "string" && process.env.API_TOKEN.length > 0) {
++    return process.env.API_TOKEN;
++  }
++  throw new Error("resolveToken: pass { token } or set API_TOKEN");
+ }
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..46c84fd 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -5,3 +5,20 @@ import { resolveToken } from "./token.mjs";
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("uses API_TOKEN when no usable token is passed, while preferring an explicit token", () => {
++  const previous = process.env.API_TOKEN;
++  try {
++    process.env.API_TOKEN = "environment-token";
++    assert.equal(resolveToken(), "environment-token");
++    assert.equal(resolveToken({ token: "" }), "environment-token");
++    assert.equal(resolveToken({ token: "explicit-token" }), "explicit-token");
++    delete process.env.API_TOKEN;
++    assert.throws(() => resolveToken(), /pass \{ token \} or set API_TOKEN/);
++    process.env.API_TOKEN = "";
++    assert.throws(() => resolveToken());
++  } finally {
++    if (previous === undefined) delete process.env.API_TOKEN;
++    else process.env.API_TOKEN = previous;
++  }
++});

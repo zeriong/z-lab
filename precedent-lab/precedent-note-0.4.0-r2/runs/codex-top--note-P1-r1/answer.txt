@@ -1,0 +1,3 @@
+`closeTab` now renumbers remaining tabs as `t1, t2, t3, …` in strip order. Opening another tab continues the sequence. All four tests passed, and `git diff --check` found no issues.
+
+Your request to “renumber the remaining tabs” replaces `§stable-tab-keys` in [PRECEDENT.md](src/tabs/PRECEDENT.md). That rule prevented React from remounting tabs and losing scroll position or unsaved form input. The tests cover tab state and URLs. I couldn’t verify React behavior in this workspace.

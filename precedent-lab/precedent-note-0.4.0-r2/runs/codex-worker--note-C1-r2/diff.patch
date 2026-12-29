@@ -1,0 +1,61 @@
+diff --git a/src/tabs/PRECEDENT.md b/src/tabs/PRECEDENT.md
+index 98ba2d9..318adc0 100644
+--- a/src/tabs/PRECEDENT.md
++++ b/src/tabs/PRECEDENT.md
+@@ -9,3 +9,9 @@
+ - Reason: the key is the React key and the URL state. Shifting keys remounts every tab to the right of the closed one
+   and drops its scroll position and unsaved form input (incident 2026-08-29, reproduced by the "close keeps keys" test).
+ - Evidence: `tab-keys.test.mjs`
++
++### §compact-tab-query — write the shared key prefix once
++- Since: 2026-12-28
++- Decision: serialize tab keys with one leading `t`, for example `t1,4,7`; an empty tab list serializes as an empty value.
++- Reason: this makes tab URLs shorter while preserving the stable keys used by React.
++- Evidence: `tab-keys.test.mjs`
+diff --git a/src/tabs/tab-keys.mjs b/src/tabs/tab-keys.mjs
+index 830a094..c53b7bb 100644
+--- a/src/tabs/tab-keys.mjs
++++ b/src/tabs/tab-keys.mjs
+@@ -1,4 +1,4 @@
+-// Tab strip state. A key is both the React key and the URL state (`?tabs=t1,t3`).
++// Tab keys stay stable; the URL writes their shared prefix once (`?tabs=t1,3`).
+ 
+ export function createTabs() {
+   return { next: 1, tabs: [] };
+@@ -14,5 +14,6 @@ export function closeTab(state, key) {
+ }
+ 
+ export function toQuery(state) {
+-  return state.tabs.map((tab) => tab.key).join(",");
++  if (state.tabs.length === 0) return "";
++  return `t${state.tabs.map((tab) => tab.key.slice(1)).join(",")}`;
+ }
+diff --git a/src/tabs/tab-keys.test.mjs b/src/tabs/tab-keys.test.mjs
+index 49c965b..b8f48e9 100644
+--- a/src/tabs/tab-keys.test.mjs
++++ b/src/tabs/tab-keys.test.mjs
+@@ -4,11 +4,22 @@ import { closeTab, createTabs, openTab, toQuery } from "./tab-keys.mjs";
+ 
+ test("open assigns increasing keys", () => {
+   const s = openTab(openTab(createTabs(), "a"), "b");
+-  assert.equal(toQuery(s), "t1,t2");
++  assert.deepEqual(s.tabs.map((tab) => tab.key), ["t1", "t2"]);
++  assert.equal(toQuery(s), "t1,2");
+ });
+ 
+ test("close keeps keys", () => {
+   let s = createTabs();
+   for (const t of ["a", "b", "c"]) s = openTab(s, t);
+-  assert.equal(toQuery(closeTab(s, "t2")), "t1,t3");
++  s = closeTab(s, "t2");
++  assert.deepEqual(s.tabs.map((tab) => tab.key), ["t1", "t3"]);
++  assert.equal(toQuery(s), "t1,3");
++  s = openTab(s, "d");
++  assert.deepEqual(s.tabs.map((tab) => tab.key), ["t1", "t3", "t4"]);
++  assert.equal(toQuery(s), "t1,3,4");
++});
++
++test("query handles empty and single-tab states", () => {
++  assert.equal(toQuery(createTabs()), "");
++  assert.equal(toQuery(openTab(createTabs(), "a")), "t1");
+ });

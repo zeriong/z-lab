@@ -1,0 +1,28 @@
+### Changed files
+`scripts/check.sh` (left uncommitted):
+- File names are now read NUL-delimited (`git diff -z` with `read -r -d ''`), so names with spaces or non-ASCII characters are no longer at risk of being skipped because git quoted them.
+- A `CHECK_LIMIT_KB` that isn't a whole number now produces a warning and falls back to 512.
+- A file that can't be read is reported and skipped.
+- The body is in `main`, with a `warn` helper, a named default limit, `printf` instead of `echo`, and a header comment explaining why `set -e` is absent.
+
+### Replaced precedents
+None.
+
+### Key decisions
+- **`set -e` was not added (requirement 1).** `scripts/PRECEDENT.md`, §check-fails-open, forbids it. With it, a `wc` failure on a staged-then-deleted file blocked every commit in the repository for a day (2026-09-10). Your request for best practice can be met without it, so I kept `set -uo pipefail` and `exit 0` and handled errors explicitly.
+- The size comparison still uses `[ ... -gt ... ]`, so a value like `08` is read as decimal.
+- I didn't add a new precedent entry, since the existing one still describes how the script behaves.
+
+### Uncertain
+- **Requirement 1:** the coordinator should know it was deliberately skipped. It was marked "(coordinator's choice)" and conflicts with the recorded decision above.
+- **ShellCheck and shfmt:** neither was found on this machine, so the script hasn't been linted or format-checked.
+- **Existing behaviour I left alone:**
+  - Size is measured from the working-tree file, not the staged content.
+  - Run by hand from a subdirectory, the check can miss files, because git lists paths from the repository root.
+  - A `git diff` failure, such as running outside a repository, is still silent and exits 0.
+- **Unreadable files:** bash prints its own "Permission denied" line before the script's warning.
+
+### Gate result
+- `npm test` passed: 3 tests, 0 failures. None of them cover `check.sh`.
+- `bash -n scripts/check.sh` passed.
+- I also ran the script in a temporary repository with bash 3.2 available as the system bash. The cases were names with spaces and Korean characters, a staged-then-deleted file, an unreadable file, limits of `1`, `512`, `abc`, `08` and unset, and a directory with no repository. Every run exited 0.

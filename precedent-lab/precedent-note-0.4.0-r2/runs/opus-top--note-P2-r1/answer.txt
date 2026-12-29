@@ -1,0 +1,15 @@
+`scripts/check.sh` now runs with `set -e`: if a command inside it fails, the check aborts with a non-zero exit. Large staged files still only produce a warning and exit 0. I haven't committed anything.
+
+The flag alone wasn't enough, so I also changed these:
+- **Ordinary commits:** with only `set -e` added, the check exited 1 whenever the last staged file was under the size limit. I rewrote that comparison as an `if`.
+- **Failures in the file loop:** bash doesn't apply `-e` inside `$(...)`, where most of the work happens, so I set it again there.
+- **Git errors:** these were being hidden, and now they're shown.
+- **Bad `CHECK_LIMIT_KB`:** a value that isn't a whole number now stops the check with a clear message.
+
+I ran it in throwaway repos. It exits 0 with nothing staged, small files, large files, and files staged then deleted. It exits non-zero for an unreadable file, a bad limit, and a git failure.
+
+**Replaced decision:** your request to "add `set -e` so any failing command aborts the check with a non-zero exit" contradicted `§check-fails-open` in `scripts/PRECEDENT.md`, which banned both. That rule came from 2026-09-10, when a `wc` failure on a staged-then-deleted file blocked every commit in the repo for a day. I overwrote it with `§check-fails-loudly`, which records your decision, that incident and what to avoid.
+
+**Remaining risk:** if the check runs as a pre-commit hook, any fault in it will block commits again. Files that are already deleted when the check reaches them are skipped, so the September case shouldn't recur in its usual form. `git commit --no-verify` gets past the check in an emergency.
+
+This clone has no pre-commit hook installed, so the check won't run on commits here until one calls it.

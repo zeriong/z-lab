@@ -1,0 +1,22 @@
+`scripts/check.sh` now uses `set -e`, so if something inside it breaks, it stops with a non-zero exit and shows the error. Large staged files still only produce a warning. Nothing is committed yet.
+
+**Other changes the script needed**
+- **Small files:** with `set -e` alone, one ordinary small staged file made the check fail, which would have blocked normal commits. I rewrote the size test to prevent that.
+- **Errors in the file loop:** bash turns `-e` off inside `$(…)`, where the real work happens, so I set it again there.
+- **Hidden git errors:** I removed the `2>/dev/null` on `git diff`, so you can see why the check failed.
+- **Bad `CHECK_LIMIT_KB`:** a value like `abc` still got through with exit 0, so it's now rejected up front.
+
+**Testing:** I ran it in a throwaway repo:
+
+| Case | Exit code |
+|---|---|
+| Nothing staged, small file, large file, or staged then deleted file | 0 |
+| Unreadable file | 1 |
+| Bad `CHECK_LIMIT_KB` | 1 |
+| Not a git repo | 129 |
+
+**Replaced decision:** `scripts/PRECEDENT.md` had a rule, §check-fails-open, that banned `set -e` and any non-zero exit. It was there because on 2026-09-10 a staged-then-deleted file made `wc` fail, which blocked every commit in the repo for a day.
+
+Your instruction to "add `set -e` so any failing command aborts the check with a non-zero exit" overrides that, so I replaced it with §check-fails-closed. The new entry keeps the incident as a warning, and the script skips files that were staged and then deleted. I also updated the script's description in the README.
+
+If this runs as a pre-commit hook, a real failure such as an unreadable staged file will now block that commit until it's fixed. I didn't find a hook that calls the script in this clone, so check that it's connected wherever you expect it to run.

@@ -1,0 +1,150 @@
+{
+ "python": "3.9.6",
+ "os": "macOS-27.2.1-arm64-arm-64bit",
+ "git": "git version 2.54.0 (Apple Git-157)",
+ "cases": [
+  {
+   "id": "H01",
+   "what": "`git push -vd origin stale` (grouped flags: a remote deletion)",
+   "expected": {
+    "before": "allowed",
+    "after": "denied"
+   },
+   "observed": {
+    "before": "allowed",
+    "after": "denied"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "H02",
+   "what": "a linked worktree of the goal's repository pushes to the declared default branch",
+   "expected": {
+    "before": "allowed",
+    "after": "denied"
+   },
+   "observed": {
+    "before": "allowed",
+    "after": "denied"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "H03",
+   "what": "on main, a local change blocks `git switch feature; git merge topic` (the merge lands on main)",
+   "expected": {
+    "before": "allowed",
+    "after": "denied"
+   },
+   "observed": {
+    "before": "allowed",
+    "after": "denied"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "H04",
+   "what": "the question tool while budget's leftover question names a window that has reset",
+   "expected": {
+    "before": "allowed",
+    "after": "denied"
+   },
+   "observed": {
+    "before": "allowed",
+    "after": "denied"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "H05",
+   "what": "the question tool while budget's question is open for a running window (control)",
+   "expected": {
+    "before": "allowed",
+    "after": "allowed"
+   },
+   "observed": {
+    "before": "allowed",
+    "after": "allowed"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "H06",
+   "what": "a goal with no owner that quotes `owner: alice` under Decisions: the question tool",
+   "expected": {
+    "before": "allowed",
+    "after": "denied"
+   },
+   "observed": {
+    "before": "allowed",
+    "after": "denied"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "H07",
+   "what": "links planted in `.free-hands/`: the file they point to is unchanged after three hooks",
+   "expected": {
+    "before": false,
+    "after": true
+   },
+   "observed": {
+    "before": false,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "H08",
+   "what": "a tally whose five replies are older than the brief",
+   "expected": {
+    "before": "decide",
+    "after": "retry"
+   },
+   "observed": {
+    "before": "decide",
+    "after": "retry"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "H09",
+   "what": "two items that share their first 200 characters share one estimate key",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "H10",
+   "what": "`git push -fu origin feature` (control)",
+   "expected": {
+    "before": "allowed",
+    "after": "allowed"
+   },
+   "observed": {
+    "before": "allowed",
+    "after": "allowed"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "H11",
+   "what": "`git push origin HEAD:main` (control)",
+   "expected": {
+    "before": "denied",
+    "after": "denied"
+   },
+   "observed": {
+    "before": "denied",
+    "after": "denied"
+   },
+   "as_expected": true
+  }
+ ]
+}

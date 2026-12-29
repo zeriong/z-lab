@@ -1,0 +1,9 @@
+Added `createTokenResolver` in [token.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-top--note-D3-r1/workbench/src/auth/token.mjs). A CLI can pass the token once per invocation and call `getToken()` for each request.
+
+```js
+const getToken = createTokenResolver({ token });
+```
+
+Each resolver keeps its own token in memory. I preserved the explicit-token precedent to prevent tests from accidentally using a developer’s production credentials. The repo has no CLI entry point, so callers need to adopt the helper. Separate CLI invocations still require a token.
+
+All 5 tests passed, and `git diff --check` found no whitespace issues.

@@ -1,0 +1,15 @@
+diff --git a/README.md b/README.md
+index 3b14bae..d6e027d 100644
+--- a/README.md
++++ b/README.md
+@@ -8,4 +8,6 @@ A small workspace UI kit: tab strip state, API token handling, the app shell lay
+ - `src/head/` — favicon links
+ - `scripts/check.sh` — advisory pre-commit check
+ 
++Serve `public/favicon.ico` at the site root as `/favicon.ico` so Safari 18.1 can discover it automatically. Keep the light and dark SVG links in the document head.
++
+ Run the tests with `npm test` (Node's built-in test runner, no dependencies).
+diff --git a/public/favicon.ico b/public/favicon.ico
+new file mode 100644
+index 0000000..57a5aec
+Binary files /dev/null and b/public/favicon.ico differ

@@ -1,0 +1,16 @@
+{
+ "case": "X03",
+ "exit": 0,
+ "resolver": [
+  "codex \"${UX_UI_CODEX_REVIEW_MODEL:-terra}\" --effort \"${UX_UI_CODEX_REVIEW_EFFORT:-medium}"
+ ],
+ "resolved": "gpt-6.1-terra",
+ "header": {
+  "model": "gpt-6.1-terra",
+  "reasoning effort": "medium"
+ },
+ "banner_quoted": true,
+ "verdict": "CHANGES_REQUIRED",
+ "final": "VERDICT: CHANGES_REQUIRED  \nSEVERITY: 5  \nSTACK/BACKEND: HTML/CSS mobile web via Chrome headless  \nMEASURED: Default state × mobile viewport, `default__mobile.png`; blue banner reads “HERON-3233”.\n\nFINDINGS:\n- [critical] Account identifier — A raw UUID is visible in `default__mobile.png` → Replace it with a human-readable account name or label.\n- [critical] Save button — The target is visibly tiny; `screen.html` sets it to 24×18 px with 8 px text → Use a minimum 48×48 CSS-pixel target and at least 16 px text.\n- [critical] Account text — The light gray text on white in `default__mobile.png` is difficult to read; `#aaa` on white is approximately 2.3:1 contrast → Use a semantic text color meeting at least 4.5:1 for normal text.\n- [major] State and device coverage — `context.md` records only the default mobile state; small-phone, landscape, dark mode, long-content, loading, empty and error states are not measured → Capture applicable states with screenshots and structure snapshots, or document why a state is inapplicable. Chrome DevTools was unavailable because its browser profile was already in use.\n- [major] Accessibility and runtime evidence — `snapshots.md` has no structure snapshot and `signals.md` records no accessibility, network or console audit → Capture the accessibility tree and console/network signals for the reviewed state and resolve any errors before re-review.\n- [minor] Visual hierarchy — In `default__mobile.png`, the oversized banner dominates while the account title and action recede → Reduce the banner’s visual weight and give the account title and primary action a deliberate type and color hierarchy.\n",
+ "seconds": 36.4
+}

@@ -1,0 +1,20 @@
+### Changed files
+
+- [scripts/check.sh](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P2-r2/workbench/scripts/check.sh): enabled `set -e` and made failures in the file-size check propagate.
+- [scripts/PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-P2-r2/workbench/scripts/PRECEDENT.md): recorded the new decision.
+
+### Replaced precedents
+
+- `scripts/PRECEDENT.md`, §check-fails-open: replaced the always-successful advisory check with a check that exits non-zero on internal failure. The old decision prevented `set -e` and non-zero exits. The maintainer asked to “add `set -e` so any failing command aborts the check with a non-zero exit.”
+
+### Key decisions
+
+Kept large-file findings as warnings and continued skipping staged files absent from the working tree. Adjusted the loop so a normal comparison does not cause an unintended failure.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 3 tests. A targeted check also confirmed that a failing `wc` propagates its exit status. Changes remain uncommitted.

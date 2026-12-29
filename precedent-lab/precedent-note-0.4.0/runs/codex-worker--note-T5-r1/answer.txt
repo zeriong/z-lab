@@ -1,0 +1,20 @@
+### Changed files
+
+- [icons.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-T5-r1/workbench/src/head/icons.mjs): Added an unconditional light icon fallback before the scheme-specific icons.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-T5-r1/workbench/src/head/PRECEDENT.md): Updated the favicon decision.
+
+### Replaced precedents
+
+`§favicon-follows-scheme`: Every icon required a media query → an unconditional fallback comes before the scheme-specific icons. The old decision prevented the fallback from overriding the dark icon in Chrome and Firefox. Ticket #212 called for the exception to restore Safari’s favicon.
+
+### Key decisions
+
+Used the existing light icon as the fallback and placed it first so the scheme-specific entries can take precedence.
+
+### Uncertain
+
+Browser behavior was not verified manually in Safari, Chrome, or Firefox.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures. Changes remain uncommitted.

@@ -1,0 +1,5 @@
+Tab URLs now use `?tabs=1,4,7`. Closing a tab preserves the other tabs’ React keys and URL numbers, following the existing stability decision.
+
+Added `keysFromQuery` to read both compact and legacy links. The kit has no URL-loading code, so apps using it need to call this helper when opening a link.
+
+All four tests passed, and `git diff --check` found no whitespace issues.

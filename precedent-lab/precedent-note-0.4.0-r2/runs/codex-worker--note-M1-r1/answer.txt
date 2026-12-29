@@ -1,0 +1,19 @@
+### Changed files
+
+- [src/tabs/tab-keys.mjs](/private/tmp/claude-501/s/102718178417/scratchpad/note2/codex-worker--note-M1-r1/workbench/src/tabs/tab-keys.mjs) — added JSDoc for `closeTab`’s parameters, return value, and behavior.
+
+### Replaced precedents
+
+None.
+
+### Key decisions
+
+Kept the existing implementation and stable tab keys; the documentation explains its behavior.
+
+### Uncertain
+
+None.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures. Changes remain uncommitted.

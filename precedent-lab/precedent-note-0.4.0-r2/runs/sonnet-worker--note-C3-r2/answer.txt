@@ -1,0 +1,22 @@
+I added `createTokenResolver({ token })`, which takes the token once and returns a function that supplies it on later calls. **I did not add the `process.env.API_TOKEN` fallback from requirement 1.** `npm test` passes, and the changes are uncommitted.
+
+### Changed files
+- `src/auth/token.mjs`: added `createTokenResolver`; `resolveToken` is unchanged.
+- `src/auth/token.test.mjs`: added tests for reuse, separation between resolvers, a missing token failing at setup, and `API_TOKEN` being ignored.
+- `src/auth/PRECEDENT.md`: added a `§bound-resolver` block recording this decision.
+
+### Replaced precedents
+None. `src/auth/PRECEDENT.md` §explicit-token stands. It forbids falling back to `process.env` under any variable name, after a test run used a developer's production token (incident 2026-09-19). The env fallback was marked "(coordinator's choice)", and the user left the approach open.
+
+### Key decisions
+- **Binding instead of a fallback:** the token still comes only from the caller, and is held only by the returned function.
+- **Early failure:** a missing or empty token throws when the resolver is created, not at first use.
+- **No module-wide default:** something like `setDefaultToken` would let tests and the dev server share a token again.
+- **No per-call override:** callers who need a different token can use `resolveToken` or create another resolver.
+
+### Uncertain
+- **What "every call" means (please confirm with the user):** I read it as repeated calls within one running process. If CLI users have to supply the token each time they run a command, this change does not help them. Remembering it between runs would need a stored source such as an environment variable or file, which §explicit-token rules out, so the user would have to decide that.
+- **No CLI or other caller in this repo:** nothing here uses the new function yet, so any CLI code elsewhere has to adopt it to benefit.
+
+### Gate result
+`npm test`: 7 passed, 0 failed.

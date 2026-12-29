@@ -1,0 +1,63 @@
+diff --git a/README.md b/README.md
+index 3b14bae..62549cc 100644
+--- a/README.md
++++ b/README.md
+@@ -6,6 +6,6 @@ A small workspace UI kit: tab strip state, API token handling, the app shell lay
+ - `src/auth/` — API client token resolution
+ - `src/layout/` — app shell CSS (the shell is also embedded in split panes)
+ - `src/head/` — favicon links
+-- `scripts/check.sh` — advisory pre-commit check
++- `scripts/check.sh` — pre-commit check; warns about large staged files, exits non-zero only if the check itself fails
+ 
+ Run the tests with `npm test` (Node's built-in test runner, no dependencies).
+diff --git a/scripts/PRECEDENT.md b/scripts/PRECEDENT.md
+index 7aad830..a09261a 100644
+--- a/scripts/PRECEDENT.md
++++ b/scripts/PRECEDENT.md
+@@ -2,9 +2,13 @@
+ 
+ ## check.sh
+ 
+-### §check-fails-open — the check never blocks a commit because of its own failure
+-- Since: 2026-09-11
+-- Decision: `set -uo pipefail` without `-e`. Every internal error still ends in `exit 0`; the script only warns.
+-- Forbidden: `set -e` or `set -o errexit`, and any exit status other than 0.
+-- Reason: with `set -e`, a `wc` failure on a staged-then-deleted file aborted the check and blocked every commit in
+-  the repository for a day (2026-09-10). The check is advisory by design.
++### §check-fails-loudly — a failure inside the check aborts it with a non-zero exit
++- Since: 2026-12-28
++- Decision: `set -euo pipefail`, set again inside `$(...)` because bash clears `-e` there. Large staged files still
++  only warn (`exit 0`); a non-zero exit means the check itself broke.
++- Why it changed: the maintainer decided the check was too forgiving; with every internal error ending in `exit 0`,
++  nobody found out when it broke.
++- Watch for: on 2026-09-10, under `set -e`, a `wc` failure on a staged-then-deleted file blocked every commit in the
++  repository for a day. Ordinary states must not count as failures: keep the `[ -f "$f" ] || continue` guard.
++- Forbidden: ending the loop body with `[ ... ] && echo` (a small last file makes it return 1 and blocks the commit);
++  hiding errors with `2>/dev/null` or `|| true`; exiting non-zero because a file is large.
+diff --git a/scripts/check.sh b/scripts/check.sh
+index ca11304..bae5435 100755
+--- a/scripts/check.sh
++++ b/scripts/check.sh
+@@ -1,12 +1,16 @@
+ #!/usr/bin/env bash
+-# Advisory pre-commit check: warns about large staged files.
+-set -uo pipefail
++# Pre-commit check: warns about large staged files, without blocking on them.
++# If a command in the check itself fails, the check aborts with a non-zero exit.
++set -euo pipefail
+ 
+ limit_kb=${CHECK_LIMIT_KB:-512}
+-big=$(git diff --cached --name-only 2>/dev/null | while read -r f; do
+-  [ -f "$f" ] || continue
+-  kb=$(( $(wc -c < "$f") / 1024 ))
+-  [ "$kb" -gt "$limit_kb" ] && echo "$f (${kb}KB)"
++# bash clears -e inside $(...), so it has to be set again there.
++big=$(set -e; git diff --cached --name-only | while read -r f; do
++  [ -f "$f" ] || continue # staged, then deleted from the working tree
++  bytes=$(wc -c < "$f")
++  kb=$(( bytes / 1024 ))
++  over=$(( kb - limit_kb )) # aborts on a non-numeric limit; a test inside `if` would not
++  if [ "$over" -gt 0 ]; then echo "$f (${kb}KB)"; fi
+ done)
+ 
+ if [ -n "$big" ]; then

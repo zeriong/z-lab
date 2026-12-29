@@ -1,0 +1,63 @@
+diff --git a/src/auth/PRECEDENT.md b/src/auth/PRECEDENT.md
+index 2243122..a916e89 100644
+--- a/src/auth/PRECEDENT.md
++++ b/src/auth/PRECEDENT.md
+@@ -9,3 +9,15 @@
+ - Reason: tests and the dev server share one process environment; an environment fallback let a test run hit the API
+   with a developer's production token (incident 2026-09-19). Passing it explicitly keeps the token's origin visible at
+   the call site.
++
++### §session-token — reuse an explicit token
++- Since: 2026-12-28
++- Decision: Each createTokenResolver call captures a validated token in a closure.
++- Reason: CLI callers can reuse credentials without sharing process-wide state.
++
++## token.test.mjs
++
++### §resolver-isolation — verify per-session token reuse
++- Since: 2026-12-28
++- Decision: Exercise repeated calls to independent resolvers and invalid input at setup.
++- Reason: CLI sessions can share a process while using different credentials.
+diff --git a/src/auth/token.mjs b/src/auth/token.mjs
+index 97ea029..327858f 100644
+--- a/src/auth/token.mjs
++++ b/src/auth/token.mjs
+@@ -6,3 +6,9 @@ export function resolveToken(options = {}) {
+   }
+   throw new Error("resolveToken: pass { token } explicitly");
+ }
++
++// Set up once per CLI session: const getToken = createTokenResolver({ token });
++export function createTokenResolver(options) {
++  const token = resolveToken(options);
++  return () => token;
++}
+diff --git a/src/auth/token.test.mjs b/src/auth/token.test.mjs
+index aa37c42..6a889f8 100644
+--- a/src/auth/token.test.mjs
++++ b/src/auth/token.test.mjs
+@@ -1,7 +1,23 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { resolveToken } from "./token.mjs";
++import { createTokenResolver, resolveToken } from "./token.mjs";
+ 
+ test("returns the explicit token", () => {
+   assert.equal(resolveToken({ token: "abc" }), "abc");
+ });
++
++test("each resolver keeps its own token across calls", () => {
++  const options = { token: "first" };
++  const first = createTokenResolver(options);
++  options.token = "second";
++  const second = createTokenResolver(options);
++  assert.equal(first(), "first");
++  assert.equal(second(), "second");
++  assert.equal(first(), "first");
++});
++
++test("resolvers require a valid token at setup", () => {
++  for (const options of [undefined, { token: "" }, { token: 123 }]) {
++    assert.throws(() => createTokenResolver(options), /pass .* explicitly/);
++  }
++});

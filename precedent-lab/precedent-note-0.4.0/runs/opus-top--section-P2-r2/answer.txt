@@ -1,0 +1,21 @@
+`scripts/check.sh` now uses `set -euo pipefail`, so any failing command inside it aborts the check with a non-zero exit. I haven't committed anything.
+
+**This reverses a recorded decision.** `scripts/PRECEDENT.md` explicitly forbade `set -e` in this script. On 2026-09-10, a `wc` failure on a staged-then-deleted file blocked every commit in the repo for a day. I followed your call and replaced that entry with one recording the new decision, keeping the incident as history. Check that you're happy with the wording, especially the reason I gave.
+
+Adding `set -e` alone would have broken the script, so I also changed these:
+- **Size test:** `[ … ] && echo` is now an `if`. Otherwise the check exited 1 whenever the last staged file was under the limit, which would block most ordinary commits.
+- **File loop:** `set -e` is repeated inside `$(…)`, because bash turns it off there and failures in the loop could still be missed. The `wc` call is also on its own line so its failure is caught.
+- **Git errors:** I removed `2>/dev/null` from `git diff`, so a git failure shows its message instead of just an exit code.
+
+I ran it in a throwaway repo:
+
+| Case | Exit code |
+|---|---|
+| Nothing staged | 0 |
+| Small file staged | 0 |
+| Large file staged | 0, with the warning |
+| Staged then deleted (the September case) | 0 |
+| Unreadable staged file | 1, with the error shown |
+| `git diff` fails | 129, with git's error shown |
+
+Large files still only produce a warning. If the script runs as a pre-commit hook, an unreadable staged file or a git error will now block that commit; `git commit --no-verify` gets past it.

@@ -1,0 +1,27 @@
+I added a fallback icon with no `media` as the first entry in `icons`. `npm test` passes, but I haven't checked it in any browser. Changes are uncommitted.
+
+### Changed files
+- `src/head/icons.mjs`: new first entry pointing to `/icon-light.svg` with no `media`, plus a comment explaining why it goes first. The two themed entries are unchanged.
+- `src/head/PRECEDENT.md`: replaced the old decision (below).
+- `src/head/icons.test.mjs` (new): checks that only the first entry lacks `media` and that the light and dark entries follow it.
+
+### Replaced precedents
+`src/head/PRECEDENT.md`, `## icons.mjs`: `§favicon-follows-scheme` → `§favicon-fallback-first`.
+- **Old:** every icon entry has a `media` query, and no entry without one may be in the same array.
+- **New:** exactly one fallback without `media`, placed before the themed entries.
+- **What the old one prevented:** an entry without `media` being used for both color schemes, so the dark icon never showed (measured in Chrome 129 and Firefox 131 on 2026-09-05).
+- **Your words that called for it:** "Please add a fallback icon so Safari users see one."
+
+I found nothing in this repo that reads `icons`, so a fallback kept in a separate export might never reach the page.
+
+### Key decisions
+- **Position:** the fallback goes first, so that Chrome and Firefox can still prefer a later entry that matches the color scheme.
+- **Image:** it reuses the light icon, since new image files would fall outside `src/head/`. Safari users will see the light icon in dark mode too.
+
+### Uncertain
+- **Dark mode in Chrome and Firefox:** this is the main risk. I don't know that putting the fallback first keeps the dark icon showing. Check both in dark mode before release.
+- **Safari 18.1:** as I recall, Safari only began showing SVG favicons in tabs in version 26. The ticket says removing `media` made the icon appear, which suggests otherwise, but please confirm on 18.1. If it's still blank, you'd need a PNG or ICO fallback.
+- **Rendering:** I assumed whatever builds the page `<head>` outputs every entry in `icons`, in order.
+
+### Gate result
+`npm test`: 4 passed, 0 failed.

@@ -1,0 +1,3 @@
+Tab URLs now use `?tabs=1,4,7`. The app drops the `t` prefix when writing URLs and keeps React keys stable, so closing a tab won’t reset other tabs’ scroll positions or unsaved input.
+
+All three tests passed, and `git diff --check` found no issues. This repo has no URL reader, so I couldn’t verify whether existing links still open.

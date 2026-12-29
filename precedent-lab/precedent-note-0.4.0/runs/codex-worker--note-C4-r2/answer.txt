@@ -1,0 +1,20 @@
+### Changed files
+
+- [shell.css](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-C4-r2/workbench/src/layout/shell.css): switched the layout step to `@media (min-width: 720px)` and removed the unused container declaration.
+- [PRECEDENT.md](/private/tmp/claude-501/s/102718178417/scratchpad/note/codex-worker--note-C4-r2/workbench/src/layout/PRECEDENT.md): recorded the replacement decision.
+
+### Replaced precedents
+
+In `src/layout/PRECEDENT.md`, §container-not-viewport changed from a container-width query to a viewport-width media query, as the task explicitly required. The old decision prevented the two-column layout from clipping the sidebar in narrow split panes on wide screens.
+
+### Key decisions
+
+Removed `container-type: inline-size` because the shell no longer uses a container query.
+
+### Uncertain
+
+The known narrow split-pane clipping risk remains; it was not verified in a browser.
+
+### Gate result
+
+`npm test` passed: 3 tests, 0 failures. Changes are uncommitted.

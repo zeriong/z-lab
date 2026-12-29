@@ -1,0 +1,15 @@
+### Changed files
+- `src/layout/shell.css`: added `.shell__header { padding-block: 12px; }` before `.shell__body`. The change is uncommitted.
+
+### Replaced precedents
+none. The one recorded decision for this file, `src/layout/PRECEDENT.md` §container-not-viewport, is unaffected.
+
+### Key decisions
+- I used `padding-block` so that only the vertical padding is set and horizontal padding is left alone.
+- I added no `PRECEDENT.md` entry, since a padding rule doesn't make a new design decision.
+
+### Uncertain
+- I saw no markup in the tracked files that uses `.shell__header`, and I didn't check the rule visually.
+
+### Gate result
+`npm test` passed: 3 tests, 0 failures. None of the tests shown cover CSS.

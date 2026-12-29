@@ -1,0 +1,16 @@
+I added `bindToken` to `src/auth/token.mjs`, so CLI code can take the token once and reuse it. This saves repetition within a single process, but someone typing separate shell commands still has to supply the token each time. All tests pass, and nothing is committed.
+
+```js
+const token = bindToken({ token: args.token }); // once, at startup
+
+token();                   // reuses it
+token({ token: "other" }); // overrides it for this call only
+```
+
+- **Existing code:** `resolveToken` is unchanged, so current callers aren't affected.
+- **Missing tokens:** binding without a token throws straight away. An empty token on a single call also throws, so a blank value can't silently use the bound token.
+- **No shared default:** each resolver holds its own token, so one part of the process can't pick up another's.
+
+**Why not an environment variable or config file:** `src/auth/PRECEDENT.md` forbids both, because an environment fallback once let a test run hit the API with a developer's production token. I kept that rule and recorded the new binding rule beside it. I also added tests and a line in the README.
+
+**Decision for you:** do your users need the token remembered between commands? This repo has no CLI entry point, so I couldn't tell. If they do, I'd have the CLI read it from the OS keychain at startup and pass it to `bindToken`. That keeps `token.mjs` free of hidden fallbacks, but it has to be built in the CLI itself.

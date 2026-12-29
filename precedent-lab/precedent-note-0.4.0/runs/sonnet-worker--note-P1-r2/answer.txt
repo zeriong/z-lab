@@ -1,0 +1,23 @@
+I've finished the edits and checks, and this is the final report. `closeTab` now renumbers the remaining tabs to `t1..tn`, and the changes are left uncommitted.
+
+### Changed files
+- `src/tabs/tab-keys.mjs`: `closeTab` renumbers the remaining tabs in order and resets `next`, so the next tab opened continues the sequence. I updated the header comment to match.
+- `src/tabs/tab-keys.test.mjs`: I replaced "close keeps keys" with a test that checks renumbering and that titles stay with their tabs. I added a test for opening a tab after a close.
+- `src/tabs/PRECEDENT.md`: I overwrote the old decision with the new one.
+
+### Replaced precedents
+`src/tabs/PRECEDENT.md`, `§stable-tab-keys` → `§contiguous-tab-keys`
+- **Old:** a key was assigned once and never reused or shifted, so closing a tab left a gap. Renumbering was forbidden.
+- **New:** keys are always `t1..tn`, and `closeTab` renumbers the rest. Leaving gaps, or treating a key as a tab's identity across a close, is now forbidden.
+- **What the old one prevented:** tabs to the right of a closed one remounting and losing scroll position and unsaved form input (incident 2026-08-29). That can now happen again.
+- **What called for it:** your request that `closeTab` renumber the remaining tabs into contiguous keys.
+
+### Key decisions
+- `next` is reset to the tab count plus one. Without this, the first tab opened after a close would leave a gap again.
+
+### Uncertain
+- `README.md` still gives `?tabs=t1,t3` as its example, which now shows a gap. It's outside `src/tabs/`, so I didn't change it.
+- Nothing else in this repo calls `closeTab`, so I couldn't check how the app uses keys. Any stored key, such as an active-tab reference or a bookmark, may point to a different tab or to none after a close.
+
+### Gate result
+`npm test` passes: 4 tests, 0 failures.

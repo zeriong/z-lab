@@ -1,0 +1,5 @@
+Added a 32×32 **W** fallback at [public/favicon.ico](public/favicon.ico). The host must serve it at `/favicon.ico` for automatic discovery. I documented that requirement in the [README](README.md) and kept the existing light and dark links intact.
+
+Safari 18.1 predates SVG favicon support, which WebKit added in Safari 26. [WebKit release notes](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/)
+
+All three existing tests passed, and I verified the ICO format. I couldn’t verify that Safari 18.1 discovers and displays the icon on the deployed site.

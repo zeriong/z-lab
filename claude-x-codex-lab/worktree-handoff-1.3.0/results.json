@@ -1,0 +1,167 @@
+{
+ "python": "3.9.6",
+ "os": "macOS-27.2.1-arm64-arm-64bit",
+ "git": "git version 2.54.0 (Apple Git-157)",
+ "cases": [
+  {
+   "id": "S01",
+   "what": "a skill git ignores, beside committed skills, reaches the worktree",
+   "expected": {
+    "before": false,
+    "after": true
+   },
+   "observed": {
+    "before": false,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S02",
+   "what": "an untracked file inside a committed skill reaches the worktree",
+   "expected": {
+    "before": false,
+    "after": true
+   },
+   "observed": {
+    "before": false,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S03",
+   "what": "a file the worktree has keeps the worktree's content (control)",
+   "expected": {
+    "before": "committed",
+    "after": "committed"
+   },
+   "observed": {
+    "before": "committed",
+    "after": "committed"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S04",
+   "what": "a committed file the worktree's branch dropped comes back (control)",
+   "expected": {
+    "before": false,
+    "after": false
+   },
+   "observed": {
+    "before": false,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S05",
+   "what": "the branch removed a whole committed directory: its committed file comes back",
+   "expected": {
+    "before": true,
+    "after": false
+   },
+   "observed": {
+    "before": true,
+    "after": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S06",
+   "what": "in the same directory, an untracked file reaches the worktree (control)",
+   "expected": {
+    "before": true,
+    "after": true
+   },
+   "observed": {
+    "before": true,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S07",
+   "what": "the worktree links a directory elsewhere: files written behind the link",
+   "expected": {
+    "before": [
+     "local.md"
+    ],
+    "after": []
+   },
+   "observed": {
+    "before": [
+     "local.md"
+    ],
+    "after": []
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S08",
+   "what": "`mode.sh status` works where no file may be written",
+   "expected": {
+    "before": false,
+    "after": true
+   },
+   "observed": {
+    "before": false,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S09",
+   "what": "`mode.sh status --json` works there",
+   "expected": {
+    "before": false,
+    "after": true
+   },
+   "observed": {
+    "before": false,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S10",
+   "what": "`context-audit.sh` works there",
+   "expected": {
+    "before": false,
+    "after": true
+   },
+   "observed": {
+    "before": false,
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S11",
+   "what": "the documented check on a child with an open budget question",
+   "expected": {
+    "before": "no check",
+    "after": true
+   },
+   "observed": {
+    "before": "no check",
+    "after": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "S12",
+   "what": "the documented check on a child without one (control)",
+   "expected": {
+    "before": "no check",
+    "after": false
+   },
+   "observed": {
+    "before": "no check",
+    "after": false
+   },
+   "as_expected": true
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+diff --git a/README.md b/README.md
+index 3b14bae..c915729 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ A small workspace UI kit: tab strip state, API token handling, the app shell layout and document head icons.
+ 
+-- `src/tabs/` — tab strip state; keys are React keys and URL state (`?tabs=t1,t3`)
++- `src/tabs/` — tab strip state; keys (`t1`, `t3`) are React keys and URL state (`?tabs=1-3`)
+ - `src/auth/` — API client token resolution
+ - `src/layout/` — app shell CSS (the shell is also embedded in split panes)
+ - `src/head/` — favicon links
+diff --git a/src/tabs/tab-keys.mjs b/src/tabs/tab-keys.mjs
+index 830a094..a1ea46f 100644
+--- a/src/tabs/tab-keys.mjs
++++ b/src/tabs/tab-keys.mjs
+@@ -1,4 +1,4 @@
+-// Tab strip state. A key is both the React key and the URL state (`?tabs=t1,t3`).
++// Tab strip state. A key is both the React key and the URL state; the URL writes keys `t1`, `t3` as `?tabs=1-3`.
+ 
+ export function createTabs() {
+   return { next: 1, tabs: [] };
+@@ -14,5 +14,12 @@ export function closeTab(state, key) {
+ }
+ 
+ export function toQuery(state) {
+-  return state.tabs.map((tab) => tab.key).join(",");
++  // "-" because URLSearchParams would encode "," as %2C.
++  return state.tabs.map((tab) => tab.key.slice(1)).join("-");
++}
++
++// Tab keys from a `tabs` query value. Also reads the older `t1,t3` form, so saved links keep working.
++export function fromQuery(value) {
++  const ids = (value ?? "").split(/[-,]/).filter((part) => /^t?[1-9]\d*$/.test(part));
++  return [...new Set(ids.map((id) => `t${id.replace("t", "")}`))];
+ }
+diff --git a/src/tabs/tab-keys.test.mjs b/src/tabs/tab-keys.test.mjs
+index 49c965b..d92477a 100644
+--- a/src/tabs/tab-keys.test.mjs
++++ b/src/tabs/tab-keys.test.mjs
+@@ -1,14 +1,30 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { closeTab, createTabs, openTab, toQuery } from "./tab-keys.mjs";
++import { closeTab, createTabs, fromQuery, openTab, toQuery } from "./tab-keys.mjs";
+ 
+ test("open assigns increasing keys", () => {
+   const s = openTab(openTab(createTabs(), "a"), "b");
+-  assert.equal(toQuery(s), "t1,t2");
++  assert.deepEqual(s.tabs.map((tab) => tab.key), ["t1", "t2"]);
+ });
+ 
+ test("close keeps keys", () => {
+   let s = createTabs();
+   for (const t of ["a", "b", "c"]) s = openTab(s, t);
+-  assert.equal(toQuery(closeTab(s, "t2")), "t1,t3");
++  assert.deepEqual(closeTab(s, "t2").tabs.map((tab) => tab.key), ["t1", "t3"]);
++});
++
++test("query is short, needs no escaping and round-trips to the same keys", () => {
++  let s = createTabs();
++  for (const t of ["a", "b", "c"]) s = openTab(s, t);
++  const query = toQuery(closeTab(s, "t2"));
++  assert.equal(query, "1-3");
++  assert.equal(new URLSearchParams({ tabs: query }).toString(), "tabs=1-3");
++  assert.deepEqual(fromQuery(query), ["t1", "t3"]);
++});
++
++test("fromQuery reads old links and ignores junk", () => {
++  assert.deepEqual(fromQuery("t1,t4,t7"), ["t1", "t4", "t7"]);
++  assert.deepEqual(fromQuery("1-x-0-4-4"), ["t1", "t4"]);
++  assert.deepEqual(fromQuery(""), []);
++  assert.deepEqual(fromQuery(null), []);
+ });
